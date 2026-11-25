@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { normalizeBasePath } from './src/base-path'
+import { cspMetaPlugin } from './src/csp'
 
 // GitHub Pages: BASE_PATH=/<repo>/ setzen, sonst "/".
 const base = normalizeBasePath(process.env.BASE_PATH)
@@ -10,6 +11,7 @@ export default defineConfig({
   base,
   plugins: [
     react(),
+    cspMetaPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
