@@ -1,0 +1,302 @@
+[
+ {
+  "row": 239,
+  "i": "F110400",
+  "n": "Apfel getrocknet",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 242,
+  "i": "F203902",
+  "n": "Pfirsich gezuckert, Konserve, abgetropft",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 244,
+  "i": "F220400",
+  "n": "Pflaume getrocknet",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 248,
+  "i": "F501902",
+  "n": "Ananas gezuckert, Konserve, abgetropft",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 268,
+  "i": "F603600",
+  "n": "Orangensaft",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ },
+ {
+  "row": 301,
+  "i": "G890702",
+  "n": "Salzgurke/Salzdillgurke, milchsauer fermentiert, abgetropft",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 365,
+  "i": "N019000",
+  "n": "Eistee mit Zitronen-/Pfirsichgeschmack, gesüßt",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 368,
+  "i": "N420100",
+  "n": "Kaffee (Getränk) aus Instantpulver",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 372,
+  "i": "N630000",
+  "n": "Schwarztee (Getränk)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 374,
+  "i": "P150000",
+  "n": "Weizenbier kristallklar",
+  "grund": "f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 375,
+  "i": "P151100",
+  "n": "Hefeweizen/Weizenbier, naturtrüb",
+  "grund": "f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 376,
+  "i": "P162000",
+  "n": "Export hell",
+  "grund": "f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 377,
+  "i": "P163000",
+  "n": "Pilsner Bier",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ },
+ {
+  "row": 378,
+  "i": "P167000",
+  "n": "Schwarzbier",
+  "grund": "f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 379,
+  "i": "P210000",
+  "n": "Weißwein trocken",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ },
+ {
+  "row": 380,
+  "i": "P220000",
+  "n": "Weißwein halbtrocken",
+  "grund": "f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 381,
+  "i": "P253000",
+  "n": "Rotwein halbtrocken",
+  "grund": "p nicht numerisch (\"TR\"); f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 382,
+  "i": "P2A3000",
+  "n": "Rotwein trocken",
+  "grund": "f nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 383,
+  "i": "P2A6000",
+  "n": "Qualitätsschaumwein, Sekt, trocken",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 400,
+  "i": "R172000",
+  "n": "Glutamat/Mononatriumglutamat/Natriumglutamat",
+  "grund": "f nicht numerisch (\"-\")"
+ },
+ {
+  "row": 403,
+  "i": "R411000",
+  "n": "Kutterhilfsmittel (E 450)",
+  "grund": "f nicht numerisch (\"-\")"
+ },
+ {
+  "row": 406,
+  "i": "R421300",
+  "n": "Pottasche (99 % Kaliumcarbonat, E 501)",
+  "grund": "f nicht numerisch (\"-\")"
+ },
+ {
+  "row": 410,
+  "i": "R466000",
+  "n": "Apfelpektin getrocknet",
+  "grund": "f nicht numerisch (\"<LOQ\")"
+ },
+ {
+  "row": 428,
+  "i": "S163000",
+  "n": "Xylit Pulver (E 967)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 429,
+  "i": "S164000",
+  "n": "Mannit Pulver (E 421)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 430,
+  "i": "S170000",
+  "n": "Tafelsüße Tabletten (Süßstoffe: Cyclamat, Saccharin)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 431,
+  "i": "S171000",
+  "n": "Tafelsüße Flüssigsüße (Süßstoffe: Cyclamat, Saccharin)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 612,
+  "i": "F110600",
+  "n": "Apfelsaft",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ },
+ {
+  "row": 646,
+  "i": "G520802",
+  "n": "Gurke gesäuert (Gewürzgurke) abgetropft",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 779,
+  "i": "N314000",
+  "n": "Limonade chininhaltig",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 780,
+  "i": "N310400",
+  "n": "Zitronenlimonade",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 781,
+  "i": "N315000",
+  "n": "Ginger Ale",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 793,
+  "i": "N720100",
+  "n": "Kräutertee (Getränk)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 794,
+  "i": "N601000",
+  "n": "Roibusch-/Rooibos-/Rotbusch-Tee (Getränk)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 833,
+  "i": "Q550000",
+  "n": "Kokosöl",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 843,
+  "i": "Q860000",
+  "n": "Schweinefett/Schweineschmalz",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 844,
+  "i": "Q830000",
+  "n": "Hühnerfett",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1029,
+  "i": "F225100",
+  "n": "Reineclaude roh",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ },
+ {
+  "row": 1113,
+  "i": "N310300",
+  "n": "Orangenlimonade",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1120,
+  "i": "N710000",
+  "n": "Früchtetee (Getränk)",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1139,
+  "i": "Q940000",
+  "n": "Bratöl/Frittieröl, pflanzlich",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1141,
+  "i": "Q150100",
+  "n": "Palmfett gehärtet",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1142,
+  "i": "Q530000",
+  "n": "Kakaobutter",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1143,
+  "i": "Q520000",
+  "n": "Sheabutter",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1144,
+  "i": "Q550200",
+  "n": "Kokosfett gehärtet",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1145,
+  "i": "Q550100",
+  "n": "Kokosöl desodoriert",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 1149,
+  "i": "R125000",
+  "n": "Balsamicoessig",
+  "grund": "f nicht numerisch (\"<LOD\")"
+ },
+ {
+  "row": 1151,
+  "i": "R381200",
+  "n": "Zitronat/Sukkade",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ },
+ {
+  "row": 1273,
+  "i": "Q570000",
+  "n": "Palmkernfett/Palmkernöl",
+  "grund": "p nicht numerisch (\"TR\")"
+ },
+ {
+  "row": 4657,
+  "i": "F323700",
+  "n": "Johannisbeernektar schwarz",
+  "grund": "f nicht numerisch (\"<LOD or <LOQ\")"
+ }
+]

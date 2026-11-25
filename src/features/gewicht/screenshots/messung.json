@@ -1,0 +1,52 @@
+{
+ "1-leer-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "2-sheet-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "3-fehler-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "4-gefuellt-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "6-sheet-ersetzen-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "1-leer-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "2-sheet-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "3-fehler-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "4-gefuellt-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "6-sheet-ersetzen-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ }
+}

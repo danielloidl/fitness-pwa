@@ -1,0 +1,98 @@
+[
+ {
+  "scheme": "light",
+  "tag": "leer-tag",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "leer-lebensmittel",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "sheet-neu",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "fehler",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "lebensmittel-gefuellt",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "sheet-ziel",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "sheet-hinzufuegen",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "tag-gefuellt",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "leer-tag",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "leer-lebensmittel",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "sheet-neu",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "fehler",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "lebensmittel-gefuellt",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "sheet-ziel",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "sheet-hinzufuegen",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "tag-gefuellt",
+  "scrollWidth": 390,
+  "small": []
+ }
+]

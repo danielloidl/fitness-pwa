@@ -1,0 +1,205 @@
+{
+ "entries": [
+  [
+   2,
+   "C131000",
+   "Hafer ganzes Korn, roh",
+   343,
+   11.375,
+   53.7,
+   7.09
+  ],
+  [
+   3,
+   "C133000",
+   "Hafer Flocken",
+   348,
+   13.22,
+   53.3,
+   6.65
+  ],
+  [
+   4,
+   "C141000",
+   "Gerste ganzes Korn, roh",
+   332,
+   11.244,
+   62.6,
+   2.1
+  ],
+  [
+   1040,
+   "G430100",
+   "Gemüsefenchel roh",
+   27,
+   1.4,
+   3.43,
+   0.2
+  ],
+  [
+   2551,
+   "U522800",
+   "Schwein Stielkotelett, Kochpökelware",
+   135,
+   18.01,
+   0.438,
+   6.84
+  ],
+  [
+   3551,
+   "C241132",
+   "Einkorn ganzes Korn, gekocht",
+   179,
+   7.43,
+   31.44,
+   1.45
+  ],
+  [
+   5052,
+   "X570763",
+   "Zuckererbsen gekocht, in Butter geschwenkt",
+   77,
+   3.5,
+   4.1,
+   4.7
+  ],
+  [
+   6552,
+   "Y373223",
+   "Schweinelebergeschnetzeltes mit Apfel, Zwiebeln und Grundsauce dunkel/braun",
+   109,
+   9.37,
+   6.6,
+   4.8
+  ],
+  [
+   7140,
+   "X9A5010",
+   "Pizza Hawaii (mit Tomatensauce, Mozzarella, Ananas, Schinken)",
+   207,
+   9.89,
+   17,
+   10.52
+  ],
+  [
+   7141,
+   "X915233",
+   "Pizza tonno (mit Tomatensauce, Mozzarella, Thunfisch, Sardellen, Oliven, Zwiebeln)",
+   228,
+   11.16,
+   15,
+   13.3
+  ],
+  [
+   21,
+   "G614100",
+   "Weiße Rübe/Wasserrübe/Herbstrübe, roh",
+   40,
+   0.99,
+   6.58,
+   0.22
+  ],
+  [
+   41,
+   "T102600",
+   "Bückling (Hering) heiß geräuchert",
+   224,
+   21.2,
+   0,
+   15.5
+  ],
+  [
+   16,
+   "G420100",
+   "Stielmus/Rübstiel, roh",
+   18,
+   1.5,
+   0.81,
+   0.3
+  ],
+  [
+   202,
+   "B511000",
+   "Weizenbrötchen",
+   280,
+   10.09,
+   53.97,
+   1.81
+  ],
+  [
+   256,
+   "F508100",
+   "Maracuja/Passionsfrucht, roh",
+   57,
+   0.71331,
+   9.54,
+   0.2
+  ],
+  [
+   1267,
+   "Q400000",
+   "Pflanzenmargarine Vollfett, angereichert mit Vitaminen",
+   718,
+   0.11,
+   0.163578,
+   79.6
+  ],
+  [
+   6152,
+   "Y859440",
+   "Russische Creme (mit Alkohol) mit Schlagsahne",
+   205,
+   3.9,
+   19.99,
+   11.1
+  ],
+  [
+   5252,
+   "X536143",
+   "Rosenkohl gedünstet, mit Kochschinken",
+   58,
+   6.23,
+   1.77,
+   2.04
+  ],
+  [
+   1250,
+   "M7A6800",
+   "Mascarpone mind. 80 % Fett i. Tr.",
+   395,
+   4.5,
+   3.38,
+   40.33
+  ],
+  [
+   366,
+   "N110000",
+   "Trinkwasser",
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   386,
+   "Q190000",
+   "Mandelöl",
+   900,
+   0,
+   0,
+   100
+  ]
+ ],
+ "skipped": [
+  [
+   239,
+   "F110400",
+   "f nicht numerisch (\"<LOD\")"
+  ],
+  [
+   268,
+   "F603600",
+   "f nicht numerisch (\"<LOD or <LOQ\")"
+  ]
+ ]
+}

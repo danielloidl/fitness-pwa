@@ -1,0 +1,72 @@
+{
+ "01-leer-training-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "02-leer-uebungen-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "03-leer-vorlagen-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "04-training-verlauf-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "05-training-laeuft-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "06-sheet-uebung-waehlen-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "07-sheet-satz-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "08-satz-rekord-nicht-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "09-neuer-rekord-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "10-fehler-satz-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "11-uebungen-liste-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "12-uebung-detail-diagramm-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "13-vorlagen-liste-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "14-sheet-vorlage-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ }
+}

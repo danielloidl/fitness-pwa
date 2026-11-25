@@ -1,0 +1,22 @@
+{
+ "15-fehler-nachtragen-zukunft-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "16-fehler-satz-grenze-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "17-fehler-satz-dezimal-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "18-ladefehler-dunkel": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "15-fehler-nachtragen-zukunft-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "16-fehler-satz-grenze-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "17-fehler-satz-dezimal-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ },
+ "18-ladefehler-hell": {
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "smallTargets": []
+ }
+}

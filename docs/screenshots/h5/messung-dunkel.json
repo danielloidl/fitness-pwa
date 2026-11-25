@@ -1,0 +1,214 @@
+{
+ "messung": {
+  "t1-training-leer-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "e1-essen-leer-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "g1-gewicht-leer-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "s1-einstellungen-leer-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t2-training-gefuellt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t2b-training-gefuellt-ende-tabbar-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t3-training-uebungen-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t4-training-vorlagen-liste-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "e2-essen-gefuellt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "e2b-essen-datumsnavigation-vortag-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "e3-essen-lebensmittel-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "g2-gewicht-gefuellt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "s2-einstellungen-gefuellt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t5-training-sheet-aus-vorlage-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t5b-training-sheet-nachtragen-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "e4-essen-sheet-hinzufuegen-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "g3-gewicht-sheet-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "g4-gewicht-fehler-grenze-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "e5-essen-fehler-menge-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "t6-training-detail-laufend-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t7-training-laufend-karte-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "t8-training-sheet-satz-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "t9-training-fehler-satz-grenze-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "s3-einstellungen-ladefehler-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "e6-essen-ladefehler-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "s4-einstellungen-sicherung-bereit-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "7-export-bereit-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "s5-einstellungen-import-fehler-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "8-export-groesse-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "s6-einstellungen-groessenwarnung-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "k16-satz-1-sheet-vorbelegt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "k16-satz-2-nach-speichern-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "k16-essen-1-menge-vorbelegt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "k16-essen-2-nach-hinzufuegen-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  }
+ },
+ "taps": {
+  "Satz loggen (erster Satz, neues Training, vom Tab Training)": 4,
+  "Satz loggen (weiterer Satz derselben Übung, im laufenden Training)": 2,
+  "(Hinweis) Rückkehr zum Tab Training per Tab-Bar": 1,
+  "Essen hinzufügen (zuletzt benutztes Lebensmittel, vom Tab Essen)": 3
+ }
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "scheme": "light",
+  "tag": "leer",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "gefuellt",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "vorschau",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "dialog",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "fehler",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "light",
+  "tag": "export-bestaetigung",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "leer",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "gefuellt",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "vorschau",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "dialog",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "fehler",
+  "scrollWidth": 390,
+  "small": []
+ },
+ {
+  "scheme": "dark",
+  "tag": "export-bestaetigung",
+  "scrollWidth": 390,
+  "small": []
+ }
+]

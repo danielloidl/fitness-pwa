@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design-Tokens (iOS-Systemfarben). Komponenten verwenden NUR diese Tokens
+   (Tailwind-Klassen wie bg-card, text-label-2, text-accent) – keine Hex-Werte.
+   Dark Mode automatisch über prefers-color-scheme.
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  --c-bg: #f2f2f7; /* grouped background */
+  --c-card: #ffffff; /* secondary grouped background */
+  --c-card-pressed: #e5e5ea;
+  --c-fill: rgb(120 120 128 / 0.12); /* Eingabefelder, Segmented Control */
+  --c-segment: #ffffff; /* aktives Segment */
+  --c-label: #000000;
+  --c-label-2: #606066; /* WCAG AA: ≥ 5,6:1 auf Seitenhintergrund */
+  --c-label-3: rgb(60 60 67 / 0.3);
+  --c-sep: rgb(60 60 67 / 0.29);
+  --c-accent: #0060c0; /* Text/Links, AA ≥ 5,4:1 */
+  --c-accent-fill: #0060c0; /* Hintergrund für Primär-Button/Badge (weiße Schrift) */
+  --c-on-accent: #ffffff;
+  --c-danger: #c70012;
+  --c-success: #34c759;
+  --c-warning: #ff9500;
+  --c-on-danger: #ffffff;
+  --c-on-warning: #000000;
+  --c-on-success: #000000;
+  --c-bar: rgb(249 249 249 / 0.88); /* Tab-Bar / Navigationsleiste (Blur) */
+  --c-scrim: rgb(0 0 0 / 0.4);
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.04);
+  --sh-sheet: 0 -8px 40px rgb(0 0 0 / 0.18);
+
+  --tabbar-h: 49px;
+  --navbar-h: 44px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #000000;
+    --c-card: #1c1c1e;
+    --c-card-pressed: #2c2c2e;
+    --c-fill: rgb(120 120 128 / 0.24);
+    --c-segment: #636366;
+    --c-label: #ffffff;
+    --c-label-2: rgb(235 235 245 / 0.6);
+    --c-label-3: rgb(235 235 245 / 0.3);
+    --c-sep: rgb(84 84 88 / 0.65);
+    --c-accent: #0a84ff;
+    --c-accent-fill: #0a6cd6;
+    --c-danger: #ff453a;
+    --c-on-danger: #000000;
+    --c-success: #30d158;
+    --c-warning: #ff9f0a;
+    --c-bar: rgb(29 29 31 / 0.88);
+    --c-scrim: rgb(0 0 0 / 0.6);
+    --sh-card: none;
+    --sh-sheet: 0 -8px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Tokens als Tailwind-Utilities (bg-bg, bg-card, text-label, text-label-2, text-accent, border-sep, …) */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-card: var(--c-card);
+  --color-card-pressed: var(--c-card-pressed);
+  --color-fill: var(--c-fill);
+  --color-segment: var(--c-segment);
+  --color-label: var(--c-label);
+  --color-label-2: var(--c-label-2);
+  --color-label-3: var(--c-label-3);
+  --color-sep: var(--c-sep);
+  --color-accent: var(--c-accent);
+  --color-accent-fill: var(--c-accent-fill);
+  --color-on-danger: var(--c-on-danger);
+  --color-on-warning: var(--c-on-warning);
+  --color-on-success: var(--c-on-success);
+  --color-on-accent: var(--c-on-accent);
+  --color-danger: var(--c-danger);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-bar: var(--c-bar);
+  --color-scrim: var(--c-scrim);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+
+  /* iOS-Typografieskala */
+  --text-large-title: 34px;
+  --text-large-title--line-height: 41px;
+  --text-title-1: 28px;
+  --text-title-1--line-height: 34px;
+  --text-title-2: 22px;
+  --text-title-2--line-height: 28px;
+  --text-body: 17px;
+  --text-body--line-height: 22px;
+  --text-callout: 16px;
+  --text-callout--line-height: 21px;
+  --text-footnote: 13px;
+  --text-footnote--line-height: 18px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+
+  --radius-card: 12px;
+  --radius-sheet: 16px;
+
+  --shadow-card: var(--sh-card);
+  --shadow-sheet: var(--sh-sheet);
+
+  --animate-page-in: page-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-sheet-up: sheet-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 200ms ease-out both;
+  --animate-pop-in: pop-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Basis
+   ========================================================================== */
+/* Im Layer „base“, damit Tailwind-Utilities (z. B. text-accent auf Buttons) Vorrang haben. */
+@layer base {
+html {
+  background: var(--c-bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-label);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Eingaben immer >= 16 px (verhindert Zoom auf iOS) */
+input, select, textarea {
+  font-size: 17px;
+}
+
+/* Sichtbarer Fokus für Tastatur/Screenreader */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+}
+
+/* Press-State für Buttons/Zeilen: leichtes Abdunkeln + Scale 0.98 */
+@layer components {
+  .pressable {
+    transition: transform 150ms ease-out, opacity 150ms ease-out, background-color 150ms ease-out;
+  }
+  .pressable:active {
+    transform: scale(0.98);
+    opacity: 0.8;
+  }
+}
+
+/* Bewegung reduzieren, wenn vom System gewünscht */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

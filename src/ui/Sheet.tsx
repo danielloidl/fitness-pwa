@@ -1,0 +1,60 @@
+import { useId, useRef } from 'react'
+import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { useOverlay } from './useOverlay'
+
+/**
+ * Bottom Sheet (Modal) mit Griff, Backdrop, Slide-Up-Animation.
+ * Schließt per Tippen außerhalb, Escape oder „Schließen“-Button.
+ * Nutzung:
+ *   <Sheet open={offen} onClose={() => setOffen(false)} title="Neue Übung">
+ *     <TextField label="Name" … />
+ *     <Button fullWidth size="large">Speichern</Button>
+ *   </Sheet>
+ */
+export interface SheetProps {
+  open: boolean
+  onClose: () => void
+  title: string
+  closeLabel?: string
+  children: ReactNode
+}
+
+export function Sheet({ open, onClose, title, closeLabel = 'Schließen', children }: SheetProps) {
+  const titleId = useId()
+  const panelRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  useOverlay({ open, containerRef, initialFocusRef: panelRef, onEscape: onClose })
+
+  if (!open) return null
+
+  return createPortal(
+    <div ref={containerRef} className="fixed inset-0 z-50 flex items-end justify-center">
+      <div className="absolute inset-0 animate-fade-in bg-scrim" data-testid="sheet-backdrop" onClick={onClose} />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="relative flex max-h-[92dvh] overscroll-contain w-full max-w-xl animate-sheet-up flex-col rounded-t-sheet bg-bg border-t border-sep shadow-sheet outline-none"
+      >
+        <div className="mx-auto mt-2 h-1.5 w-9 shrink-0 rounded-full bg-label-3" aria-hidden="true" />
+        <div className="flex min-h-11 shrink-0 items-center justify-between px-4 pt-1">
+          <h2 id={titleId} className="text-body font-semibold">
+            {title}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="pressable -mr-2 min-h-11 min-w-11 px-2 text-body text-accent"
+          >
+            {closeLabel}
+          </button>
+        </div>
+        <div className="overflow-y-auto overscroll-contain px-4 pb-[calc(1rem+var(--sab))] pt-2">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  )
+}

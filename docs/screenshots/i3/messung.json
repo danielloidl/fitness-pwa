@@ -1,0 +1,151 @@
+{
+ "results": [
+  {
+   "scheme": "light",
+   "tag": "ladefehler",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 2
+  },
+  {
+   "scheme": "light",
+   "tag": "sheet-leer",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 2
+  },
+  {
+   "scheme": "light",
+   "tag": "suche-apfel",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 50
+  },
+  {
+   "scheme": "light",
+   "tag": "aepfel-zeilen",
+   "rows": 50
+  },
+  {
+   "scheme": "light",
+   "tag": "auswahl-menge",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 1
+  },
+  {
+   "scheme": "light",
+   "tag": "keine-treffer",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 1
+  },
+  {
+   "scheme": "light",
+   "tag": "offline",
+   "rows": 50,
+   "first": "Apfel rohpro 100 g: 58 kcal · E 0,4 · KH 11,7 · F 0,5",
+   "error": false,
+   "online": false
+  },
+  {
+   "scheme": "light",
+   "tag": "datenquellen",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [],
+   "rows": 0
+  },
+  {
+   "scheme": "dark",
+   "tag": "ladefehler",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 2
+  },
+  {
+   "scheme": "dark",
+   "tag": "sheet-leer",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 2
+  },
+  {
+   "scheme": "dark",
+   "tag": "suche-apfel",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 50
+  },
+  {
+   "scheme": "dark",
+   "tag": "aepfel-zeilen",
+   "rows": 50
+  },
+  {
+   "scheme": "dark",
+   "tag": "auswahl-menge",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 1
+  },
+  {
+   "scheme": "dark",
+   "tag": "keine-treffer",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [
+    17
+   ],
+   "rows": 1
+  },
+  {
+   "scheme": "dark",
+   "tag": "datenquellen",
+   "scrollWidth": 390,
+   "dialogScrollWidth": 390,
+   "small": [],
+   "inputFontPx": [],
+   "rows": 0
+  }
+ ],
+ "notes": []
+}

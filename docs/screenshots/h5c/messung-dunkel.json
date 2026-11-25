@@ -1,0 +1,147 @@
+{
+ "messung": {
+  "h5c-1-sicherung-bereit-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-2-import-vorschau-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-2b-import-vorschau-ende-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-3a-nach-sichern-ohne-scrollen-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-3b-nach-sichern-zweitschritt-in-vorschau-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-4-dialog-warntext-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-5-download-gestartet-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-6-lesefehler-import-gesperrt-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-8-essen-sheet-zieltag-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "h5c-9a-essen-sheet-nach-tageswechsel-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "h5c-9b-essen-nach-hinzufuegen-nachbartag-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-10-essen-aktualisierungsfehler-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-10b-essen-nach-erneut-laden-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-11-essen-ziel-ueberschritten-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  },
+  "h5c-12a-training-satz-sheet-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": 17,
+   "smallTargets": []
+  },
+  "h5c-12b-training-satz-oeffnen-fehler-dunkel": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "minInputFont": null,
+   "smallTargets": []
+  }
+ },
+ "notes": {
+  "sichtbarkeit-zweitschritt-ohne-scrollen": {
+   "top": 793,
+   "bottom": 843,
+   "tabbarTop": 760,
+   "viewport": 844
+  },
+  "abstaende": {
+   "gapOben": 16,
+   "gapUnten": 12
+  },
+  "downloads-ausgeloest": 1,
+  "import-button-disabled": true,
+  "demo-hash-nach-aufruf": "#/training",
+  "demo-seite-sichtbar": false,
+  "sheet-zieltag-text": "Für So., 22.11.2026",
+  "sheet-zieltag-nach-tageswechsel": "Für So., 22.11.2026",
+  "notice-nachbartag": true,
+  "aktualisierungsfehler-sichtbar": true,
+  "progressbar": [
+   {
+    "now": "600",
+    "max": "600",
+    "label": "Kalorien",
+    "w": 326
+   },
+   {
+    "now": "94.5",
+    "max": "150",
+    "label": "Eiweiß",
+    "w": 101
+   },
+   {
+    "now": "116.4",
+    "max": "280",
+    "label": "Kohlenhydrate",
+    "w": 101
+   },
+   {
+    "now": "11.5",
+    "max": "70",
+    "label": "Fett",
+    "w": 101
+   }
+  ],
+  "satz-fehler-sichtbar": true
+ }
+}
