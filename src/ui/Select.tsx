@@ -33,7 +33,7 @@ export function Select<T extends string>({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value as T)}
-          className="min-h-11 w-full appearance-none rounded-card bg-card pl-4 pr-10 text-body shadow-card"
+          className="min-h-12 w-full appearance-none rounded-inner bg-card-2 pl-4 pr-10 text-body"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
@@ -57,8 +57,8 @@ export function Select<T extends string>({
 }
 
 /**
- * Segmentierte Auswahl (2–4 kurze Optionen).
- * Nutzung: <SegmentedControl label="Mahlzeit" value={m} onChange={setM} options={[…]} />
+ * Segmentierte Auswahl (2–4 kurze Optionen): 40 px sichtbar, Tippfläche 44 px.
+ * Nutzung: <SegmentedControl label="Darstellung" value={t} onChange={setT} options={[…]} />
  */
 export function SegmentedControl<T extends string>({
   label,
@@ -86,7 +86,7 @@ export function SegmentedControl<T extends string>({
     move(i, d)
   }
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-[9px] bg-fill p-0.5">
+    <div role="radiogroup" aria-label={label} className="flex rounded-inner bg-fill px-0.5">
       {options.map((o, i) => {
         const active = o.value === value
         return (
@@ -101,12 +101,16 @@ export function SegmentedControl<T extends string>({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.value)}
-            className={cx(
-              'min-h-11 flex-1 rounded-[7px] px-2 text-callout transition-colors duration-200',
-              active ? 'bg-segment font-semibold shadow-card' : 'text-label',
-            )}
+            className="flex min-h-11 flex-1 items-stretch py-0.5"
           >
-            {o.label}
+            <span
+              className={cx(
+                'flex flex-1 items-center justify-center rounded-[12px] px-2 text-callout transition-colors duration-200',
+                active ? 'bg-segment font-semibold shadow-card' : 'text-label',
+              )}
+            >
+              {o.label}
+            </span>
           </button>
         )
       })}

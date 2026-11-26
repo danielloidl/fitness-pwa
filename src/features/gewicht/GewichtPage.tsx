@@ -9,7 +9,9 @@ import {
 } from '../../db'
 import type { BodyWeight } from '../../types'
 import {
+  Badge,
   Button,
+  Card,
   ConfirmDialog,
   EmptyState,
   formatUnit,
@@ -20,6 +22,7 @@ import {
   NumberField,
   Page,
   parseDecimal,
+  PlusIcon,
   ScaleIcon,
   SectionHeader,
   Sheet,
@@ -27,6 +30,7 @@ import {
 } from '../../ui'
 import {
   buildChartData,
+  changeToPreviousWeek,
   formatDateFull,
   formatDateShort,
   latestEntry,
@@ -48,6 +52,12 @@ interface SheetState {
   value: string
   /** true, sobald der Nutzer das kg-Feld selbst bearbeitet hat (dann nie still überschreiben). */
   edited?: boolean
+}
+
+/** „+0,3 kg zur Vorwoche“; Zu- oder Abnahme wird nicht bewertet (keine Warn- oder Erfolgsfarbe). */
+function changeText(change: number): string {
+  if (change === 0) return 'Unverändert zur Vorwoche'
+  return `${change > 0 ? '+' : '−'}${formatUnit(Math.abs(change), 'kg')} zur Vorwoche`
 }
 
 export default function GewichtPage() {
@@ -74,6 +84,7 @@ export default function GewichtPage() {
 
   const list = entries ?? []
   const last = latestEntry(list)
+  const change = changeToPreviousWeek(list)
   const byDate = (date: string) => list.find((x) => x.date === date)
 
   function openNew() {
@@ -166,22 +177,31 @@ export default function GewichtPage() {
       ) : (
         <>
           {last ? (
-            <p className="mx-4 mb-3 text-callout text-label-2">
-              Letzter Eintrag: {formatUnit(last.kg, 'kg')} am {formatDateShort(last.date)}
-            </p>
+            <Card hero className="mx-4 flex flex-col items-center text-center" data-testid="current-weight">
+              <p className="text-footnote text-label-2">Aktuelles Gewicht</p>
+              <p className="font-rounded text-display">{formatUnit(last.kg, 'kg')}</p>
+              <p className="mt-1 text-footnote text-label-2">Letzter Eintrag am {formatDateShort(last.date)}</p>
+              {change !== undefined ? (
+                <p className="mt-2">
+                  <Badge tone="run">{changeText(change)}</Badge>
+                </p>
+              ) : null}
+            </Card>
           ) : null}
-          <div className="mx-4 mb-4">
-            <Button fullWidth size="large" onClick={openNew}>
-              Gewicht eintragen
-            </Button>
-          </div>
-          <div className="mx-4 mb-2">
+          <div className="mx-4 mt-3">
             <LineChart
               data={buildChartData(list)}
               unit="kg"
               label="Körpergewicht"
               emptyText="Für den Verlauf braucht es mindestens zwei Einträge."
+              area
             />
+          </div>
+          <div className="mx-4 mt-3">
+            <Button fullWidth size="large" onClick={openNew}>
+              <PlusIcon width={20} height={20} />
+              Gewicht eintragen
+            </Button>
           </div>
           <SectionHeader>Einträge</SectionHeader>
           <ListGroup footer="Tippen zum Ändern oder Löschen">

@@ -11,11 +11,9 @@ vi.mock('../features/essen/EssenPage', () => {
 })
 
 beforeEach(() => {
-  vi.stubGlobal('scrollTo', vi.fn())
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 afterEach(() => {
-  vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
 

@@ -11,7 +11,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'success' 
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className="relative mx-4 overflow-hidden rounded-card bg-card py-3 pl-5 pr-4 text-callout shadow-card"
+      className="relative mx-4 overflow-hidden rounded-inner bg-card py-3 pl-5 pr-4 text-callout shadow-card"
     >
       <span className={cx('absolute inset-y-0 left-0 w-1', bar)} aria-hidden="true" />
       {children}

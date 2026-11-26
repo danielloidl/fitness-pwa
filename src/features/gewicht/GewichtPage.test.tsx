@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getAllBodyWeights, todayDateString, upsertBodyWeightByDate } from '../../db'
@@ -19,7 +19,6 @@ vi.mock('../../ui/LineChartInner', () => ({
 beforeEach(async () => {
   await resetDb()
   chartProps.last = undefined
-  vi.stubGlobal('scrollTo', vi.fn())
 })
 afterEach(async () => {
   vi.unstubAllGlobals()
@@ -33,6 +32,15 @@ const NBSP = String.fromCharCode(0xa0)
 const kg = (s: string) => `${s} kg`
 // Rohtext (textContent) behält das geschützte Leerzeichen zwischen Wert und Einheit.
 const kgRaw = (s: string) => `${s}${NBSP}kg`
+
+/** M2: Wert und Datum des letzten Eintrags stehen in der Hero-Karte (vorher ein Satz „Letzter Eintrag: …“). */
+async function latest(value: string, day?: string) {
+  await waitFor(() => {
+    const hero = screen.getByTestId('current-weight')
+    expect(within(hero).getByText(kg(value))).toBeInTheDocument()
+    if (day) expect(within(hero).getByText(`Letzter Eintrag am ${day}`)).toBeInTheDocument()
+  })
+}
 
 describe('Leerzustand', () => {
   it('zeigt „Noch kein Gewicht eingetragen“ mit Button, der das Sheet öffnet', async () => {
@@ -55,7 +63,7 @@ describe('Erfassen', () => {
     await user.type(field, '82,4')
     await user.click(within(dialog).getByRole('button', { name: 'Speichern' }))
 
-    expect(await screen.findByText(new RegExp(`Letzter Eintrag: ${kg('82,4')} am`))).toBeInTheDocument()
+    await latest('82,4')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     const rows = await getAllBodyWeights()
     expect(rows).toHaveLength(1)
@@ -127,7 +135,7 @@ describe('Pro Tag ein Eintrag', () => {
     await user.type(field, '82,6')
     await user.click(within(dialog).getByRole('button', { name: 'Ersetzen' }))
 
-    await screen.findByText(new RegExp(`Letzter Eintrag: ${kg('82,6')}`))
+    await latest('82,6')
     const rows = await getAllBodyWeights()
     expect(rows).toHaveLength(1)
     expect(rows[0]!.kg).toBe(82.6)
@@ -200,7 +208,7 @@ describe('Liste, Ändern und Löschen', () => {
   it('listet neueste zuerst mit deutschem Datum und Wert, Kopfzeile nennt den letzten Eintrag', async () => {
     await seed()
     render(<GewichtPage />)
-    expect(await screen.findByText(`Letzter Eintrag: ${kg('82,1')} am 04.11.`)).toBeInTheDocument()
+    await latest('82,1', '04.11.')
     const items = within(screen.getByRole('list')).getAllByRole('listitem')
     expect(items.map((li) => li.textContent)).toEqual([
       `04.11.2026${kgRaw('82,1')}`,
@@ -215,6 +223,7 @@ describe('Liste, Ändern und Löschen', () => {
     await screen.findByTestId('chart')
     expect(chartProps.last).toEqual({
       unit: 'kg',
+      area: true,
       data: [
         { x: '30.10.', y: 82.9 },
         { x: '01.11.', y: 82.4 },
@@ -260,7 +269,7 @@ describe('Liste, Ändern und Löschen', () => {
 
     await user.click(screen.getByRole('button', { name: 'Eintrag löschen' }))
     await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Löschen' }))
-    await screen.findByText(`Letzter Eintrag: ${kg('82,4')} am 01.11.`)
+    await latest('82,4', '01.11.')
     const rows = await getAllBodyWeights()
     expect(rows.map((r) => r.date)).toEqual(['2026-10-30', '2026-11-01'])
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -270,7 +279,7 @@ describe('Liste, Ändern und Löschen', () => {
     const d = makeBodyWeight({ date: '2026-12-31', kg: 90 })
     await upsertBodyWeightByDate(d.date, d.kg)
     render(<GewichtPage />)
-    expect(await screen.findByText(`Letzter Eintrag: ${kg('90')} am 31.12.`)).toBeInTheDocument()
+    await latest('90', '31.12.')
   })
 })
 
@@ -288,11 +297,11 @@ describe('Laden und Fehler', () => {
     const user = userEvent.setup()
     render(<GewichtPage />)
     expect(await screen.findByText('Gewicht konnte nicht geladen werden')).toBeInTheDocument()
-    expect(screen.queryByText(/Letzter Eintrag/)).not.toBeInTheDocument()
+    expect(screen.queryByTestId('current-weight')).not.toBeInTheDocument()
 
     await db.open()
     await user.click(screen.getByRole('button', { name: 'Erneut laden' }))
-    expect(await screen.findByText(`Letzter Eintrag: ${kg('82,1')} am 04.11.`)).toBeInTheDocument()
+    await latest('82,1', '04.11.')
     expect(screen.queryByText('Gewicht konnte nicht geladen werden')).not.toBeInTheDocument()
   })
 
@@ -349,8 +358,58 @@ describe('Diagramm und Reihenfolge (Seite)', () => {
       await upsertBodyWeightByDate(date, w)
     }
     render(<GewichtPage />)
-    await screen.findByText(`Letzter Eintrag: ${kg('82,1')} am 04.11.`)
+    await latest('82,1', '04.11.')
     const items = within(screen.getByRole('list')).getAllByRole('listitem')
     expect(items.map((li) => li.textContent?.slice(0, 10))).toEqual(['04.11.2026', '01.11.2026', '30.10.2026'])
+  })
+})
+
+describe('Hero-Karte und Veränderung zur Vorwoche', () => {
+  const hero = () => screen.findByTestId('current-weight')
+
+  it('zeigt den letzten Wert nach Datum und die Differenz zum letzten Eintrag der Vorwoche', async () => {
+    // Woche 02.–08.11.: 83 und 82,4 (der spätere zählt); Woche 09.–15.11.: 82,1
+    await upsertBodyWeightByDate('2026-11-11', 82.1)
+    await upsertBodyWeightByDate('2026-11-08', 82.4)
+    await upsertBodyWeightByDate('2026-11-02', 83)
+    render(<GewichtPage />)
+    await latest('82,1', '11.11.')
+    expect(await hero()).toHaveTextContent('Aktuelles Gewicht')
+    expect(await hero()).toHaveTextContent('−0,3 kg zur Vorwoche')
+  })
+
+  it('Zunahme mit Pluszeichen', async () => {
+    await upsertBodyWeightByDate('2026-11-05', 81)
+    await upsertBodyWeightByDate('2026-11-12', 82.5)
+    render(<GewichtPage />)
+    expect(await hero()).toHaveTextContent('+1,5 kg zur Vorwoche')
+  })
+
+  it('gleicher Wert: „Unverändert zur Vorwoche“', async () => {
+    await upsertBodyWeightByDate('2026-11-05', 82)
+    await upsertBodyWeightByDate('2026-11-12', 82.04)
+    render(<GewichtPage />)
+    expect(await hero()).toHaveTextContent('Unverändert zur Vorwoche')
+  })
+
+  it.each([
+    ['nur ein Eintrag', [['2026-11-12', 82]]],
+    ['nur Einträge derselben Woche', [['2026-11-09', 83], ['2026-11-12', 82]]],
+    ['letzter früherer Eintrag liegt vor der Vorwoche', [['2026-10-30', 85], ['2026-11-12', 82]]],
+  ] as const)('ohne Vergleichswert kein Etikett: %s', async (_, data) => {
+    for (const [date, w] of data) await upsertBodyWeightByDate(date, w)
+    render(<GewichtPage />)
+    await latest('82')
+    expect(await hero()).not.toHaveTextContent('Vorwoche')
+  })
+
+  it('Reihenfolge auf der Seite: Hero, Diagramm, „Gewicht eintragen“, Verlauf', async () => {
+    await upsertBodyWeightByDate('2026-11-05', 81)
+    await upsertBodyWeightByDate('2026-11-12', 82)
+    render(<GewichtPage />)
+    const parts = [await hero(), await screen.findByRole('img', { name: /Körpergewicht/ }), screen.getByRole('button', { name: 'Gewicht eintragen' }), screen.getByRole('list')]
+    for (let i = 1; i < parts.length; i++) {
+      expect(parts[i - 1]!.compareDocumentPosition(parts[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    }
   })
 })

@@ -1,9 +1,10 @@
 import { useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { cx } from './cx'
 import { useOverlay } from './useOverlay'
 
 /**
- * Bestätigungsdialog im iOS-Alert-Stil (zentriert, zwei Aktionen).
+ * Bestätigungsdialog (zentriert, zwei Pill-Aktionen).
  * Nutzung: <ConfirmDialog open={x} title="Übung löschen?" message="Das kann nicht rückgängig gemacht werden."
  *            confirmLabel="Löschen" destructive onConfirm={…} onCancel={…} />
  */
@@ -37,38 +38,39 @@ export function ConfirmDialog({
   if (!open) return null
 
   return createPortal(
-    <div ref={containerRef} className="fixed inset-0 z-[60] flex items-center justify-center px-10">
+    <div ref={containerRef} className="fixed inset-0 z-[60] flex items-center justify-center px-8">
       <div className="absolute inset-0 animate-fade-in bg-scrim" data-testid="dialog-backdrop" onClick={onCancel} />
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={message ? msgId : undefined}
-        className="relative w-full max-w-[280px] animate-pop-in overflow-hidden rounded-[14px] bg-bar text-center backdrop-blur-xl backdrop-saturate-150"
+        className="relative w-full max-w-[320px] animate-pop-in rounded-sheet bg-card p-5 text-center shadow-sheet"
       >
-        <div className="px-4 pb-4 pt-5">
-          <h2 id={titleId} className="text-body font-semibold">
-            {title}
-          </h2>
-          {message ? (
-            <p id={msgId} className="mt-1 text-footnote text-label">
-              {message}
-            </p>
-          ) : null}
-        </div>
-        <div className="flex border-t border-sep">
+        <h2 id={titleId} className="text-headline">
+          {title}
+        </h2>
+        {message ? (
+          <p id={msgId} className="mt-1 text-callout text-label-2">
+            {message}
+          </p>
+        ) : null}
+        <div className="mt-5 flex flex-wrap gap-2">
           <button
             ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className="pressable min-h-11 flex-1 border-r border-sep text-body text-accent"
+            className="pressable min-h-11 flex-1 rounded-pill bg-card-2 px-4 py-[11px] text-headline text-label"
           >
             {cancelLabel}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`pressable min-h-11 flex-1 text-body font-semibold ${destructive ? 'text-danger' : 'text-accent'}`}
+            className={cx(
+              'pressable min-h-11 flex-1 rounded-pill px-4 py-[11px] text-headline',
+              destructive ? 'bg-danger text-on-danger' : 'bg-accent-fill text-on-accent',
+            )}
           >
             {confirmLabel}
           </button>

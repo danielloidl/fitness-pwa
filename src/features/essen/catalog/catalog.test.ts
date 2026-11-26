@@ -114,20 +114,44 @@ describe('searchCatalog', () => {
     expect(names(searchCatalog('skartof', ITEMS))).toEqual(['Süßkartoffel, roh'])
   })
 
-  it('mehrere Suchwörter: alle müssen vorkommen, Reihenfolge egal', () => {
-    expect(names(searchCatalog('roh apfel', ITEMS))).toEqual(['Apfel, roh'])
-    expect(names(searchCatalog('apfel roh', ITEMS))).toEqual(['Apfel, roh'])
-    expect(names(searchCatalog('apfel gekocht', ITEMS))).toEqual([])
+  it('mehrere Suchwörter: Treffer mit allen Wörtern zuerst (Reihenfolge egal), danach unvollständige', () => {
+    // nur „Apfel, roh“ hat beide Wörter; weil das weniger als 5 sind, folgen die Einwort-Treffer (Namensanfang zuerst)
+    const rohApfel = [
+      'Apfel, roh',
+      'Äpfel, getrocknet',
+      'Apfelsaft',
+      'Apfelmus, ungezuckert',
+      'Birne, roh',
+      'Gurke, roh',
+      'Lachs, roh',
+      'Banane, roh',
+      'Orange, roh',
+      'Tomate, roh',
+      'Süßkartoffel, roh',
+      'Hähnchenbrust, roh',
+      'Hühnerei, Vollei, roh',
+    ]
+    expect(names(searchCatalog('roh apfel', ITEMS))).toEqual(rohApfel)
+    expect(names(searchCatalog('apfel roh', ITEMS))).toEqual(rohApfel)
+    // kein Name enthält beide Wörter → nur Einwort-Treffer (K24: ein Wort leert die Suche nicht)
+    expect(names(searchCatalog('apfel gekocht', ITEMS))).toEqual([
+      'Apfel, roh',
+      'Äpfel, getrocknet',
+      'Apfelsaft',
+      'Apfelmus, ungezuckert',
+      'Kartoffel, gekocht',
+      'Reis, Langkorn, gekocht',
+    ])
   })
 
   it('Ranking: Wortanfang vor Teilstring', () => {
     const list: CatalogItem[] = [
       { name: 'Ananasapfel', kcal: 1, protein: 0, carbs: 0, fat: 0 },
       { name: 'Apfel', kcal: 2, protein: 0, carbs: 0, fat: 0 },
-      { name: 'Roter Apfelkuchen', kcal: 3, protein: 0, carbs: 0, fat: 0 },
+      { name: 'Roter Apfelbaum', kcal: 3, protein: 0, carbs: 0, fat: 0 },
     ]
-    // „Apfel“ (Wortanfang, kürzer) vor „Roter Apfelkuchen“ (Wortanfang, länger) vor „Ananasapfel“ (nur Teilstring)
-    expect(names(searchCatalog('apfel', list))).toEqual(['Apfel', 'Roter Apfelkuchen', 'Ananasapfel'])
+    // „Apfel“ (Wortanfang, kürzer) vor „Roter Apfelbaum“ (Wortanfang, länger) vor „Ananasapfel“ (nur Teilstring)
+    expect(names(searchCatalog('apfel', list))).toEqual(['Apfel', 'Roter Apfelbaum', 'Ananasapfel'])
   })
 
   it('Ranking: bei gleichem Rang kürzerer Name zuerst, bei Gleichstand bleibt die Quellreihenfolge', () => {
@@ -163,9 +187,10 @@ describe('searchCatalog', () => {
 
   it('Ranking-Stufen gegeneinander: Namensanfang (ganzes Wort, Wortanfang) vor später im Namen vor Teilstring', () => {
     const mk = (name: string): CatalogItem => ({ name, kcal: 1, protein: 0, carbs: 0, fat: 0 })
-    const list = [mk('Bratapfel'), mk('Quarkauflauf mit Apfel'), mk('Apfelkuchen'), mk('Apfel Sorte'), mk('Roter Apfelsaft'), mk('Apfel')]
-    // Apfel (0, kurz) < Apfel Sorte (0, länger) < Apfelkuchen (1) < Quarkauflauf mit Apfel (2) < Roter Apfelsaft (3) < Bratapfel (4)
-    expect(names(searchCatalog('apfel', list))).toEqual(['Apfel', 'Apfel Sorte', 'Apfelkuchen', 'Quarkauflauf mit Apfel', 'Roter Apfelsaft', 'Bratapfel'])
+    const list = [mk('Bratapfel'), mk('Quark und Apfel'), mk('Apfelbaum'), mk('Apfel Sorte'), mk('Roter Apfelsaft'), mk('Apfel')]
+    // Namen ohne Gerichtsmerkmal (die wertet K25 ab, eigene Tests in ranking.test.ts), damit hier nur die Position zählt
+    // Apfel (0, kurz) < Apfel Sorte (0, länger) < Apfelbaum (1) < Quark und Apfel (2) < Roter Apfelsaft (3) < Bratapfel (4)
+    expect(names(searchCatalog('apfel', list))).toEqual(['Apfel', 'Apfel Sorte', 'Apfelbaum', 'Quark und Apfel', 'Roter Apfelsaft', 'Bratapfel'])
   })
 
   it('Ranking bei mehreren Suchwörtern: die Summe der Wortgüten entscheidet (nicht nur Treffer ja/nein)', () => {

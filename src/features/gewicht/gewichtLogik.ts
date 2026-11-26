@@ -64,3 +64,26 @@ export function parseWeight(input: string, parse: (s: string) => number | null):
   }
   return { ok: true, kg }
 }
+
+const DAY_MS = 86_400_000
+
+/** Montag der Kalenderwoche (Mo–So) als Zeitwert; UTC, damit Zeitumstellungen nichts verschieben. */
+function mondayOf(date: string): number {
+  const d = new Date(`${date}T00:00:00Z`)
+  return d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY_MS
+}
+
+/**
+ * Veränderung zur Vorwoche: letzter Eintrag minus der letzte Eintrag der Kalenderwoche (Mo–So) VOR der Woche des
+ * letzten Eintrags, auf 0,1 kg gerundet. Gibt es in dieser Vorwoche keinen Eintrag, gibt es keinen Vergleich
+ * (undefined) – ältere Werte werden nicht als „Vorwoche“ ausgegeben.
+ */
+export function changeToPreviousWeek(entries: readonly BodyWeight[]): number | undefined {
+  const newest = sortNewestFirst(entries)
+  const last = newest[0]
+  if (!last) return undefined
+  const previousMonday = mondayOf(last.date) - 7 * DAY_MS
+  const reference = newest.find((e) => mondayOf(e.date) === previousMonday)
+  if (!reference) return undefined
+  return Math.round((last.kg - reference.kg) * 10) / 10 || 0
+}

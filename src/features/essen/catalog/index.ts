@@ -1,6 +1,8 @@
 export { normalize } from './normalize'
 export { searchCatalog, searchFoods, searchTokens, DEFAULT_LIMIT } from './search'
 export type { CatalogItem, FoodHit } from './search'
+export { orderFoodsByUsage, foodUsage, HALF_LIFE_DAYS } from './usage'
+export type { FoodUsage, UsageEntry } from './usage'
 export { ensureFoodFromCatalog, removeFoodIfUnused, FoodTakeoverError } from './ensureFood'
 export type { EnsuredFood } from './ensureFood'
 export { CatalogLoadError, createCatalogLoader, mapRawCatalog } from './loader'

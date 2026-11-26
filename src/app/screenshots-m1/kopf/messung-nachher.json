@@ -1,0 +1,422 @@
+{
+ "nachher-essen-hell-sat47": {
+  "titelOben": 50,
+  "titelUnten": 88,
+  "titelRechts": 99,
+  "knopf": null,
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat47": {
+  "titelOben": 50,
+  "titelUnten": 88,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat47-scroll8": {
+  "titelOben": 42,
+  "titelUnten": 80,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat47-scroll14": {
+  "titelOben": 36,
+  "titelUnten": 74,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat47-scroll25": {
+  "titelOben": 25,
+  "titelUnten": 63,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat47-scroll60": {
+  "titelOben": -10,
+  "titelUnten": 28,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat47-scroll400": {
+  "titelOben": -350,
+  "titelUnten": -312,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-essen-dunkel-sat47": {
+  "titelOben": 50,
+  "titelUnten": 88,
+  "titelRechts": 99,
+  "knopf": null,
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat47": {
+  "titelOben": 50,
+  "titelUnten": 88,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat47-scroll8": {
+  "titelOben": 42,
+  "titelUnten": 80,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat47-scroll14": {
+  "titelOben": 36,
+  "titelUnten": 74,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat47-scroll25": {
+  "titelOben": 25,
+  "titelUnten": 63,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat47-scroll60": {
+  "titelOben": -10,
+  "titelUnten": 28,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat47-scroll400": {
+  "titelOben": -350,
+  "titelUnten": -312,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 47,
+   "unten": 91,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-essen-hell-sat0": {
+  "titelOben": 3,
+  "titelUnten": 41,
+  "titelRechts": 99,
+  "knopf": null,
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat0": {
+  "titelOben": 3,
+  "titelUnten": 41,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat0-scroll8": {
+  "titelOben": -5,
+  "titelUnten": 33,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat0-scroll14": {
+  "titelOben": -11,
+  "titelUnten": 27,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat0-scroll25": {
+  "titelOben": -22,
+  "titelUnten": 16,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat0-scroll60": {
+  "titelOben": -57,
+  "titelUnten": -19,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-hell-sat0-scroll400": {
+  "titelOben": -397,
+  "titelUnten": -359,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(255, 255, 255)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-essen-dunkel-sat0": {
+  "titelOben": 3,
+  "titelUnten": 41,
+  "titelRechts": 99,
+  "knopf": null,
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat0": {
+  "titelOben": 3,
+  "titelUnten": 41,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat0-scroll8": {
+  "titelOben": -5,
+  "titelUnten": 33,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgba(0, 0, 0, 0)",
+  "kompaktSichtbar": false,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat0-scroll14": {
+  "titelOben": -11,
+  "titelUnten": 27,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat0-scroll25": {
+  "titelOben": -22,
+  "titelUnten": 16,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat0-scroll60": {
+  "titelOben": -57,
+  "titelUnten": -19,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ },
+ "nachher-demo-dunkel-sat0-scroll400": {
+  "titelOben": -397,
+  "titelUnten": -359,
+  "titelRechts": 106,
+  "knopf": {
+   "oben": 0,
+   "unten": 44,
+   "links": 330,
+   "breite": 44,
+   "hoehe": 44,
+   "antippbar": true
+  },
+  "leisteDeckend": "rgb(26, 29, 34)",
+  "kompaktSichtbar": true,
+  "scrollWidth": 390
+ }
+}

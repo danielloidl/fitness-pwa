@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup „Hell &amp; modern“ – Fitness-PWA (Welle 7, D)</title>
+<style>
+  /* Statisches Mockup, nicht Teil der App. Werte = docs/design/spezifikation.md */
+  .t-hell {
+    --bg:#F4F5F7; --card:#FFFFFF; --card2:#EEF0F3; --label:#14161A; --label2:#5A606B; --label3:#A9AEB8; --sep:#DADDE3;
+    --accent:#0B7A53; --accent-fill:#0B7A53; --on-accent:#FFFFFF; --accent-soft:#E3F4EC; --on-accent-soft:#0A6646;
+    --ring:#0E8F61; --track:#E4E7EC; --protein:#3D5AFE; --carbs:#B87500; --fat:#D63C72;
+    --warning:#F0A000; --on-warning:#14161A; --danger:#C4231C; --bar:#FFFFFF; --segment:#FFFFFF;
+    --sh-card:0 1px 2px rgb(20 22 26 / .04), 0 6px 20px rgb(20 22 26 / .06); --card-border:transparent;
+    --sh-bar:0 4px 24px rgb(20 22 26 / .10);
+    color-scheme: light;
+  }
+  .t-dunkel {
+    --bg:#0F1114; --card:#1A1D22; --card2:#23272E; --label:#F3F5F8; --label2:#A4ABB8; --label3:#5A616D; --sep:#30343C;
+    --accent:#3DD69B; --accent-fill:#2BBF86; --on-accent:#06150F; --accent-soft:#143327; --on-accent-soft:#7BE8BE;
+    --ring:#3DD69B; --track:#2C3038; --protein:#7C8CFF; --carbs:#F5B53D; --fat:#FF6FA0;
+    --warning:#F5B53D; --on-warning:#14161A; --danger:#FF6B63; --bar:#1A1D22; --segment:#3A3F48;
+    --sh-card:none; --card-border:rgb(255 255 255 / .06);
+    --sh-bar:0 4px 24px rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#D9DCE1; font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif; color:#14161A; }
+  header.doc { max-width:1720px; margin:0 auto; padding:28px 24px 8px; }
+  header.doc h1 { font-size:24px; margin:0 0 6px; }
+  header.doc p { margin:0; color:#4A505B; font-size:14px; line-height:20px; max-width:900px; }
+  .stage { display:flex; flex-wrap:wrap; gap:28px; justify-content:center; padding:24px; }
+  figure { margin:0; }
+  figcaption { text-align:center; font-size:13px; font-weight:600; color:#3A3F48; margin-top:10px; }
+
+  .phone { width:390px; height:844px; border-radius:44px; overflow:hidden; background:var(--bg); color:var(--label);
+    box-shadow:0 0 0 10px #15171B, 0 20px 60px rgb(0 0 0 / .25); display:flex; flex-direction:column; position:relative; }
+  .status { height:47px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 6px; font-size:15px; font-weight:600; }
+  .status .dots { letter-spacing:2px; font-size:11px; }
+  .content { flex:1; min-height:0; overflow:hidden; padding:4px 16px 16px; }
+  .num { font-family: ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+
+  .titlebar { display:flex; align-items:center; justify-content:space-between; margin:6px 0 12px; }
+  .large-title { font-size:32px; line-height:38px; font-weight:800; letter-spacing:-.4px; margin:0; }
+  .title-1 { font-size:26px; line-height:32px; font-weight:700; margin:0; }
+  .title-2 { font-size:20px; line-height:26px; font-weight:700; margin:0; }
+  .footnote { font-size:13px; line-height:18px; font-weight:500; color:var(--label2); }
+  .caption { font-size:12px; line-height:16px; font-weight:600; }
+  .icon-btn { width:44px; height:44px; border-radius:50%; background:var(--card2); display:inline-grid; place-items:center; color:var(--label); }
+  .row { display:flex; gap:8px; align-items:center; }
+
+  .card { background:var(--card); border-radius:20px; box-shadow:var(--sh-card); border:1px solid var(--card-border); padding:16px; }
+  .hero { padding:20px; }
+
+  .week { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; margin-bottom:14px; }
+  .week .wd { font-size:12px; font-weight:600; color:var(--label2); }
+  .week .d { width:36px; height:36px; margin:4px auto 0; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:600; }
+  .week .today .d { background:var(--accent-fill); color:var(--on-accent); }
+  .week .dot { width:4px; height:4px; border-radius:50%; background:var(--ring); margin:4px auto 0; }
+  .week .nodot { height:4px; margin-top:4px; }
+
+  .ringwrap { display:flex; flex-direction:column; align-items:center; }
+  .ring { position:relative; width:176px; height:176px; }
+  .ring svg { transform:rotate(-90deg); }
+  .ring .center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .display { font-size:40px; line-height:44px; font-weight:800; letter-spacing:-.5px; }
+  .kpis { display:flex; justify-content:space-between; width:100%; margin-top:12px; padding:0 8px; }
+  .kpi { font-size:15px; color:var(--label2); }
+  .kpi b { color:var(--label); font-weight:700; }
+
+  .macros { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid var(--sep); }
+  .macro .name { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:500; color:var(--label2); }
+  .macro .pt { width:8px; height:8px; border-radius:50%; }
+  .macro .val { font-size:15px; font-weight:700; margin:3px 0 6px; }
+  .macro .val span { color:var(--label2); font-weight:500; }
+  .bar { height:8px; border-radius:999px; background:var(--track); overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:999px; }
+
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; height:52px; border-radius:999px; font-size:17px; font-weight:600; width:100%; }
+  .btn-primary { background:var(--accent-fill); color:var(--on-accent); }
+  .btn-soft { background:var(--accent-soft); color:var(--on-accent-soft); }
+  .btn-sm { height:44px; font-size:16px; }
+  .textbtn { color:var(--accent); font-size:15px; font-weight:600; }
+
+  .sechead { display:flex; justify-content:space-between; align-items:center; margin:18px 4px 8px; }
+  .sechead .h { font-size:17px; font-weight:700; }
+
+  .list { background:var(--card); border-radius:20px; box-shadow:var(--sh-card); border:1px solid var(--card-border); overflow:hidden; }
+  .li { display:flex; align-items:center; gap:12px; padding:10px 16px; min-height:60px; position:relative; }
+  .li + .li::before { content:""; position:absolute; top:0; left:68px; right:0; height:1px; background:var(--sep); }
+  .avatar { width:40px; height:40px; border-radius:50%; background:var(--card2); color:var(--label2); display:grid; place-items:center; font-weight:700; font-size:15px; flex:none; }
+  .li .main { flex:1; min-width:0; }
+  .li .t { font-size:17px; line-height:22px; }
+  .li .s { font-size:13px; color:var(--label2); }
+  .li .v { font-size:15px; font-weight:700; }
+  .li .v span { font-weight:500; color:var(--label2); }
+
+  .tabzone { flex:none; padding:8px 12px calc(8px + 34px); background:var(--bg); }
+  .tabpill { height:64px; border-radius:999px; background:var(--bar); box-shadow:var(--sh-bar); border:1px solid var(--card-border); display:grid; grid-template-columns:repeat(4,1fr); align-items:center; padding:0 6px; }
+  .tab { height:52px; border-radius:999px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:var(--label2); }
+  .tab.active { background:var(--accent-soft); color:var(--on-accent-soft); }
+  .tab span { font-size:12px; font-weight:600; }
+  .home { position:absolute; bottom:8px; left:50%; width:134px; height:5px; margin-left:-67px; border-radius:3px; background:var(--label); opacity:.85; }
+
+  .badge { display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .badge.rec { background:var(--warning); color:var(--on-warning); }
+  .badge.run { background:var(--accent-soft); color:var(--on-accent-soft); }
+
+  .tpl { display:flex; gap:10px; overflow:hidden; }
+  .tpl .card { min-width:150px; padding:14px; }
+  .tpl .card .s { font-size:13px; color:var(--label2); margin-top:2px; }
+  .hist .meta { font-size:13px; color:var(--label2); margin-top:4px; }
+
+  .sets { margin-top:10px; }
+  .sets .hd, .sets .sr { display:grid; grid-template-columns:40px 1fr 56px 48px 40px; align-items:center; gap:6px; }
+  .sets .hd { font-size:12px; font-weight:600; color:var(--label2); padding:0 8px 6px; }
+  .sets .sr { height:48px; border-radius:14px; padding:0 8px; font-size:16px; font-weight:600; margin-bottom:6px; }
+  .sets .sr.done { background:var(--accent-soft); }
+  .sets .sr.open { background:var(--card2); }
+  .sets .prev { color:var(--label2); font-weight:500; font-size:14px; }
+  .chk { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; }
+  .chk.on { background:var(--accent-fill); color:var(--on-accent); }
+  .chk.off { border:2px solid var(--label3); }
+  .center-t { text-align:center; }
+
+  .legend { max-width:1720px; margin:0 auto; padding:0 24px 40px; display:flex; flex-wrap:wrap; gap:24px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:8px; }
+  .sw { width:118px; border-radius:12px; overflow:hidden; font-size:11px; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / .1); }
+  .sw div { height:36px; }
+  .sw p { margin:0; padding:6px 8px; line-height:14px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>Mockup „Hell &amp; modern“ – Fitness-PWA</h1>
+  <p>Statischer Entwurf zur Absegnung (Aufgabe D, Welle 7). 390 × 844 px je Bildschirm. Werte, Kontraste und Regeln: <code>docs/design/spezifikation.md</code>. Nur Stil und Muster aktueller Fitness- und Ernährungs-Apps; keine Logos, Grafiken oder Markenfarben übernommen. Zahlen sind Beispieldaten.</p>
+</header>
+
+<!-- Icon-Vorlagen (eigene, einfache Strichzeichnungen) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-essen" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-training" viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gewicht" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10a4 4 0 0 1 6 0M12 10l1.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-einst" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+
+<!-- ===================== ESSEN (Vorlage, zweimal: hell/dunkel) ===================== -->
+<template id="essen">
+  <div class="status"><span>9:41</span><span class="dots">●●● ▮</span></div>
+  <div class="content">
+    <div class="titlebar">
+      <h1 class="large-title">Essen</h1>
+      <div class="row">
+        <span class="icon-btn" aria-label="Vorige Woche"><svg width="20" height="20"><use href="#i-l"/></svg></span>
+        <span class="icon-btn" aria-label="Nächste Woche"><svg width="20" height="20"><use href="#i-r"/></svg></span>
+      </div>
+    </div>
+    <div class="week">
+      <div><div class="wd">Mo</div><div class="d">16</div><div class="dot"></div></div>
+      <div><div class="wd">Di</div><div class="d">17</div><div class="dot"></div></div>
+      <div><div class="wd">Mi</div><div class="d">18</div><div class="dot"></div></div>
+      <div><div class="wd">Do</div><div class="d">19</div><div class="nodot"></div></div>
+      <div><div class="wd">Fr</div><div class="d">20</div><div class="dot"></div></div>
+      <div><div class="wd">Sa</div><div class="d">21</div><div class="dot"></div></div>
+      <div class="today"><div class="wd">So</div><div class="d">22</div><div class="dot"></div></div>
+    </div>
+
+    <div class="card hero">
+      <div class="ringwrap">
+        <div class="ring" role="img" aria-label="972 von 2.400 kcal gegessen, 1.428 übrig">
+          <svg width="176" height="176" viewBox="0 0 176 176">
+            <circle cx="88" cy="88" r="75" fill="none" stroke="var(--track)" stroke-width="14"/>
+            <!-- Umfang 2πr = 471,2; 972/2400 = 40,5 % -> Länge 190,8 -->
+            <circle cx="88" cy="88" r="75" fill="none" stroke="var(--ring)" stroke-width="14" stroke-linecap="round" stroke-dasharray="190.8 471.2"/>
+          </svg>
+          <div class="center">
+            <div class="display num">1.428</div>
+            <div class="footnote">kcal übrig</div>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi">Gegessen <b class="num">972</b></div>
+          <div class="kpi">Ziel <b class="num">2.400</b></div>
+        </div>
+      </div>
+      <div class="macros">
+        <div class="macro">
+          <div class="name"><i class="pt" style="background:var(--protein)"></i>Eiweiß</div>
+          <div class="val num">94 <span>/ 150 g</span></div>
+          <div class="bar" role="progressbar" aria-label="Eiweiß" aria-valuenow="94" aria-valuemax="150"><i style="width:63%;background:var(--protein)"></i></div>
+        </div>
+        <div class="macro">
+          <div class="name"><i class="pt" style="background:var(--carbs)"></i>Kohlenh.</div>
+          <div class="val num">116 <span>/ 280 g</span></div>
+          <div class="bar" role="progressbar" aria-label="Kohlenhydrate" aria-valuenow="116" aria-valuemax="280"><i style="width:41%;background:var(--carbs)"></i></div>
+        </div>
+        <div class="macro">
+          <div class="name"><i class="pt" style="background:var(--fat)"></i>Fett</div>
+          <div class="val num">12 <span>/ 70 g</span></div>
+          <div class="bar" role="progressbar" aria-label="Fett" aria-valuenow="12" aria-valuemax="70"><i style="width:17%;background:var(--fat)"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px"><span class="btn btn-primary"><svg width="20" height="20"><use href="#i-plus"/></svg>Essen hinzufügen</span></div>
+
+    <div class="sechead"><span class="h">Heute gegessen</span><span class="textbtn">Ziel ändern</span></div>
+    <div class="list">
+      <div class="li"><span class="avatar">H</span><div class="main"><div class="t">Haferflocken</div><div class="s num">80 g</div></div><div class="v num">298 <span>kcal</span></div></div>
+      <div class="li"><span class="avatar">S</span><div class="main"><div class="t">Speisequark Magerstufe</div><div class="s num">250 g</div></div><div class="v num">168 <span>kcal</span></div></div>
+      <div class="li"><span class="avatar">A</span><div class="main"><div class="t">Apfel roh</div><div class="s num">180 g</div></div><div class="v num">94 <span>kcal</span></div></div>
+    </div>
+  </div>
+  <div class="tabzone">
+    <nav class="tabpill">
+      <div class="tab active"><svg width="24" height="24"><use href="#i-essen"/></svg><span>Essen</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-training"/></svg><span>Training</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-gewicht"/></svg><span>Gewicht</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-einst"/></svg><span>Einstellungen</span></div>
+    </nav>
+  </div>
+  <div class="home"></div>
+</template>
+
+<!-- ===================== TRAINING ÜBERSICHT ===================== -->
+<template id="training">
+  <div class="status"><span>9:41</span><span class="dots">●●● ▮</span></div>
+  <div class="content">
+    <div class="titlebar">
+      <h1 class="large-title">Training</h1>
+      <span class="icon-btn" aria-label="Übung anlegen"><svg width="20" height="20"><use href="#i-plus"/></svg></span>
+    </div>
+    <div class="card hero">
+      <div class="title-2">Bereit fürs Training?</div>
+      <div class="footnote" style="margin:4px 0 14px">Letztes Training: Push, vor 2 Tagen</div>
+      <span class="btn btn-primary"><svg width="18" height="18"><use href="#i-play"/></svg>Training starten</span>
+      <div style="height:10px"></div>
+      <span class="btn btn-soft btn-sm">Aus Vorlage</span>
+    </div>
+
+    <div class="sechead"><span class="h">Vorlagen</span><span class="textbtn">Alle</span></div>
+    <div class="tpl">
+      <div class="card"><div class="title-2" style="font-size:17px">Push</div><div class="s">5 Übungen</div></div>
+      <div class="card"><div class="title-2" style="font-size:17px">Pull</div><div class="s">4 Übungen</div></div>
+      <div class="card"><div class="title-2" style="font-size:17px">Beine</div><div class="s">5 Übungen</div></div>
+    </div>
+
+    <div class="sechead"><span class="h">Verlauf</span></div>
+    <div class="card hist">
+      <div class="row" style="justify-content:space-between"><span style="font-weight:700">So., 22.11.</span><span class="badge rec"><svg width="14" height="14"><use href="#i-cup"/></svg>Rekord</span></div>
+      <div style="margin-top:4px">Bankdrücken · Schulterdrücken · +3</div>
+      <div class="meta num">14 Sätze</div>
+    </div>
+    <div class="card hist" style="margin-top:12px">
+      <div class="row" style="justify-content:space-between"><span style="font-weight:700">Fr., 20.11.</span></div>
+      <div style="margin-top:4px">Kreuzheben · Rudern · +2</div>
+      <div class="meta num">12 Sätze</div>
+    </div>
+  </div>
+  <div class="tabzone">
+    <nav class="tabpill">
+      <div class="tab"><svg width="24" height="24"><use href="#i-essen"/></svg><span>Essen</span></div>
+      <div class="tab active"><svg width="24" height="24"><use href="#i-training"/></svg><span>Training</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-gewicht"/></svg><span>Gewicht</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-einst"/></svg><span>Einstellungen</span></div>
+    </nav>
+  </div>
+  <div class="home"></div>
+</template>
+
+<!-- ===================== TRAINING LAUFEND ===================== -->
+<template id="laufend">
+  <div class="status"><span>9:41</span><span class="dots">●●● ▮</span></div>
+  <div class="content">
+    <div class="titlebar">
+      <span class="textbtn row" style="gap:2px"><svg width="20" height="20"><use href="#i-l"/></svg>Training</span>
+      <span class="badge run">Läuft</span>
+      <span class="textbtn">Beenden</span>
+    </div>
+    <h1 class="title-1" style="margin:0 4px 12px">So., 22.11.2026</h1>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div class="title-2">Bankdrücken</div>
+        <span class="icon-btn" aria-label="Optionen"><svg width="20" height="20"><use href="#i-more"/></svg></span>
+      </div>
+      <div class="sets">
+        <div class="hd"><span>Satz</span><span>Letztes Mal</span><span class="center-t">kg</span><span class="center-t">Wdh.</span><span></span></div>
+        <div class="sr done num"><span>1</span><span class="prev">90 × 8</span><span class="center-t">90</span><span class="center-t">8</span><span class="chk on"><svg width="16" height="16"><use href="#i-check"/></svg></span></div>
+        <div class="sr done num"><span>2</span><span class="prev">90 × 7</span><span class="center-t">92,5</span><span class="center-t">8</span><span class="chk on"><svg width="16" height="16"><use href="#i-check"/></svg></span></div>
+        <div class="sr open num"><span>3</span><span class="prev">90 × 6</span><span class="center-t">92,5</span><span class="center-t">8</span><span class="chk off"></span></div>
+      </div>
+      <div class="row" style="margin:2px 0 10px"><span class="badge rec"><svg width="14" height="14"><use href="#i-cup"/></svg>Neuer Rekord: 92,5 kg</span></div>
+      <span class="btn btn-soft btn-sm"><svg width="18" height="18"><use href="#i-plus"/></svg>Satz hinzufügen</span>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="title-2">Schulterdrücken</div>
+      <div class="footnote" style="margin-top:4px">Letztes Mal: 40 kg × 10 · 40 kg × 9 · 40 kg × 8</div>
+      <div style="height:12px"></div>
+      <span class="btn btn-soft btn-sm"><svg width="18" height="18"><use href="#i-plus"/></svg>Satz hinzufügen</span>
+    </div>
+
+    <div style="margin-top:12px"><span class="btn btn-primary"><svg width="20" height="20"><use href="#i-plus"/></svg>Übung hinzufügen</span></div>
+  </div>
+  <div class="tabzone">
+    <nav class="tabpill">
+      <div class="tab"><svg width="24" height="24"><use href="#i-essen"/></svg><span>Essen</span></div>
+      <div class="tab active"><svg width="24" height="24"><use href="#i-training"/></svg><span>Training</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-gewicht"/></svg><span>Gewicht</span></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-einst"/></svg><span>Einstellungen</span></div>
+    </nav>
+  </div>
+  <div class="home"></div>
+</template>
+
+<figure><div class="phone t-hell" data-tpl="essen"></div><figcaption>Essen · Hell (Standard)</figcaption></figure>
+<figure><div class="phone t-dunkel" data-tpl="essen"></div><figcaption>Essen · Dunkel</figcaption></figure>
+<figure><div class="phone t-hell" data-tpl="training"></div><figcaption>Training · Übersicht · Hell</figcaption></figure>
+<figure><div class="phone t-hell" data-tpl="laufend"></div><figcaption>Training · laufend · Hell</figcaption></figure>
+<figure><div class="phone t-dunkel" data-tpl="laufend"></div><figcaption>Training · laufend · Dunkel</figcaption></figure>
+</div>
+
+<section class="legend">
+  <div>
+    <div style="font-weight:700;margin-bottom:8px">Palette hell</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#F4F5F7"></div><p>bg #F4F5F7</p></div>
+      <div class="sw"><div style="background:#0B7A53"></div><p>accent #0B7A53</p></div>
+      <div class="sw"><div style="background:#E3F4EC"></div><p>accent-soft #E3F4EC</p></div>
+      <div class="sw"><div style="background:#0E8F61"></div><p>ring #0E8F61</p></div>
+      <div class="sw"><div style="background:#3D5AFE"></div><p>Eiweiß #3D5AFE</p></div>
+      <div class="sw"><div style="background:#B87500"></div><p>Kohlenh. #B87500</p></div>
+      <div class="sw"><div style="background:#D63C72"></div><p>Fett #D63C72</p></div>
+      <div class="sw"><div style="background:#C4231C"></div><p>danger #C4231C</p></div>
+    </div>
+  </div>
+  <div>
+    <div style="font-weight:700;margin-bottom:8px">Palette dunkel</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#0F1114"></div><p>bg #0F1114</p></div>
+      <div class="sw"><div style="background:#2BBF86"></div><p>accent-fill #2BBF86</p></div>
+      <div class="sw"><div style="background:#143327"></div><p>accent-soft #143327</p></div>
+      <div class="sw"><div style="background:#3DD69B"></div><p>ring #3DD69B</p></div>
+      <div class="sw"><div style="background:#7C8CFF"></div><p>Eiweiß #7C8CFF</p></div>
+      <div class="sw"><div style="background:#F5B53D"></div><p>Kohlenh. #F5B53D</p></div>
+      <div class="sw"><div style="background:#FF6FA0"></div><p>Fett #FF6FA0</p></div>
+      <div class="sw"><div style="background:#FF6B63"></div><p>danger #FF6B63</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Nur im Mockup: Vorlagen in die Telefonrahmen kopieren (nicht Teil der App, CSP der App unberührt).
+  document.querySelectorAll('.phone[data-tpl]').forEach(function (p) {
+    p.appendChild(document.getElementById(p.dataset.tpl).content.cloneNode(true))
+  })
+</script>
+</body>
+</html>

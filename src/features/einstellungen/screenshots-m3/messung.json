@@ -1,0 +1,172 @@
+{
+ "einstellungen-gefuellt-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-ende-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-sicherung-bereit-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-importvorschau-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "scrollIntoView-hell": {
+  "containerOben": 0,
+  "containerUnten": 730,
+  "buttonOben": 385,
+  "buttonUnten": 437,
+  "sichtbar": true,
+  "fensterScroll": 0
+ },
+ "einstellungen-importvorschau-gesichert-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-ersetzen-dialog-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-gefuellt-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-ende-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-sicherung-bereit-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-importvorschau-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "scrollIntoView-dunkel": {
+  "containerOben": 0,
+  "containerUnten": 730,
+  "buttonOben": 385,
+  "buttonUnten": 437,
+  "sichtbar": true,
+  "fensterScroll": 0
+ },
+ "einstellungen-importvorschau-gesichert-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "einstellungen-ersetzen-dialog-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "darstellung-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "gespeichert": "hell"
+ },
+ "darstellung-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "gespeichert": "dunkel"
+ },
+ "darstellung-system-geraet-dunkel": {
+  "theme": "system",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "gespeichert": "system"
+ },
+ "konsolenFehler": []
+}

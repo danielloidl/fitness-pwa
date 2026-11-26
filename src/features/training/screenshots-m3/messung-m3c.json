@@ -1,0 +1,80 @@
+{
+ "m3c-diagramm-normal-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "achse": [
+   "59,85",
+   "60,2",
+   "60,55",
+   "60,9",
+   "61,25"
+  ],
+  "linksAbgeschnitten": [],
+  "beschreibung": "Verlauf Bankdrücken: 2 Werte, zuletzt 61,25 kg am 23.11."
+ },
+ "m3c-diagramm-gross-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "achse": [
+   "999,74",
+   "999,81",
+   "999,88",
+   "999,95",
+   "1.000,02"
+  ],
+  "linksAbgeschnitten": [],
+  "beschreibung": "Verlauf Bankdrücken: 2 Werte, zuletzt 1.000 kg am 23.11."
+ },
+ "konsolenFehler-dunkel": [],
+ "m3c-diagramm-normal-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "achse": [
+   "59,85",
+   "60,2",
+   "60,55",
+   "60,9",
+   "61,25"
+  ],
+  "linksAbgeschnitten": [],
+  "beschreibung": "Verlauf Bankdrücken: 2 Werte, zuletzt 61,25 kg am 23.11."
+ },
+ "m3c-diagramm-gross-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [],
+  "achse": [
+   "999,74",
+   "999,81",
+   "999,88",
+   "999,95",
+   "1.000,02"
+  ],
+  "linksAbgeschnitten": [],
+  "beschreibung": "Verlauf Bankdrücken: 2 Werte, zuletzt 1.000 kg am 23.11."
+ },
+ "konsolenFehler-hell": []
+}

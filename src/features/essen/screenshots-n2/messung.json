@@ -1,0 +1,545 @@
+{
+ "build": {
+  "skripte": [
+   "/theme-init.js",
+   "/assets/index-BhqcLeji.js",
+   "/registerSW.js"
+  ],
+  "csp": true
+ },
+ "gefuellt-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "ziel-aendern-hell": {
+  "ueberschrift": "Heute gegessen",
+  "mitteUeberschrift": 682,
+  "mitteZielAendern": 682,
+  "rechtsText": 366,
+  "breite": 390
+ },
+ "wochenstreifen-hell": [
+  {
+   "tag": "Montag, 23. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Dienstag, 24. November, mit Einträgen",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Mittwoch, 25. November, mit Einträgen",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Donnerstag, 26. November, heute, mit Einträgen",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 4,
+   "abstandRing": 4
+  },
+  {
+   "tag": "Freitag, 27. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Samstag, 28. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Sonntag, 29. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  }
+ ],
+ "wochenpfeile-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "fokus-suche-hell": {
+  "lupe": {
+   "vorher": false,
+   "nachher": true
+  },
+  "linkerRand": {
+   "vorher": false,
+   "nachher": true
+  }
+ },
+ "suchfeld-lupe-fokus-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "treffer-quark-hell": [
+  "Speisequark Magerstufepro 100 g: 67 kcal · E 12,2 · KH 4 · F 0,2",
+  "Speisequark Rahmstufe, 50 % Fett i. Tr.pro 100 g: 178 kcal · E 8,3 · KH 2,9 · F ",
+  "Speisequark Fettstufe, 40 % Fett i. Tr.pro 100 g: 159 kcal · E 10,9 · KH 2,6 · F",
+  "Speisequark Halbfettstufe, 20 % Fett i. Tr.pro 100 g: 110 kcal · E 12,2 · KH 3 ·",
+  "Speisequark Viertelfettstufe, 10 % Fett i. Tr.pro 100 g: 84 kcal · E 11,6 · KH 4",
+  "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.pro 100 g: 66 kcal · E 11,9"
+ ],
+ "suche-quark-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "treffer-rahm-hell": [
+  "Sauerrahm/Schmand, mind. 20 % Fettpro 100 g: 206 kcal · E 2,8 · KH 3 · F 20",
+  "Sauerrahm/Creme fraiche, 30 % Fettpro 100 g: 265 kcal · E 2,4 · KH 2,6 · F 27",
+  "Sauerrahm/Creme fraiche, 40 % Fettpro 100 g: 397 kcal · E 2,1 · KH 2 · F 42",
+  "Sauerrahm/Saure Sahne, mind. 10 % Fettpro 100 g: 119 kcal · E 3,1 · KH 4,1 · F 1",
+  "Sauerrahmbutterpro 100 g: 747 kcal · E 1,2 · KH 0,6 · F 82,2",
+  "Schlagsahne mind. 36 % Fettpro 100 g: 363 kcal · E 2,2 · KH 3 · F 38"
+ ],
+ "suche-rahm-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "fokus-verwalten-hell": {
+  "lupe": {
+   "vorher": false,
+   "nachher": true
+  },
+  "linkerRand": {
+   "vorher": false,
+   "nachher": true
+  }
+ },
+ "verwalten-lupe-zurueck-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "streifen-9999-hell": [
+  {
+   "tag": "Montag, 27. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Dienstag, 28. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Mittwoch, 29. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Donnerstag, 30. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Freitag, 31. Dezember, heute",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 4,
+   "abstandRing": 4
+  },
+  {
+   "tag": null,
+   "knopf": false,
+   "text": "Sa"
+  },
+  {
+   "tag": null,
+   "knopf": false,
+   "text": "So"
+  }
+ ],
+ "woche-9999-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "fold-essen-leer-hell": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 632,
+  "knopfUnten": 684,
+  "sichtbar": true,
+  "hinweisUnten": 600
+ },
+ "fold-training-leer-hell": {
+  "knopf": "Training starten",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 225,
+  "knopfUnten": 277,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-gewicht-leer-hell": {
+  "knopf": "Gewicht eintragen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 353,
+  "knopfUnten": 397,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-essen-leer-mit-ziel-hell": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 626,
+  "knopfUnten": 678,
+  "sichtbar": true,
+  "hinweisUnten": 594
+ },
+ "fold-essen-gefuellt-hell": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 594,
+  "knopfUnten": 646,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-training-gefuellt-hell": {
+  "knopf": "Training starten",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 247,
+  "knopfUnten": 299,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-gewicht-gefuellt-hell": {
+  "knopf": "Gewicht eintragen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 502,
+  "knopfUnten": 554,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "gefuellt-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "ziel-aendern-dunkel": {
+  "ueberschrift": "Heute gegessen",
+  "mitteUeberschrift": 682,
+  "mitteZielAendern": 682,
+  "rechtsText": 366,
+  "breite": 390
+ },
+ "wochenstreifen-dunkel": [
+  {
+   "tag": "Montag, 23. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Dienstag, 24. November, mit Einträgen",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Mittwoch, 25. November, mit Einträgen",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Donnerstag, 26. November, heute, mit Einträgen",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 4,
+   "abstandRing": 4
+  },
+  {
+   "tag": "Freitag, 27. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Samstag, 28. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Sonntag, 29. November",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  }
+ ],
+ "wochenpfeile-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "fokus-suche-dunkel": {
+  "lupe": {
+   "vorher": false,
+   "nachher": true
+  },
+  "linkerRand": {
+   "vorher": false,
+   "nachher": true
+  }
+ },
+ "suchfeld-lupe-fokus-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "treffer-quark-dunkel": [
+  "Speisequark Magerstufepro 100 g: 67 kcal · E 12,2 · KH 4 · F 0,2",
+  "Speisequark Rahmstufe, 50 % Fett i. Tr.pro 100 g: 178 kcal · E 8,3 · KH 2,9 · F ",
+  "Speisequark Fettstufe, 40 % Fett i. Tr.pro 100 g: 159 kcal · E 10,9 · KH 2,6 · F",
+  "Speisequark Halbfettstufe, 20 % Fett i. Tr.pro 100 g: 110 kcal · E 12,2 · KH 3 ·",
+  "Speisequark Viertelfettstufe, 10 % Fett i. Tr.pro 100 g: 84 kcal · E 11,6 · KH 4",
+  "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.pro 100 g: 66 kcal · E 11,9"
+ ],
+ "suche-quark-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "treffer-rahm-dunkel": [
+  "Sauerrahm/Schmand, mind. 20 % Fettpro 100 g: 206 kcal · E 2,8 · KH 3 · F 20",
+  "Sauerrahm/Creme fraiche, 30 % Fettpro 100 g: 265 kcal · E 2,4 · KH 2,6 · F 27",
+  "Sauerrahm/Creme fraiche, 40 % Fettpro 100 g: 397 kcal · E 2,1 · KH 2 · F 42",
+  "Sauerrahm/Saure Sahne, mind. 10 % Fettpro 100 g: 119 kcal · E 3,1 · KH 4,1 · F 1",
+  "Sauerrahmbutterpro 100 g: 747 kcal · E 1,2 · KH 0,6 · F 82,2",
+  "Schlagsahne mind. 36 % Fettpro 100 g: 363 kcal · E 2,2 · KH 3 · F 38"
+ ],
+ "suche-rahm-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "fokus-verwalten-dunkel": {
+  "lupe": {
+   "vorher": false,
+   "nachher": true
+  },
+  "linkerRand": {
+   "vorher": false,
+   "nachher": true
+  }
+ },
+ "verwalten-lupe-zurueck-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "streifen-9999-dunkel": [
+  {
+   "tag": "Montag, 27. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Dienstag, 28. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Mittwoch, 29. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Donnerstag, 30. Dezember",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 0,
+   "abstandRing": 8
+  },
+  {
+   "tag": "Freitag, 31. Dezember, heute",
+   "knopf": true,
+   "abstandKreis": 8,
+   "ring": 4,
+   "abstandRing": 4
+  },
+  {
+   "tag": null,
+   "knopf": false,
+   "text": "Sa"
+  },
+  {
+   "tag": null,
+   "knopf": false,
+   "text": "So"
+  }
+ ],
+ "woche-9999-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "fold-essen-leer-dunkel": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 632,
+  "knopfUnten": 684,
+  "sichtbar": true,
+  "hinweisUnten": 600
+ },
+ "fold-training-leer-dunkel": {
+  "knopf": "Training starten",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 225,
+  "knopfUnten": 277,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-gewicht-leer-dunkel": {
+  "knopf": "Gewicht eintragen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 353,
+  "knopfUnten": 397,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-essen-leer-mit-ziel-dunkel": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 626,
+  "knopfUnten": 678,
+  "sichtbar": true,
+  "hinweisUnten": 594
+ },
+ "fold-essen-gefuellt-dunkel": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 594,
+  "knopfUnten": 646,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-training-gefuellt-dunkel": {
+  "knopf": "Training starten",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 247,
+  "knopfUnten": 299,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fold-gewicht-gefuellt-dunkel": {
+  "knopf": "Gewicht eintragen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 502,
+  "knopfUnten": 554,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "fehlerKonsole": []
+}

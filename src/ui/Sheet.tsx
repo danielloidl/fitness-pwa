@@ -37,22 +37,22 @@ export function Sheet({ open, onClose, title, closeLabel = 'Schließen', childre
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative flex max-h-[92dvh] overscroll-contain w-full max-w-xl animate-sheet-up flex-col rounded-t-sheet bg-bg border-t border-sep shadow-sheet outline-none"
+        className="relative flex max-h-[92dvh] w-full max-w-xl animate-sheet-up flex-col overscroll-contain rounded-t-sheet bg-card shadow-sheet outline-none"
       >
-        <div className="mx-auto mt-2 h-1.5 w-9 shrink-0 rounded-full bg-label-3" aria-hidden="true" />
-        <div className="flex min-h-11 shrink-0 items-center justify-between px-4 pt-1">
-          <h2 id={titleId} className="text-body font-semibold">
+        <div className="mx-auto mt-2 h-[5px] w-9 shrink-0 rounded-pill bg-label-3" aria-hidden="true" />
+        <div className="flex min-h-11 shrink-0 items-center justify-between gap-3 px-5 pt-1">
+          <h2 id={titleId} className="min-w-0 truncate text-title-2">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="pressable -mr-2 min-h-11 min-w-11 px-2 text-body text-accent"
+            className="pressable -mr-2 min-h-11 min-w-11 shrink-0 px-2 text-headline text-accent"
           >
             {closeLabel}
           </button>
         </div>
-        <div className="overflow-y-auto overscroll-contain px-4 pb-[calc(1rem+var(--sab))] pt-2">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-5 pb-[calc(1rem+var(--sab))] pt-2">{children}</div>
       </div>
     </div>,
     document.body,

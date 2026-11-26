@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { addFoodEntry, deleteFoodEntry, updateFoodEntry } from '../../db'
-import { Button, ConfirmDialog, ListGroup, ListRow, Notice, NumberField, Sheet, TextField, formatUnit, formatValue } from '../../ui'
+import { Button, ConfirmDialog, ListGroup, ListRow, Notice, NumberField, SearchIcon, Sheet, TextField, formatUnit, formatValue } from '../../ui'
 import type { Food, FoodEntry, FoodEntryWithFood } from '../../types'
 import { errorMessage, toInput, validateAmount } from './forms'
 import { FoodSheet } from './FoodSheet'
 import { DEFAULT_LIMIT, FoodTakeoverError, ensureFoodFromCatalog, removeFoodIfUnused, searchFoods, searchTokens, useCatalog } from './catalog'
 import type { CatalogItem } from './catalog'
-import { entryNutrition, formatDateShortDe, lastAmountFor, orderFoodsByRecency } from './nutrition'
+import { entryNutrition, formatDateShortDe, lastAmountFor } from './nutrition'
 
 /** Zeitstempel in ms (als Funktion außerhalb der Komponenten, damit er nie beim Rendern ausgewertet wird). */
 function nowMs(): number {
@@ -72,7 +72,8 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
   // Das Sheet setzt den Fokus beim Öffnen selbst auf den Dialog; danach (nächster Tick) gehört er dem Suchfeld
   useEffect(() => {
     if (!noSelection) return
-    const t = window.setTimeout(() => document.getElementById(searchId)?.focus(), 0)
+    // preventScroll: iOS soll die Seite hinter dem Sheet nicht verschieben, um das Feld sichtbar zu machen
+    const t = window.setTimeout(() => document.getElementById(searchId)?.focus({ preventScroll: true }), 0)
     return () => window.clearTimeout(t)
   }, [noSelection, searchId])
 
@@ -130,10 +131,45 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
 
   // Nur Eingaben mit mindestens einem Buchstaben/einer Ziffer sind eine Suche (Leerzeichen/Sonderzeichen allein nicht)
   const searching = searchTokens(query).length > 0
-  const ordered = orderFoodsByRecency(allFoods, allEntries)
-  const hits = searching ? searchFoods(query, allFoods, catalog.items) : ordered.map((food) => ({ kind: 'own' as const, food }))
+  // Leere Eingabe liefert die eigenen Lebensmittel nach Nutzung sortiert (K25, siehe orderFoodsByUsage)
+  const hits = searchFoods(query, allFoods, catalog.items, { entries: allEntries })
   const ownHits = hits.flatMap((h) => (h.kind === 'own' ? [h.food] : []))
-  const catalogHits = hits.flatMap((h) => (h.kind === 'catalog' ? [h.item] : []))
+  const catalogHits = hits.flatMap((h) => (h.kind === 'catalog' ? [h] : []))
+  // Treffer, die nicht alle Suchwörter enthalten, getrennt zeigen – aber nur, wenn es auch vollständige gibt
+  const hasFull = hits.some((h) => !h.partial)
+  const mainHits = catalogHits.filter((h) => !(hasFull && h.partial)).map((h) => h.item)
+  const moreHits = catalogHits.filter((h) => hasFull && h.partial).map((h) => h.item)
+
+  // Ohne Suche: Benutztes unter „Zuletzt verwendet“, noch nie Benutztes darunter (bleibt so ohne Tippen erreichbar)
+  const usedIds = new Set(allEntries.map((e) => e.foodId))
+  const recent = searching ? [] : ownHits.filter((f) => usedIds.has(f.id))
+  const others = searching ? ownHits : ownHits.filter((f) => !usedIds.has(f.id))
+
+  // Beim Suchen trennt „Meine Lebensmittel“ nur dann etwas, wenn auch Listentreffer folgen
+  const ownHeading = !searching || catalogHits.length > 0
+
+  const ownList = (label: string, list: Food[], heading = true) =>
+    list.length > 0 ? (
+      <div className="-mx-4 mb-3">
+        {heading ? <h3 className="mx-4 mb-1.5 text-footnote text-label-2">{label}</h3> : null}
+        <ListGroup aria-label={label}>
+          {list.map((f) => (
+            <ListRow key={f.id} title={f.name} titleLines={2} subtitle={per100Text(f)} onClick={() => chooseOwn(f)} />
+          ))}
+        </ListGroup>
+      </div>
+    ) : null
+  const catalogList = (label: string, heading: string, list: CatalogItem[]) =>
+    list.length > 0 ? (
+      <div className="-mx-4 mb-3">
+        <h3 className="mx-4 mb-1.5 text-footnote text-label-2">{heading}</h3>
+        <ListGroup aria-label={label}>
+          {list.map((item, i) => (
+            <ListRow key={`${i}-${item.name}`} title={item.name} titleLines={2} subtitle={per100Text(item)} onClick={() => chooseCatalog(item)} />
+          ))}
+        </ListGroup>
+      </div>
+    ) : null
 
   return (
     <>
@@ -169,6 +205,7 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
         <>
           <TextField
             label="Lebensmittel suchen"
+            leadingIcon={<SearchIcon />}
             value={query}
             onChange={setQuery}
             placeholder="z. B. Apfel, Haferflocken"
@@ -197,28 +234,15 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
             </div>
           ) : null}
 
-          {ownHits.length > 0 ? (
-            <div className="-mx-4 mb-3">
-              <ListGroup aria-label="Meine Lebensmittel" footer={searching ? undefined : 'Zuletzt benutzte stehen oben.'}>
-                {ownHits.map((f) => (
-                  <ListRow key={f.id} title={f.name} subtitle={per100Text(f)} onClick={() => chooseOwn(f)} />
-                ))}
-              </ListGroup>
-            </div>
+          {!searching && recent.length === 0 ? (
+            <p className="mb-3 px-1 text-footnote text-label-2">Hier stehen bald deine zuletzt verwendeten Lebensmittel.</p>
           ) : null}
-
-          {catalogHits.length > 0 ? (
-            <div className="-mx-4 mb-3">
-              <p className="mx-4 mb-1.5 text-footnote uppercase tracking-wide text-label-2">Lebensmittelliste (BLS)</p>
-              <ListGroup aria-label="Lebensmittelliste">
-                {catalogHits.map((item, i) => (
-                  <ListRow key={`${i}-${item.name}`} title={item.name} subtitle={per100Text(item)} onClick={() => chooseCatalog(item)} />
-                ))}
-              </ListGroup>
-              {catalogHits.length >= DEFAULT_LIMIT ? (
-                <p className="mx-4 mt-1.5 text-footnote text-label-2">Es werden die ersten {DEFAULT_LIMIT} Treffer gezeigt. Grenze die Suche ein.</p>
-              ) : null}
-            </div>
+          {ownList('Zuletzt verwendet', recent)}
+          {ownList('Meine Lebensmittel', others, ownHeading)}
+          {catalogList('Lebensmittelliste', 'Lebensmittelliste (BLS)', mainHits)}
+          {catalogList('Weitere Treffer', 'Weitere Treffer', moreHits)}
+          {catalogHits.length >= DEFAULT_LIMIT ? (
+            <p className="mb-3 px-1 text-footnote text-label-2">Es werden die ersten {DEFAULT_LIMIT} Treffer gezeigt. Grenze die Suche ein.</p>
           ) : null}
 
           {searching && hits.length === 0 && catalog.status !== 'loading' ? (

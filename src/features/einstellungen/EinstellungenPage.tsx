@@ -24,11 +24,14 @@ import {
   describeLastExport,
   exportFileName,
   parseImport,
+  recordCountText,
   serializeExport,
+  tableCountText,
   totalRecords,
 } from './exportImport'
 import { revokePendingDownloads, triggerDownload } from './download'
 import { DatenquellenAbschnitt } from './DatenquellenAbschnitt'
+import { DarstellungAbschnitt } from './DarstellungAbschnitt'
 
 type Counts = Record<TableName, number>
 interface Preview {
@@ -41,7 +44,7 @@ type Message = { tone: 'success' | 'error' | 'info'; text: string } | null
 
 function countLines(counts: Counts): string {
   return TABLE_NAMES.filter((n) => counts[n] > 0)
-    .map((n) => `${formatValue(counts[n])} ${TABLE_LABELS[n]}`)
+    .map((n) => tableCountText(n, counts[n]))
     .join(', ')
 }
 
@@ -107,7 +110,8 @@ export default function EinstellungenPage() {
   // Blob-URLs erst beim Verlassen der Seite freigeben (nicht nach wenigen Sekunden, siehe download.ts)
   useEffect(() => revokePendingDownloads, [])
 
-  // Nach dem Erzeugen der Sicherung in der Importvorschau: Block in den sichtbaren Bereich holen (Tab-Bar verdeckt sonst den Button)
+  // Nach dem Erzeugen der Sicherung in der Importvorschau: Block in den sichtbaren Bereich holen. Gescrollt wird
+  // [data-scroll-container] (nicht das Fenster); sonst liegt der Button unterhalb des sichtbaren Inhalts.
   const readyEl = useRef<HTMLDivElement>(null)
   const prevReady = useRef<ReadyExport | null>(null)
   useEffect(() => {
@@ -308,7 +312,7 @@ export default function EinstellungenPage() {
           </Notice>
         ) : null}
         <div className="mx-4 space-y-2">
-          <Button fullWidth size="large" variant={downloaded ? 'secondary' : 'primary'} onClick={saveReady}>
+          <Button fullWidth size="large" variant={downloaded ? 'soft' : 'primary'} onClick={saveReady}>
             {needsDownload || downloaded ? 'Datei herunterladen' : 'Sicherung speichern/teilen'}
           </Button>
           {downloaded ? (
@@ -325,11 +329,15 @@ export default function EinstellungenPage() {
 
   return (
     <Page title="Einstellungen">
+      <div className="mb-4">
+        <DarstellungAbschnitt />
+      </div>
+
       {loadError ? (
         <div className="mb-4 space-y-2">
           <Notice tone="error">Die Daten konnten nicht gelesen werden. Bitte versuche es noch einmal.</Notice>
           <div className="mx-4">
-            <Button variant="secondary" onClick={reload}>
+            <Button variant="soft" onClick={reload}>
               Erneut laden
             </Button>
           </div>
@@ -340,7 +348,7 @@ export default function EinstellungenPage() {
         <div className="mb-4 space-y-2">
           <Notice tone="info">Daten können vom System gelöscht werden – regelmäßig exportieren.</Notice>
           <div className="mx-4">
-            <Button variant="secondary" onClick={() => void askPersistence()}>
+            <Button variant="soft" onClick={() => void askPersistence()}>
               Dauerhaften Speicher anfordern
             </Button>
           </div>
@@ -350,7 +358,7 @@ export default function EinstellungenPage() {
       <SectionHeader>Sicherung</SectionHeader>
       <ListGroup footer="Die Sicherung ist eine Datei auf deinem Gerät. Es wird nichts hochgeladen.">
         <ListRow title="Letzte Sicherung" value={describeLastExport(lastExportAt, new Date())} />
-        <ListRow title="Gespeichert" value={current ? `${formatValue(currentTotal)} Datensätze` : loadError ? 'Nicht lesbar' : 'Lädt …'} />
+        <ListRow title="Gespeichert" value={current ? recordCountText(currentTotal) : loadError ? 'Nicht lesbar' : 'Lädt …'} />
       </ListGroup>
       <div className="mx-4 mt-4">
         <Button fullWidth size="large" disabled={busy || saving || !current} onClick={() => void doExport()}>
@@ -379,7 +387,7 @@ export default function EinstellungenPage() {
             void onFile(file)
           }}
         />
-        <Button variant="secondary" fullWidth size="large" disabled={busy || !current} onClick={() => fileInput.current?.click()}>
+        <Button variant="soft" fullWidth size="large" disabled={busy || !current} onClick={() => fileInput.current?.click()}>
           Sicherung importieren
         </Button>
         {loadError && !current ? (
@@ -409,7 +417,7 @@ export default function EinstellungenPage() {
             ) : null}
           </div>
           <div className="mx-4 mt-4 space-y-3">
-            <Button variant="secondary" fullWidth size="large" disabled={busy || saving || !current} onClick={() => void doExport()}>
+            <Button variant="soft" fullWidth size="large" disabled={busy || saving || !current} onClick={() => void doExport()}>
               Zuerst aktuelle Daten sichern
             </Button>
             <p className="mx-4 -mt-1 text-footnote text-label-2">
@@ -419,7 +427,7 @@ export default function EinstellungenPage() {
             <Button variant="destructive" fullWidth size="large" disabled={busy || saving || !current} onClick={() => setConfirming(true)}>
               Aktuelle Daten ersetzen …
             </Button>
-            <Button variant="secondary" fullWidth disabled={busy} onClick={() => setPreview(null)}>
+            <Button variant="gray" fullWidth disabled={busy} onClick={() => setPreview(null)}>
               Abbrechen
             </Button>
           </div>
@@ -437,7 +445,7 @@ export default function EinstellungenPage() {
       <ConfirmDialog
         open={confirming && preview !== null}
         title="Aktuelle Daten werden ersetzt"
-        message={`Deine ${formatValue(currentTotal)} gespeicherten Datensätze werden durch ${formatValue(importTotal)} aus der Sicherung ersetzt. Das kann nicht rückgängig gemacht werden.${ready ? ' Du hast die Sicherung noch nicht gespeichert. Sie geht beim Ersetzen verloren.' : ''}`}
+        message={`${currentTotal === 1 ? 'Dein 1 gespeicherter Datensatz wird' : `Deine ${formatValue(currentTotal)} gespeicherten Datensätze werden`} durch ${formatValue(importTotal)} aus der Sicherung ersetzt. Das kann nicht rückgängig gemacht werden.${ready ? ' Du hast die Sicherung noch nicht gespeichert. Sie geht beim Ersetzen verloren.' : ''}`}
         confirmLabel="Ersetzen"
         destructive
         onConfirm={() => void doImport()}

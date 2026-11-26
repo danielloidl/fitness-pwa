@@ -1,12 +1,21 @@
 import { useState } from 'react'
-import { isValidDateString } from '../../db'
-import { Button, EmptyState, ForkKnifeIcon, IconButton, ListGroup, ListRow, Notice, SectionHeader, formatUnit } from '../../ui'
+import {
+  Avatar,
+  Button,
+  ListGroup,
+  ListRow,
+  Notice,
+  PlusIcon,
+  SectionHeader,
+  WeekStrip,
+  formatUnit,
+} from '../../ui'
 import type { DateString, FoodEntryWithFood } from '../../types'
 import type { EssenData } from './useEssenData'
 import { AddEntrySheet, EditEntrySheet } from './EntrySheets'
 import { GoalSheet } from './GoalSheet'
 import { SummaryCard } from './SummaryCard'
-import { dayLabel, daySummary, entryNutrition, formatDateDe, shiftDate } from './nutrition'
+import { dayLabel, daySummary, entryNutrition, formatDateDe, formatDayMonthDe } from './nutrition'
 
 interface TagViewProps {
   data: EssenData
@@ -15,107 +24,106 @@ interface TagViewProps {
   today: DateString
   onDate: (date: DateString) => void
   reload: () => void
+  /** Hinweis nach dem Speichern (liegt beim Aufrufer, damit jeder Tageswechsel ihn entfernt). */
+  note: string | null
+  onNote: (note: string | null) => void
+  /** Öffnet „Lebensmittel verwalten“. */
+  onManage: () => void
 }
 
-export function TagView({ data, date, today, onDate, reload }: TagViewProps) {
+export function TagView({ data, date, today, onDate, reload, note, onNote, onManage }: TagViewProps) {
   const { items, foods, allEntries, goal } = data
-  const [savedNote, setSavedNote] = useState<string | null>(null)
   // Datum, für das „Essen hinzufügen“ geöffnet wurde; bleibt auch nach einem Tageswechsel (Mitternacht) erhalten
   const [addingDate, setAddingDate] = useState<DateString | null>(null)
   const [editing, setEditing] = useState<FoodEntryWithFood | null>(null)
   const [goalOpen, setGoalOpen] = useState(false)
   const { total, unknownCount } = daySummary(items)
   const isToday = date === today
-  // Nur gültige Kalendertage (1900–9999) sind erreichbar; am Rand ist der Pfeil gesperrt (keine Sackgasse)
-  const prev = shiftDate(date, -1)
-  const next = shiftDate(date, 1)
+  // Ziel 0 kcal heißt „kein Ziel“ (wie im Ring): dann gibt es nur „Ziel festlegen“ im Ring
+  const hasGoal = Math.round(goal?.kcal ?? 0) > 0
+  const daysWithEntries = [...new Set(allEntries.map((e) => e.date))]
 
   return (
     <>
-      <div className="mx-4 mb-3 flex items-center justify-between">
-        <IconButton label="Vortag" disabled={!isValidDateString(prev)} onClick={() => {
-            setSavedNote(null)
-            onDate(prev)
-          }}>
-          <span aria-hidden="true" className="text-title-2">
-            ‹
-          </span>
-        </IconButton>
-        <div className="text-center">
+      <WeekStrip className="mx-4 mb-2" selected={date} today={today} marked={daysWithEntries} onSelect={onDate} />
+
+      <div className="mx-5 mb-3 flex min-h-11 items-center justify-between gap-3">
+        <div className="min-w-0">
           <p className="text-body font-semibold">{dayLabel(date, today)}</p>
           <p className="text-footnote text-label-2">{formatDateDe(date)}</p>
         </div>
-        <IconButton label="Folgetag" disabled={!isValidDateString(next)} onClick={() => {
-            setSavedNote(null)
-            onDate(next)
-          }}>
-          <span aria-hidden="true" className="text-title-2">
-            ›
-          </span>
-        </IconButton>
-      </div>
-      {!isToday ? (
-        <div className="mb-3 flex justify-center">
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setSavedNote(null)
-              onDate(today)
-            }}
-          >
+        {!isToday ? (
+          <Button variant="gray" onClick={() => onDate(today)}>
             Heute
           </Button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
-      {savedNote ? (
+      {note ? (
         <div className="mb-3">
-          <Notice tone="success">{savedNote}</Notice>
+          <Notice tone="success">{note}</Notice>
         </div>
       ) : null}
 
-      <SummaryCard total={total} goal={goal} unknownCount={unknownCount} onEditGoal={() => setGoalOpen(true)} />
+      <SummaryCard
+        total={total}
+        goal={goal}
+        unknownCount={unknownCount}
+        emptyHint={items.length > 0 ? undefined : isToday ? 'Heute noch nichts gegessen' : 'Für diesen Tag ist nichts eingetragen'}
+        onSetGoal={() => setGoalOpen(true)}
+      />
 
-      <SectionHeader>Einträge</SectionHeader>
-      {items.length === 0 ? (
-        <EmptyState
-          icon={<ForkKnifeIcon width={56} height={56} />}
-          title={isToday ? 'Heute noch nichts gegessen' : 'Für diesen Tag ist nichts eingetragen'}
-          text="Füge dein erstes Essen hinzu."
-          actionLabel="Essen hinzufügen"
-          onAction={() => setAddingDate(date)}
-        />
-      ) : (
-        <>
-          <ListGroup footer="Tippen zum Ändern oder Löschen">
-            {items.map((item) => {
-              const { entry, food } = item
-              return food ? (
-                <ListRow
-                  key={entry.id}
-                  title={food.name}
-                  subtitle={formatUnit(entry.amountG, 'g')}
-                  value={formatUnit(entryNutrition(food, entry.amountG).kcal, 'kcal')}
-                  onClick={() => setEditing(item)}
-                />
-              ) : (
-                <ListRow
-                  key={entry.id}
-                  title="Unbekanntes Lebensmittel"
-                  subtitle={`${formatUnit(entry.amountG, 'g')} · zählt nicht mit`}
-                  value="–"
-                  onClick={() => setEditing(item)}
-                />
-              )
-            })}
-          </ListGroup>
-          <div className="mx-4 mt-4">
-            <Button fullWidth size="large" onClick={() => setAddingDate(date)}>
-              Essen hinzufügen
-            </Button>
-          </div>
-        </>
-      )}
+      <div className="mx-4 mt-3">
+        <Button fullWidth size="large" onClick={() => setAddingDate(date)}>
+          <PlusIcon width={20} height={20} />
+          Essen hinzufügen
+        </Button>
+      </div>
+
+      {/* Ohne Einträge und ohne Ziel gäbe es nur eine Überschrift ohne Inhalt */}
+      {items.length > 0 || hasGoal ? (
+        <SectionHeader
+          action={
+            hasGoal ? (
+              <Button variant="text" className="-mr-3 px-3" onClick={() => setGoalOpen(true)}>
+                Ziel ändern
+              </Button>
+            ) : undefined
+          }
+        >
+          {isToday ? 'Heute gegessen' : `Gegessen am ${formatDayMonthDe(date, today)}`}
+        </SectionHeader>
+      ) : null}
+      {items.length > 0 ? (
+        <ListGroup footer="Tippen zum Ändern oder Löschen">
+          {items.map((item) => {
+            const { entry, food } = item
+            return food ? (
+              <ListRow
+                key={entry.id}
+                leading={<Avatar name={food.name} />}
+                title={food.name}
+                subtitle={formatUnit(entry.amountG, 'g')}
+                value={formatUnit(entryNutrition(food, entry.amountG).kcal, 'kcal')}
+                onClick={() => setEditing(item)}
+              />
+            ) : (
+              <ListRow
+                key={entry.id}
+                leading={<Avatar>?</Avatar>}
+                title="Unbekanntes Lebensmittel"
+                subtitle={`${formatUnit(entry.amountG, 'g')} · zählt nicht mit`}
+                value="–"
+                onClick={() => setEditing(item)}
+              />
+            )
+          })}
+        </ListGroup>
+      ) : null}
+
+      <ListGroup className="mt-6">
+        <ListRow title="Lebensmittel verwalten" onClick={onManage} />
+      </ListGroup>
 
       <AddEntrySheet
         open={addingDate !== null}
@@ -124,7 +132,7 @@ export function TagView({ data, date, today, onDate, reload }: TagViewProps) {
         allEntries={allEntries}
         onClose={() => setAddingDate(null)}
         onSaved={reload}
-        onAdded={(addedDate) => setSavedNote(addedDate !== date ? `Eintrag für ${addedDate.slice(8)}.${addedDate.slice(5, 7)}. gespeichert.` : null)}
+        onAdded={(addedDate) => onNote(addedDate !== date ? `Eintrag für ${formatDayMonthDe(addedDate, today)} gespeichert.` : null)}
       />
       <EditEntrySheet item={editing} onClose={() => setEditing(null)} onSaved={reload} />
       <GoalSheet open={goalOpen} goal={goal} onClose={() => setGoalOpen(false)} onSaved={reload} />

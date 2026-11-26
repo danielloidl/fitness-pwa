@@ -5,18 +5,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConfirmDialog } from './ConfirmDialog'
 import { Sheet } from './Sheet'
 
-let scrollTo: ReturnType<typeof vi.fn>
-const originalScrollY = Object.getOwnPropertyDescriptor(window, 'scrollY')
+/** Nachbildung des App-Scroll-Containers; jsdom hat kein Layout, darum ist scrollTop hier eine echte Variable. */
+let scroller: HTMLDivElement
+let scrollTop = 0
+const scrollWrites: number[] = []
 beforeEach(() => {
-  scrollTo = vi.fn()
-  vi.stubGlobal('scrollTo', scrollTo)
-  Object.defineProperty(window, 'scrollY', { value: 120, configurable: true })
+  scroller = document.createElement('div')
+  scroller.setAttribute('data-scroll-container', '')
+  scrollTop = 120
+  scrollWrites.length = 0
+  Object.defineProperty(scroller, 'scrollTop', {
+    get: () => scrollTop,
+    set: (v: number) => {
+      scrollWrites.push(v)
+      scrollTop = v
+    },
+  })
+  document.body.appendChild(scroller)
 })
 afterEach(() => {
-  vi.unstubAllGlobals()
-  // Überschreibungen zurücksetzen, damit nichts in andere Tests/Dateien durchsickert
-  if (originalScrollY) Object.defineProperty(window, 'scrollY', originalScrollY)
-  else Reflect.deleteProperty(window, 'scrollY')
+  scroller.remove()
   document.body.removeAttribute('style')
   document.documentElement.removeAttribute('style')
 })
@@ -133,21 +141,83 @@ describe('Sheet', () => {
     root.remove()
   })
 
-  it('sperrt das Scrollen (body fixed, Scrollposition gemerkt) und stellt alles exakt wieder her', async () => {
+  it('sperrt den Scroll-Container, stellt Position und overflow exakt wieder her und fasst body nicht an', async () => {
     const user = userEvent.setup()
-    document.body.style.overflow = 'auto'
+    scroller.style.overflow = 'scroll'
     render(<Harness />)
     await user.click(screen.getByRole('button', { name: 'Öffnen' }))
-    expect(document.body.style.position).toBe('fixed')
-    expect(document.body.style.top).toBe('-120px')
-    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(scroller.style.overflow).toBe('hidden')
+    expect(document.body.getAttribute('style') ?? '').toBe('')
+    scrollTop = 0 // etwas verschiebt die Position, während das Sheet offen ist
     await user.keyboard('{Escape}')
-    expect(document.body.style.position).toBe('')
-    expect(document.body.style.top).toBe('')
-    expect(document.body.style.width).toBe('')
-    expect(document.body.style.overflow).toBe('auto') // ursprünglicher Wert
-    expect(document.documentElement.style.overflow).toBe('')
-    expect(scrollTo).toHaveBeenCalledWith(0, 120)
+    expect(scroller.style.overflow).toBe('scroll') // ursprünglicher Wert
+    expect(scrollTop).toBe(120)
+  })
+
+  it('gibt den Fokus ohne Scrollen an den Auslöser zurück', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    const trigger = screen.getByRole('button', { name: 'Öffnen' })
+    await user.click(trigger)
+    const focus = vi.spyOn(trigger, 'focus')
+    await user.keyboard('{Escape}')
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+  })
+})
+
+describe('Scroll-Sperre: Randfälle', () => {
+  it('ohne [data-scroll-container]: Overlay öffnet und schließt fehlerfrei, Sperre entfällt, spätere Sperre arbeitet normal', async () => {
+    const user = userEvent.setup()
+    scroller.remove()
+    render(<Harness />)
+    const trigger = screen.getByRole('button', { name: 'Öffnen' })
+    await user.click(trigger)
+    expect(screen.getByRole('dialog')).toHaveFocus()
+    expect(document.body.getAttribute('style') ?? '').toBe('')
+    expect(document.documentElement.getAttribute('style') ?? '').toBe('')
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+    expect(scrollWrites).toEqual([])
+    expect(scroller.style.overflow).toBe('') // der abgehängte Container wurde nie angefasst
+
+    // nichts bleibt hängen: mit Container sperrt das nächste Öffnen wieder
+    document.body.appendChild(scroller)
+    await user.click(trigger)
+    expect(scroller.style.overflow).toBe('hidden')
+    await user.keyboard('{Escape}')
+    expect(scroller.style.overflow).toBe('')
+  })
+
+  it('verschachtelt: gesperrt, bis das LETZTE Overlay schließt; danach overflow und scrollTop exakt wiederhergestellt', async () => {
+    function Beide() {
+      const [sheet, setSheet] = useState(false)
+      const [confirm, setConfirm] = useState(false)
+      return (
+        <>
+          <button onClick={() => setSheet(true)}>Öffnen</button>
+          <Sheet open={sheet} onClose={() => setSheet(false)} title="Übung">
+            <button onClick={() => setConfirm(true)}>Löschen</button>
+            <ConfirmDialog open={confirm} title="Wirklich?" onConfirm={() => setConfirm(false)} onCancel={() => setConfirm(false)} />
+          </Sheet>
+        </>
+      )
+    }
+    const user = userEvent.setup()
+    scroller.style.overflow = 'scroll'
+    render(<Beide />)
+    await user.click(screen.getByRole('button', { name: 'Öffnen' }))
+    expect(scroller.style.overflow).toBe('hidden')
+    scrollTop = 7 // Verschiebung zwischen erstem und zweitem Overlay darf die gemerkte Position nicht ersetzen
+    await user.click(screen.getByRole('button', { name: 'Löschen' }))
+    expect(scroller.style.overflow).toBe('hidden')
+    await user.keyboard('{Escape}') // schließt nur den Dialog
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(scroller.style.overflow).toBe('hidden')
+    expect(scrollWrites).toEqual([])
+    await user.keyboard('{Escape}') // schließt das Sheet = letztes Overlay
+    expect(scroller.style.overflow).toBe('scroll')
+    expect(scrollWrites).toEqual([120])
   })
 })
 
@@ -180,7 +250,7 @@ describe('verschachtelte Overlays (Sheet + ConfirmDialog)', () => {
     expect(screen.getByRole('button', { name: 'Abbrechen' })).toHaveFocus()
     await user.keyboard('{Escape}')
     expect(sheetContainer).not.toHaveAttribute('inert')
-    expect(document.body.style.position).toBe('fixed') // Sheet ist noch offen
-    expect(scrollTo).not.toHaveBeenCalled()
+    expect(scroller.style.overflow).toBe('hidden') // Sheet ist noch offen
+    expect(scrollWrites).toEqual([]) // Position wird erst beim letzten Schließen zurückgesetzt
   })
 })

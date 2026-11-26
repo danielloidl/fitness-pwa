@@ -5,6 +5,7 @@ import { Button, EmptyState, ListGroup, ListRow, Notice, PlusIcon } from '../../
 import { startWorkout } from './actions'
 import { LoadError } from './LoadError'
 import { errorMessage } from './messages'
+import { exerciseCountText, plannedSetsText } from './overview'
 import { TemplateSheet } from './TemplateSheet'
 import { useBusy } from './useBusy'
 import { useLoad } from './useLoad'
@@ -52,10 +53,10 @@ export function TemplatesTab({ onStarted }: { onStarted: (workoutId: number) => 
             <ListRow
               key={t.id}
               title={t.name}
-              subtitle={`${t.items.length} Übungen · ${t.items.reduce((n, i) => n + i.sets, 0)} Sätze`}
+              subtitle={`${exerciseCountText(t.items.length)} · ${plannedSetsText(t.items.reduce((n, i) => n + i.sets, 0))}`}
               onClick={() => setSheet({ template: t })}
               trailing={
-                <Button variant="secondary" className="min-w-11" disabled={busy} aria-label={`Training aus ${t.name} starten`} onClick={() => void start(t.id)}>
+                <Button variant="soft" className="min-w-11" disabled={busy} aria-label={`Training aus ${t.name} starten`} onClick={() => void start(t.id)}>
                   Starten
                 </Button>
               }

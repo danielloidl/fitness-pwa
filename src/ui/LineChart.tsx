@@ -19,6 +19,10 @@ export interface LineChartProps {
   /** Kurzbeschreibung für Screenreader, z. B. „Verlauf Bankdrücken“. */
   label?: string
   emptyText?: string
+  /** Fläche unter der Linie (accent-soft). */
+  area?: boolean
+  /** Höchstzahl Nachkommastellen an Achse, Tooltip und in der Beschreibung (Standard 1). */
+  maxDecimals?: number
 }
 
 const LineChartInner = lazy(() => import('./LineChartInner'))
@@ -29,11 +33,13 @@ export function LineChart({
   height = 220,
   label = 'Verlaufsdiagramm',
   emptyText = 'Für ein Diagramm braucht es mindestens zwei Einträge.',
+  area = false,
+  maxDecimals,
 }: LineChartProps) {
   if (data.length < 2) {
     return (
       <div
-        className="flex items-center justify-center rounded-card bg-card px-6 text-center text-callout text-label-2"
+        className="flex items-center justify-center rounded-card bg-card px-6 text-center text-callout text-label-2 shadow-card"
         style={{ height }}
       >
         {emptyText}
@@ -44,12 +50,12 @@ export function LineChart({
   return (
     <div
       role="img"
-      aria-label={`${label}: ${data.length} Werte, zuletzt ${formatUnit(last.y, unit)} am ${last.x}`}
+      aria-label={`${label}: ${data.length} Werte, zuletzt ${formatUnit(last.y, unit, { maxDecimals: maxDecimals ?? 1 })} am ${last.x}`}
       className="rounded-card bg-card p-2 pr-3 shadow-card"
       style={{ height }}
     >
       <Suspense fallback={null}>
-        <LineChartInner data={data} unit={unit} />
+        <LineChartInner data={data} unit={unit} {...(maxDecimals === undefined ? {} : { maxDecimals })} {...(area ? { area } : {})} />
       </Suspense>
     </div>
   )

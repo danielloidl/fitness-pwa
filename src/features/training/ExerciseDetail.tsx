@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { deleteExercise, getExerciseById, getSetsForExercise } from '../../db'
-import { Card, ConfirmDialog, EmptyState, formatUnit, LineChart, ListGroup, ListRow, Notice, SectionHeader } from '../../ui'
+import { Card, ConfirmDialog, EmptyState, LineChart, ListGroup, ListRow, Notice, SectionHeader } from '../../ui'
 import { formatDayLong } from './dates'
 import { ExerciseSheet } from './ExerciseSheet'
 import { buildChartData } from './history'
 import { LoadError } from './LoadError'
 import { errorMessage } from './messages'
+import { repCountText } from './overview'
 import { bestSet } from './records'
-import { setLine } from './setText'
+import { kgText, setLine } from './setText'
 import { useLoad } from './useLoad'
 import { BackButton } from './WorkoutDetail'
 
@@ -62,7 +63,7 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
     <div>
       <div className="px-4">
         <BackButton onBack={onBack} label="Übungen" />
-        <h2 className="text-title-2 font-bold">{exercise.name}</h2>
+        <h2 className="text-title-1">{exercise.name}</h2>
         <p className="text-callout text-label-2">{exercise.muscleGroup}</p>
       </div>
 
@@ -77,6 +78,7 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
         <LineChart
           data={chart}
           unit="kg"
+          maxDecimals={2}
           label={`Verlauf ${exercise.name}`}
           emptyText="Sobald du diese Übung an mindestens zwei Tagen trainiert hast, siehst du hier den Verlauf."
         />
@@ -87,10 +89,10 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
         <div className="mx-4">
           <Card>
             <div className="flex items-center justify-between">
-              <span className="text-title-2 font-bold">{formatUnit(best.weightKg, 'kg')}</span>
+              <span className="font-rounded text-title-1">{kgText(best.weightKg)}</span>
             </div>
             <p className="mt-1 text-callout text-label-2">
-              {best.reps} Wiederholungen am {formatDayLong(best.date)}
+              {repCountText(best.reps)} am {formatDayLong(best.date)}
             </p>
             {last ? (
               <p className="mt-1 text-callout text-label-2">

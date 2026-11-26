@@ -1,0 +1,216 @@
+{
+ "taps": {
+  "ersterSatz": {
+   "taps": 4,
+   "schritte": [
+    {
+     "name": "Training starten",
+     "scrolled": false
+    },
+    {
+     "name": "Übung hinzufügen",
+     "scrolled": false
+    },
+    {
+     "name": "Bankdrücken",
+     "scrolled": false
+    },
+    {
+     "name": "Satz speichern",
+     "scrolled": false
+    }
+   ],
+   "danach": {
+    "workouts": 1,
+    "sets": 1
+   }
+  },
+  "weitererSatz": {
+   "taps": 2,
+   "schritte": [
+    {
+     "name": "Satz hinzufügen",
+     "scrolled": false
+    },
+    {
+     "name": "Satz speichern",
+     "scrolled": false
+    }
+   ],
+   "danach": {
+    "workouts": 1,
+    "sets": 2
+   }
+  },
+  "ersterSatzAusVorlagenkarte": {
+   "taps": 3,
+   "schritte": [
+    {
+     "name": "Vorlage Push starten",
+     "scrolled": true
+    },
+    {
+     "name": "Satz hinzufügen",
+     "scrolled": false
+    },
+    {
+     "name": "Satz speichern",
+     "scrolled": false
+    }
+   ],
+   "danach": {
+    "workouts": 4,
+    "sets": 20
+   }
+  }
+ },
+ "training-leer-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-uebersicht-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [
+   "Beine und Rumpf (lang benannt)"
+  ]
+ },
+ "training-uebersicht-ende-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [
+   "Beine und Rumpf (lang benannt)"
+  ]
+ },
+ "training-laufend-rekord-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-laufend-ende-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-satz-sheet-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-fehler-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-leer-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-uebersicht-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [
+   "Beine und Rumpf (lang benannt)"
+  ]
+ },
+ "training-uebersicht-ende-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [
+   "Beine und Rumpf (lang benannt)"
+  ]
+ },
+ "training-laufend-rekord-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-laufend-ende-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-satz-sheet-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "training-fehler-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "konsolenFehler": []
+}

@@ -1,37 +1,84 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Design-Tokens (iOS-Systemfarben). Komponenten verwenden NUR diese Tokens
-   (Tailwind-Klassen wie bg-card, text-label-2, text-accent) – keine Hex-Werte.
-   Dark Mode automatisch über prefers-color-scheme.
+   Design-Tokens „Hell & modern“ (docs/design/spezifikation.md §3–§5).
+   Komponenten verwenden NUR diese Tokens (bg-card, text-label-2, text-accent …) – keine Hex-Werte.
+   Theme (K23): Hell ist Standard (:root). Dunkel über data-theme="dunkel" bzw. data-theme="system" + Media-Query.
+   Jeder Farbwert steht genau einmal hier: hell als --c-*, dunkel als --d-*; die Dunkel-Blöcke verweisen nur.
    ========================================================================== */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --c-bg: #f2f2f7; /* grouped background */
-  --c-card: #ffffff; /* secondary grouped background */
-  --c-card-pressed: #e5e5ea;
-  --c-fill: rgb(120 120 128 / 0.12); /* Eingabefelder, Segmented Control */
-  --c-segment: #ffffff; /* aktives Segment */
-  --c-label: #000000;
-  --c-label-2: #606066; /* WCAG AA: ≥ 5,6:1 auf Seitenhintergrund */
-  --c-label-3: rgb(60 60 67 / 0.3);
-  --c-sep: rgb(60 60 67 / 0.29);
-  --c-accent: #0060c0; /* Text/Links, AA ≥ 5,4:1 */
-  --c-accent-fill: #0060c0; /* Hintergrund für Primär-Button/Badge (weiße Schrift) */
-  --c-on-accent: #ffffff;
-  --c-danger: #c70012;
-  --c-success: #34c759;
-  --c-warning: #ff9500;
-  --c-on-danger: #ffffff;
-  --c-on-warning: #000000;
-  --c-on-success: #000000;
-  --c-bar: rgb(249 249 249 / 0.88); /* Tab-Bar / Navigationsleiste (Blur) */
-  --c-scrim: rgb(0 0 0 / 0.4);
-  --sh-card: 0 1px 2px rgb(0 0 0 / 0.04);
-  --sh-sheet: 0 -8px 40px rgb(0 0 0 / 0.18);
+  /* hell */
+  --c-bg: #F4F5F7;
+  --c-card: #FFFFFF;
+  --c-card-2: #EEF0F3;
+  --c-card-pressed: #E6E8EC;
+  --c-fill: #EEF0F3;
+  --c-segment: #FFFFFF;
+  --c-label: #14161A;
+  --c-label-2: #5A606B;
+  --c-label-3: #A9AEB8; /* nur dekorativ */
+  --c-sep: #DADDE3;
+  --c-accent: #0B7A53;
+  --c-accent-fill: #0B7A53;
+  --c-on-accent: #FFFFFF;
+  --c-accent-soft: #E3F4EC;
+  --c-on-accent-soft: #0A6646;
+  --c-ring: #0E8F61;
+  --c-track: #E4E7EC;
+  --c-protein: #3D5AFE;
+  --c-carbs: #B87500;
+  --c-fat: #D63C72;
+  --c-protein-text: #2F49D9;
+  --c-carbs-text: #9A6200;
+  --c-fat-text: #C02A62;
+  --c-danger: #C4231C;
+  --c-on-danger: #FFFFFF;
+  --c-warning: #F0A000;
+  --c-on-warning: #14161A;
+  --c-success: var(--c-accent-fill);
+  --c-on-success: var(--c-on-accent);
+  --c-bar: #FFFFFF;
+  --c-scrim: rgb(15 17 20 / 0.36);
+  --sh-card: 0 1px 2px rgb(20 22 26 / 0.04), 0 6px 20px rgb(20 22 26 / 0.06);
+  --sh-bar: 0 4px 24px rgb(20 22 26 / 0.1);
+  --sh-sheet: 0 -8px 40px rgb(20 22 26 / 0.16);
 
-  --tabbar-h: 49px;
+  /* dunkel (wirken erst über die Blöcke unten) */
+  --d-bg: #0F1114;
+  --d-card: #1A1D22;
+  --d-card-2: #23272E;
+  --d-card-pressed: #2A2E36;
+  --d-fill: #23272E;
+  --d-segment: #3A3F48;
+  --d-label: #F3F5F8;
+  --d-label-2: #A4ABB8;
+  --d-label-3: #5A616D;
+  --d-sep: #30343C;
+  --d-accent: #3DD69B;
+  --d-accent-fill: #2BBF86;
+  --d-on-accent: #06150F;
+  --d-accent-soft: #143327;
+  --d-on-accent-soft: #7BE8BE;
+  --d-ring: #3DD69B;
+  --d-track: #2C3038;
+  --d-protein: #7C8CFF;
+  --d-carbs: #F5B53D;
+  --d-fat: #FF6FA0;
+  --d-protein-text: #8F9CFF;
+  --d-carbs-text: #F5B53D;
+  --d-fat-text: #FF7FAB;
+  --d-danger: #FF6B63;
+  --d-on-danger: #14161A;
+  --d-warning: #F5B53D;
+  --d-on-warning: #14161A;
+  --d-bar: #1A1D22;
+  --d-scrim: rgb(0 0 0 / 0.6);
+  --d-sh-card: 0 0 0 1px rgb(255 255 255 / 0.06); /* statt Schatten ein 1-px-Rand */
+  --d-sh-bar: 0 4px 24px rgb(0 0 0 / 0.5);
+  --d-sh-sheet: 0 -8px 40px rgb(0 0 0 / 0.6);
+
   --navbar-h: 44px;
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
@@ -39,34 +86,86 @@
   --sar: env(safe-area-inset-right, 0px);
 }
 
+/* Die beiden folgenden Blöcke müssen identisch bleiben (Test src/app/designTokens.test.ts). */
+:root[data-theme="dunkel"] {
+  color-scheme: dark;
+  --c-bg: var(--d-bg);
+  --c-card: var(--d-card);
+  --c-card-2: var(--d-card-2);
+  --c-card-pressed: var(--d-card-pressed);
+  --c-fill: var(--d-fill);
+  --c-segment: var(--d-segment);
+  --c-label: var(--d-label);
+  --c-label-2: var(--d-label-2);
+  --c-label-3: var(--d-label-3);
+  --c-sep: var(--d-sep);
+  --c-accent: var(--d-accent);
+  --c-accent-fill: var(--d-accent-fill);
+  --c-on-accent: var(--d-on-accent);
+  --c-accent-soft: var(--d-accent-soft);
+  --c-on-accent-soft: var(--d-on-accent-soft);
+  --c-ring: var(--d-ring);
+  --c-track: var(--d-track);
+  --c-protein: var(--d-protein);
+  --c-carbs: var(--d-carbs);
+  --c-fat: var(--d-fat);
+  --c-protein-text: var(--d-protein-text);
+  --c-carbs-text: var(--d-carbs-text);
+  --c-fat-text: var(--d-fat-text);
+  --c-danger: var(--d-danger);
+  --c-on-danger: var(--d-on-danger);
+  --c-warning: var(--d-warning);
+  --c-on-warning: var(--d-on-warning);
+  --c-bar: var(--d-bar);
+  --c-scrim: var(--d-scrim);
+  --sh-card: var(--d-sh-card);
+  --sh-bar: var(--d-sh-bar);
+  --sh-sheet: var(--d-sh-sheet);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --c-bg: #000000;
-    --c-card: #1c1c1e;
-    --c-card-pressed: #2c2c2e;
-    --c-fill: rgb(120 120 128 / 0.24);
-    --c-segment: #636366;
-    --c-label: #ffffff;
-    --c-label-2: rgb(235 235 245 / 0.6);
-    --c-label-3: rgb(235 235 245 / 0.3);
-    --c-sep: rgb(84 84 88 / 0.65);
-    --c-accent: #0a84ff;
-    --c-accent-fill: #0a6cd6;
-    --c-danger: #ff453a;
-    --c-on-danger: #000000;
-    --c-success: #30d158;
-    --c-warning: #ff9f0a;
-    --c-bar: rgb(29 29 31 / 0.88);
-    --c-scrim: rgb(0 0 0 / 0.6);
-    --sh-card: none;
-    --sh-sheet: 0 -8px 40px rgb(0 0 0 / 0.6);
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --c-bg: var(--d-bg);
+    --c-card: var(--d-card);
+    --c-card-2: var(--d-card-2);
+    --c-card-pressed: var(--d-card-pressed);
+    --c-fill: var(--d-fill);
+    --c-segment: var(--d-segment);
+    --c-label: var(--d-label);
+    --c-label-2: var(--d-label-2);
+    --c-label-3: var(--d-label-3);
+    --c-sep: var(--d-sep);
+    --c-accent: var(--d-accent);
+    --c-accent-fill: var(--d-accent-fill);
+    --c-on-accent: var(--d-on-accent);
+    --c-accent-soft: var(--d-accent-soft);
+    --c-on-accent-soft: var(--d-on-accent-soft);
+    --c-ring: var(--d-ring);
+    --c-track: var(--d-track);
+    --c-protein: var(--d-protein);
+    --c-carbs: var(--d-carbs);
+    --c-fat: var(--d-fat);
+    --c-protein-text: var(--d-protein-text);
+    --c-carbs-text: var(--d-carbs-text);
+    --c-fat-text: var(--d-fat-text);
+    --c-danger: var(--d-danger);
+    --c-on-danger: var(--d-on-danger);
+    --c-warning: var(--d-warning);
+    --c-on-warning: var(--d-on-warning);
+    --c-bar: var(--d-bar);
+    --c-scrim: var(--d-scrim);
+    --sh-card: var(--d-sh-card);
+    --sh-bar: var(--d-sh-bar);
+    --sh-sheet: var(--d-sh-sheet);
   }
 }
 
-/* Tokens als Tailwind-Utilities (bg-bg, bg-card, text-label, text-label-2, text-accent, border-sep, …) */
+/* Tokens als Tailwind-Utilities (bg-bg, bg-card-2, text-label-2, text-accent, border-sep, …) */
 @theme inline {
   --color-bg: var(--c-bg);
   --color-card: var(--c-card);
+  --color-card-2: var(--c-card-2);
   --color-card-pressed: var(--c-card-pressed);
   --color-fill: var(--c-fill);
   --color-segment: var(--c-segment);
@@ -76,44 +175,71 @@
   --color-sep: var(--c-sep);
   --color-accent: var(--c-accent);
   --color-accent-fill: var(--c-accent-fill);
-  --color-on-danger: var(--c-on-danger);
-  --color-on-warning: var(--c-on-warning);
-  --color-on-success: var(--c-on-success);
   --color-on-accent: var(--c-on-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-on-accent-soft: var(--c-on-accent-soft);
+  --color-ring: var(--c-ring);
+  --color-track: var(--c-track);
+  --color-protein: var(--c-protein);
+  --color-carbs: var(--c-carbs);
+  --color-fat: var(--c-fat);
+  --color-protein-text: var(--c-protein-text);
+  --color-carbs-text: var(--c-carbs-text);
+  --color-fat-text: var(--c-fat-text);
   --color-danger: var(--c-danger);
-  --color-success: var(--c-success);
+  --color-on-danger: var(--c-on-danger);
   --color-warning: var(--c-warning);
+  --color-on-warning: var(--c-on-warning);
+  --color-success: var(--c-success);
+  --color-on-success: var(--c-on-success);
   --color-bar: var(--c-bar);
   --color-scrim: var(--c-scrim);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+  --font-rounded: ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif;
 
-  /* iOS-Typografieskala */
-  --text-large-title: 34px;
-  --text-large-title--line-height: 41px;
-  --text-title-1: 28px;
-  --text-title-1--line-height: 34px;
-  --text-title-2: 22px;
-  --text-title-2--line-height: 28px;
+  /* Typografie-Skala (§4) */
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-display--font-weight: 800;
+  --text-large-title: 32px;
+  --text-large-title--line-height: 38px;
+  --text-large-title--font-weight: 800;
+  --text-title-1: 26px;
+  --text-title-1--line-height: 32px;
+  --text-title-1--font-weight: 700;
+  --text-title-2: 20px;
+  --text-title-2--line-height: 26px;
+  --text-title-2--font-weight: 700;
+  --text-headline: 17px;
+  --text-headline--line-height: 22px;
+  --text-headline--font-weight: 600;
   --text-body: 17px;
   --text-body--line-height: 22px;
-  --text-callout: 16px;
-  --text-callout--line-height: 21px;
+  --text-callout: 15px;
+  --text-callout--line-height: 20px;
+  --text-callout--font-weight: 500;
   --text-footnote: 13px;
   --text-footnote--line-height: 18px;
+  --text-footnote--font-weight: 500;
   --text-caption: 12px;
   --text-caption--line-height: 16px;
+  --text-caption--font-weight: 600;
 
-  --radius-card: 12px;
-  --radius-sheet: 16px;
+  --radius-card: 20px;
+  --radius-inner: 14px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
 
   --shadow-card: var(--sh-card);
+  --shadow-bar: var(--sh-bar);
   --shadow-sheet: var(--sh-sheet);
 
   --animate-page-in: page-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-sheet-up: sheet-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 200ms ease-out both;
   --animate-pop-in: pop-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ring-in: ring-in 600ms ease-out;
 }
 
 @keyframes page-in {
@@ -132,12 +258,23 @@
   from { opacity: 0; transform: scale(1.08); }
   to { opacity: 1; transform: none; }
 }
+/* Ring füllt sich beim ersten Anzeigen: 508.94 = Umfang des Kalorien-Rings (r = 81) */
+@keyframes ring-in {
+  from { stroke-dashoffset: 508.94; }
+}
 
 /* ==========================================================================
    Basis
    ========================================================================== */
 /* Im Layer „base“, damit Tailwind-Utilities (z. B. text-accent auf Buttons) Vorrang haben. */
 @layer base {
+/* Das Fenster selbst scrollt nie; gescrollt wird nur im Inhaltsbereich der App (AppRoutes, K22). */
+/* Bewusst ohne height: die App-Höhe kommt allein von der Wurzel (`fixed inset-0`). */
+html, body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 html {
   background: var(--c-bg);
   -webkit-text-size-adjust: 100%;
@@ -152,10 +289,6 @@ body {
   font-size: 17px;
   line-height: 22px;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
-  padding-left: var(--sal);
-  padding-right: var(--sar);
 }
 
 button, input, select, textarea {
@@ -175,14 +308,18 @@ input, select, textarea {
 }
 }
 
-/* Press-State für Buttons/Zeilen: leichtes Abdunkeln + Scale 0.98 */
 @layer components {
+  /* Zahlen-Helden: gerundete Systemschrift, gleich breite Ziffern */
+  .font-rounded {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Press-State für Buttons/Zeilen: Scale 0.97 + leichtes Abdunkeln */
   .pressable {
-    transition: transform 150ms ease-out, opacity 150ms ease-out, background-color 150ms ease-out;
+    transition: transform 150ms ease-out, filter 150ms ease-out, background-color 150ms ease-out;
   }
   .pressable:active {
-    transform: scale(0.98);
-    opacity: 0.8;
+    transform: scale(0.97);
+    filter: brightness(0.94);
   }
 }
 

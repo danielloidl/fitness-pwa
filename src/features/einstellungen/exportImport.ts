@@ -1,4 +1,5 @@
 import { TABLE_NAMES, toDateString, type TableData, type TableName } from '../../db'
+import { formatValue } from '../../ui/format'
 
 /** Kennung und Version des Sicherungsformats. Unbekannte Versionen werden abgelehnt, nicht geraten. */
 export const EXPORT_APP = 'fitness-pwa'
@@ -43,6 +44,28 @@ export const TABLE_LABELS: Record<TableName, string> = {
   foodEntries: 'Essenseinträge',
   bodyWeights: 'Körpergewichte',
   settings: 'Einstellungen',
+}
+
+/** Einzahl je Bereich; TABLE_LABELS ist die Mehrzahl und zugleich der Name des Bereichs. */
+const TABLE_SINGULAR: Record<TableName, string> = {
+  exercises: 'Übung',
+  workouts: 'Training',
+  workoutSets: 'Satz',
+  templates: 'Vorlage',
+  foods: 'Lebensmittel',
+  foodEntries: 'Essenseintrag',
+  bodyWeights: 'Körpergewicht',
+  settings: 'Einstellung',
+}
+
+/** „1 Übung“, „2 Übungen“, „0 Übungen“. */
+export function tableCountText(name: TableName, n: number): string {
+  return `${formatValue(n)} ${n === 1 ? TABLE_SINGULAR[name] : TABLE_LABELS[name]}`
+}
+
+/** „1 Datensatz“, „1.840 Datensätze“. */
+export function recordCountText(n: number): string {
+  return `${formatValue(n)} ${n === 1 ? 'Datensatz' : 'Datensätze'}`
 }
 
 export function buildExport(data: TableData, now: Date): ExportFile {

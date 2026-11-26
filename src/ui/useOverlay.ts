@@ -7,8 +7,9 @@ import type { RefObject } from 'react'
  * - Fokus: beim Öffnen ins Overlay (oder auf `initialFocus`), Tab/Shift+Tab bleiben im obersten Overlay,
  *   beim Schließen zurück auf das auslösende Element.
  * - Inert: #root und alle darunterliegenden Overlays sind `inert`, solange ein Overlay oben liegt.
- * - Scroll-Sperre (iOS-tauglich): body `position: fixed` mit gemerkter Scrollposition + html `overflow: hidden`;
- *   mit Zähler für verschachtelte Overlays, beim letzten Schließen exakt zurückgesetzt.
+ * - Scroll-Sperre: der Scroll-Container der App (`[data-scroll-container]`) bekommt `overflow: hidden`,
+ *   die Scrollposition wird gemerkt; erst beim letzten Schließen (verschachtelte Overlays) exakt zurückgesetzt.
+ *   Das Fenster selbst scrollt nie (index.css), darum braucht es keinen body-Trick.
  */
 interface Entry {
   container: HTMLElement
@@ -16,27 +17,22 @@ interface Entry {
 }
 
 const stack: Entry[] = []
-let lock: { scrollY: number; body: Partial<CSSStyleDeclaration>; htmlOverflow: string } | null = null
-
-const BODY_KEYS = ['position', 'top', 'left', 'right', 'width', 'overflow'] as const
+let lock: { el: HTMLElement; scrollTop: number; overflow: string } | null = null
 
 function lockScroll() {
   if (stack.length !== 1) return
-  const body = document.body
-  const prev: Partial<CSSStyleDeclaration> = {}
-  for (const k of BODY_KEYS) prev[k] = body.style[k]
-  lock = { scrollY: window.scrollY, body: prev, htmlOverflow: document.documentElement.style.overflow }
-  Object.assign(body.style, { position: 'fixed', top: `${-lock.scrollY}px`, left: '0', right: '0', width: '100%', overflow: 'hidden' })
-  document.documentElement.style.overflow = 'hidden'
+  const el = document.querySelector<HTMLElement>('[data-scroll-container]')
+  if (!el) return
+  lock = { el, scrollTop: el.scrollTop, overflow: el.style.overflow }
+  el.style.overflow = 'hidden'
 }
 
 function unlockScroll() {
   if (stack.length !== 0 || !lock) return
-  const { scrollY, body, htmlOverflow } = lock
-  for (const k of BODY_KEYS) document.body.style[k] = body[k] ?? ''
-  document.documentElement.style.overflow = htmlOverflow
+  const { el, scrollTop, overflow } = lock
+  el.style.overflow = overflow
+  el.scrollTop = scrollTop
   lock = null
-  window.scrollTo(0, scrollY)
 }
 
 function setInert(el: Element | null, on: boolean) {
@@ -136,7 +132,8 @@ export function useOverlay({
       stack.splice(stack.indexOf(entry), 1)
       updateInert()
       unlockScroll()
-      previous?.focus?.()
+      // preventScroll: der Fokus-Rücksprung darf die wiederhergestellte Position nicht verschieben
+      previous?.focus?.({ preventScroll: true })
     }
   }, [open, containerRef, initialFocusRef])
 }

@@ -60,38 +60,6 @@ export function daySummary(items: FoodEntryWithFood[]): { total: Nutrition; unkn
   return { total: roundNutrition(sum), unknownCount }
 }
 
-/** Anteil verbraucht / Ziel als Prozent 0…100 (für den Balken); Ziel 0 → 0 bzw. 100, wenn etwas verbraucht wurde. */
-export function progressPercent(used: number, goal: number): number {
-  if (goal <= 0) return used > 0 ? 100 : 0
-  return Math.max(0, Math.min(100, (used / goal) * 100))
-}
-
-/** Verbleibend (≥ 0) bzw. überschritten (> 0), jeweils im selben Rundungsstil wie der Verbrauch. */
-export function remaining(used: number, goal: number): { left: number; over: number } {
-  const diff = goal - used
-  return diff >= 0 ? { left: diff, over: 0 } : { left: 0, over: -diff }
-}
-
-/** Lebensmittel nach letzter Benutzung (neuester Eintrag zuerst), danach nie benutzte alphabetisch. */
-export function orderFoodsByRecency(foods: Food[], entries: Pick<FoodEntry, 'foodId' | 'createdAt' | 'id'>[]): Food[] {
-  const last = new Map<number, { createdAt: number; id: number }>()
-  for (const e of entries) {
-    const prev = last.get(e.foodId)
-    if (!prev || e.createdAt > prev.createdAt || (e.createdAt === prev.createdAt && e.id > prev.id)) {
-      last.set(e.foodId, { createdAt: e.createdAt, id: e.id })
-    }
-  }
-  const used = foods.filter((f) => last.has(f.id))
-  const unused = foods.filter((f) => !last.has(f.id))
-  used.sort((a, b) => {
-    const la = last.get(a.id)!
-    const lb = last.get(b.id)!
-    return lb.createdAt - la.createdAt || lb.id - la.id
-  })
-  unused.sort((a, b) => a.name.localeCompare(b.name, 'de'))
-  return [...used, ...unused]
-}
-
 /** Menge des zuletzt erfassten Eintrags zu einem Lebensmittel, sonst undefined. */
 export function lastAmountFor(foodId: number, entries: Pick<FoodEntry, 'foodId' | 'createdAt' | 'id' | 'amountG'>[]): number | undefined {
   let best: Pick<FoodEntry, 'createdAt' | 'id' | 'amountG'> | undefined
@@ -133,6 +101,12 @@ export function formatDateDe(date: DateString): string {
 /** Kurzform mit Wochentag: „Do., 12.11.2026“. */
 export function formatDateShortDe(date: DateString): string {
   return parseDay(date).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })
+}
+
+/** „12.11.“, außerhalb des laufenden Jahres (von `today`) mit Jahr: „31.12.2025“. */
+export function formatDayMonthDe(date: DateString, today: DateString): string {
+  const year = date.slice(0, 4)
+  return `${date.slice(8)}.${date.slice(5, 7)}.${year === today.slice(0, 4) ? '' : year}`
 }
 
 /** „Heute“, „Gestern“, „Morgen“, sonst der Wochentag. */

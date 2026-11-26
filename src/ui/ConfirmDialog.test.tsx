@@ -40,10 +40,11 @@ describe('ConfirmDialog', () => {
 
   it('färbt die Bestätigung nur bei destructive rot', () => {
     const { rerender } = render(<ConfirmDialog open title="T" confirmLabel="Weiter" onConfirm={() => {}} onCancel={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Weiter' })).toHaveClass('text-accent')
-    expect(screen.getByRole('button', { name: 'Weiter' })).not.toHaveClass('text-danger')
+    expect(screen.getByRole('button', { name: 'Weiter' })).toHaveClass('bg-accent-fill', 'text-on-accent')
+    expect(screen.getByRole('button', { name: 'Weiter' })).not.toHaveClass('bg-danger')
     rerender(<ConfirmDialog open title="T" confirmLabel="Weiter" destructive onConfirm={() => {}} onCancel={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Weiter' })).toHaveClass('text-danger')
+    expect(screen.getByRole('button', { name: 'Weiter' })).toHaveClass('bg-danger', 'text-on-danger')
+    expect(screen.getByRole('button', { name: 'Weiter' })).not.toHaveClass('bg-accent-fill')
   })
 
   it('bricht per Escape und per Tippen auf den Hintergrund ab; geschlossen wird nichts gerendert', async () => {

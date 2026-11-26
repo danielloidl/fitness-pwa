@@ -1,0 +1,83 @@
+{
+ "app": "fitness-pwa",
+ "version": 1,
+ "exportedAt": "2026-11-23T11:00:00.000Z",
+ "data": {
+  "exercises": [
+   {
+    "id": 1,
+    "name": "Rudern",
+    "muscleGroup": "Rücken",
+    "createdAt": 1794826800000
+   },
+   {
+    "id": 2,
+    "name": "Wadenheben",
+    "muscleGroup": "Waden",
+    "createdAt": 1794826860000
+   }
+  ],
+  "workouts": [
+   {
+    "id": 1,
+    "date": "2026-11-21",
+    "startedAt": 1795258800000,
+    "endedAt": 1795261200000
+   }
+  ],
+  "workoutSets": [
+   {
+    "id": 1,
+    "workoutId": 1,
+    "exerciseId": 1,
+    "order": 0,
+    "weightKg": 50,
+    "reps": 10,
+    "createdAt": 1795258800000
+   },
+   {
+    "id": 2,
+    "workoutId": 1,
+    "exerciseId": 1,
+    "order": 1,
+    "weightKg": 50,
+    "reps": 10,
+    "createdAt": 1795258860000
+   },
+   {
+    "id": 3,
+    "workoutId": 1,
+    "exerciseId": 1,
+    "order": 2,
+    "weightKg": 50,
+    "reps": 10,
+    "createdAt": 1795258920000
+   }
+  ],
+  "templates": [],
+  "foods": [
+   {
+    "id": 1,
+    "name": "Apfel",
+    "kcal": 52,
+    "protein": 0.3,
+    "carbs": 11.4,
+    "fat": 0.4
+   }
+  ],
+  "foodEntries": [],
+  "bodyWeights": [
+   {
+    "id": 1,
+    "date": "2026-11-18",
+    "kg": 83
+   },
+   {
+    "id": 2,
+    "date": "2026-11-25",
+    "kg": 82.2
+   }
+  ],
+  "settings": []
+ }
+}

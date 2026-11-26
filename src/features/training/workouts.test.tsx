@@ -130,8 +130,9 @@ describe('K6 Training loggen', () => {
 
     const rows = await screen.findAllByRole('button', { name: /\d{4}/ })
     expect(rows.map((r) => r.textContent)).toEqual([
-      'Mo., 12.01.2026' + '2 Sätze · Bankdrücken, Kniebeuge',
-      'Mo., 05.01.2026' + '1 Satz · Bankdrücken',
+      // Kartenaufbau: Datum, Übungen, Satzanzahl
+      'Mo., 12.01.2026' + 'Bankdrücken · Kniebeuge' + '2 Sätze',
+      'Mo., 05.01.2026' + 'Bankdrücken' + '1 Satz',
     ])
 
     await user.click(rows[1]!)

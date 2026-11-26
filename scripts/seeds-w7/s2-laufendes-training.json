@@ -1,0 +1,415 @@
+{
+ "app": "fitness-pwa",
+ "version": 1,
+ "exportedAt": "2026-11-23T11:00:00.000Z",
+ "data": {
+  "exercises": [
+   {
+    "id": 1,
+    "name": "Bankdrücken",
+    "muscleGroup": "Brust",
+    "createdAt": 1792234800000
+   },
+   {
+    "id": 2,
+    "name": "Kniebeuge",
+    "muscleGroup": "Beine",
+    "createdAt": 1792234860000
+   },
+   {
+    "id": 3,
+    "name": "Klimmzug",
+    "muscleGroup": "Rücken",
+    "createdAt": 1792234920000
+   },
+   {
+    "id": 4,
+    "name": "Schulterdrücken",
+    "muscleGroup": "Schultern",
+    "createdAt": 1792234980000
+   }
+  ],
+  "workouts": [
+   {
+    "id": 1,
+    "date": "2026-11-05",
+    "startedAt": 1793876400000,
+    "endedAt": 1793879700000,
+    "templateId": 1
+   },
+   {
+    "id": 2,
+    "date": "2026-11-12",
+    "startedAt": 1794481200000,
+    "endedAt": 1794484500000,
+    "templateId": 1
+   },
+   {
+    "id": 3,
+    "date": "2026-11-19",
+    "startedAt": 1795086000000,
+    "endedAt": 1795089300000,
+    "templateId": 1
+   },
+   {
+    "id": 4,
+    "date": "2026-11-24",
+    "startedAt": 1795518000000,
+    "endedAt": 1795521300000,
+    "templateId": 2
+   },
+   {
+    "id": 5,
+    "date": "2026-11-26",
+    "startedAt": 1795689300000,
+    "templateId": 1
+   }
+  ],
+  "workoutSets": [
+   {
+    "id": 1,
+    "workoutId": 1,
+    "exerciseId": 1,
+    "order": 0,
+    "weightKg": 57.5,
+    "reps": 8,
+    "createdAt": 1793876400000
+   },
+   {
+    "id": 2,
+    "workoutId": 1,
+    "exerciseId": 1,
+    "order": 1,
+    "weightKg": 57.5,
+    "reps": 8,
+    "createdAt": 1793876460000
+   },
+   {
+    "id": 3,
+    "workoutId": 1,
+    "exerciseId": 1,
+    "order": 2,
+    "weightKg": 57.5,
+    "reps": 8,
+    "createdAt": 1793876520000
+   },
+   {
+    "id": 4,
+    "workoutId": 1,
+    "exerciseId": 4,
+    "order": 3,
+    "weightKg": 40,
+    "reps": 10,
+    "createdAt": 1793876580000
+   },
+   {
+    "id": 5,
+    "workoutId": 2,
+    "exerciseId": 1,
+    "order": 0,
+    "weightKg": 60,
+    "reps": 8,
+    "createdAt": 1794481440000
+   },
+   {
+    "id": 6,
+    "workoutId": 2,
+    "exerciseId": 1,
+    "order": 1,
+    "weightKg": 60,
+    "reps": 8,
+    "createdAt": 1794481500000
+   },
+   {
+    "id": 7,
+    "workoutId": 2,
+    "exerciseId": 1,
+    "order": 2,
+    "weightKg": 60,
+    "reps": 8,
+    "createdAt": 1794481560000
+   },
+   {
+    "id": 8,
+    "workoutId": 2,
+    "exerciseId": 4,
+    "order": 3,
+    "weightKg": 40,
+    "reps": 10,
+    "createdAt": 1794481620000
+   },
+   {
+    "id": 9,
+    "workoutId": 3,
+    "exerciseId": 1,
+    "order": 0,
+    "weightKg": 61.25,
+    "reps": 8,
+    "createdAt": 1795086480000
+   },
+   {
+    "id": 10,
+    "workoutId": 3,
+    "exerciseId": 1,
+    "order": 1,
+    "weightKg": 61.25,
+    "reps": 8,
+    "createdAt": 1795086540000
+   },
+   {
+    "id": 11,
+    "workoutId": 3,
+    "exerciseId": 1,
+    "order": 2,
+    "weightKg": 61.25,
+    "reps": 8,
+    "createdAt": 1795086600000
+   },
+   {
+    "id": 12,
+    "workoutId": 3,
+    "exerciseId": 4,
+    "order": 3,
+    "weightKg": 40,
+    "reps": 10,
+    "createdAt": 1795086660000
+   },
+   {
+    "id": 13,
+    "workoutId": 4,
+    "exerciseId": 2,
+    "order": 0,
+    "weightKg": 100,
+    "reps": 5,
+    "createdAt": 1795518720000
+   },
+   {
+    "id": 14,
+    "workoutId": 4,
+    "exerciseId": 2,
+    "order": 1,
+    "weightKg": 100,
+    "reps": 5,
+    "createdAt": 1795518780000
+   },
+   {
+    "id": 15,
+    "workoutId": 4,
+    "exerciseId": 2,
+    "order": 2,
+    "weightKg": 100,
+    "reps": 5,
+    "createdAt": 1795518840000
+   },
+   {
+    "id": 16,
+    "workoutId": 4,
+    "exerciseId": 2,
+    "order": 3,
+    "weightKg": 100,
+    "reps": 5,
+    "createdAt": 1795518900000
+   },
+   {
+    "id": 17,
+    "workoutId": 4,
+    "exerciseId": 2,
+    "order": 4,
+    "weightKg": 100,
+    "reps": 5,
+    "createdAt": 1795518960000
+   },
+   {
+    "id": 18,
+    "workoutId": 5,
+    "exerciseId": 1,
+    "order": 0,
+    "weightKg": 62.5,
+    "reps": 8,
+    "createdAt": 1795689600000
+   },
+   {
+    "id": 19,
+    "workoutId": 5,
+    "exerciseId": 1,
+    "order": 1,
+    "weightKg": 62.5,
+    "reps": 7,
+    "createdAt": 1795689780000
+   }
+  ],
+  "templates": [
+   {
+    "id": 1,
+    "name": "Push A",
+    "items": [
+     {
+      "exerciseId": 1,
+      "sets": 3
+     },
+     {
+      "exerciseId": 4,
+      "sets": 3
+     }
+    ],
+    "createdAt": 1793098800000
+   },
+   {
+    "id": 2,
+    "name": "Beine",
+    "items": [
+     {
+      "exerciseId": 2,
+      "sets": 5
+     }
+    ],
+    "createdAt": 1793098860000
+   }
+  ],
+  "foods": [
+   {
+    "id": 1,
+    "name": "Haferflocken",
+    "kcal": 372,
+    "protein": 13.5,
+    "carbs": 58.7,
+    "fat": 7
+   },
+   {
+    "id": 2,
+    "name": "Milch 3,5 %",
+    "kcal": 64,
+    "protein": 3.4,
+    "carbs": 4.8,
+    "fat": 3.5
+   },
+   {
+    "id": 3,
+    "name": "Banane",
+    "kcal": 93,
+    "protein": 1,
+    "carbs": 20,
+    "fat": 0.2
+   },
+   {
+    "id": 4,
+    "name": "Eigener Müsliriegel mit Nüssen und Schokolade",
+    "kcal": 450,
+    "protein": 10,
+    "carbs": 52,
+    "fat": 22
+   }
+  ],
+  "foodEntries": [
+   {
+    "id": 1,
+    "date": "2026-11-26",
+    "foodId": 1,
+    "amountG": 80,
+    "createdAt": 1795688400000
+   },
+   {
+    "id": 2,
+    "date": "2026-11-26",
+    "foodId": 2,
+    "amountG": 200,
+    "createdAt": 1795689000000
+   },
+   {
+    "id": 3,
+    "date": "2026-11-26",
+    "foodId": 3,
+    "amountG": 120,
+    "createdAt": 1795689600000
+   },
+   {
+    "id": 4,
+    "date": "2026-11-26",
+    "foodId": 4,
+    "amountG": 40,
+    "createdAt": 1795690200000
+   },
+   {
+    "id": 5,
+    "date": "2026-11-25",
+    "foodId": 1,
+    "amountG": 60,
+    "createdAt": 1795604400000
+   },
+   {
+    "id": 6,
+    "date": "2026-11-23",
+    "foodId": 3,
+    "amountG": 100,
+    "createdAt": 1795431600000
+   }
+  ],
+  "bodyWeights": [
+   {
+    "id": 1,
+    "date": "2026-11-05",
+    "kg": 83.4
+   },
+   {
+    "id": 2,
+    "date": "2026-11-07",
+    "kg": 83.2
+   },
+   {
+    "id": 3,
+    "date": "2026-11-10",
+    "kg": 83.3
+   },
+   {
+    "id": 4,
+    "date": "2026-11-12",
+    "kg": 82.9
+   },
+   {
+    "id": 5,
+    "date": "2026-11-15",
+    "kg": 82.8
+   },
+   {
+    "id": 6,
+    "date": "2026-11-17",
+    "kg": 82.6
+   },
+   {
+    "id": 7,
+    "date": "2026-11-19",
+    "kg": 82.7
+   },
+   {
+    "id": 8,
+    "date": "2026-11-22",
+    "kg": 82.4
+   },
+   {
+    "id": 9,
+    "date": "2026-11-24",
+    "kg": 82.3
+   },
+   {
+    "id": 10,
+    "date": "2026-11-26",
+    "kg": 82.1
+   }
+  ],
+  "settings": [
+   {
+    "key": "dailyGoal",
+    "value": {
+     "kcal": 2400,
+     "protein": 150,
+     "carbs": 260,
+     "fat": 80
+    }
+   },
+   {
+    "key": "lastExportAt",
+    "value": 1795431600000
+   }
+  ]
+ }
+}

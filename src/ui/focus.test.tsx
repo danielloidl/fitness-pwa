@@ -1,18 +1,14 @@
 import { useRef, useState } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { ConfirmDialog } from './ConfirmDialog'
 import { SegmentedControl } from './Select'
 import { Sheet } from './Sheet'
 import { TextField } from './TextField'
 import { useOverlay } from './useOverlay'
 
-beforeEach(() => {
-  vi.stubGlobal('scrollTo', vi.fn())
-})
 afterEach(() => {
-  vi.unstubAllGlobals()
   document.body.removeAttribute('style')
   document.documentElement.removeAttribute('style')
 })

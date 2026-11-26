@@ -1,35 +1,125 @@
-# Design-Checkliste (iOS-Stil)
+# Design-Checkliste („Hell & modern“, Welle 7)
 
-Für den kalten Review und für alle späteren Aufgaben (C, E, G, F). Jeder Punkt: Regel – Beleg.
+Für den kalten Review und für alle späteren Aufgaben (M2, M3). Maßgeblich ist `docs/design/spezifikation.md`. Jeder Punkt: Regel – Beleg.
 `[x]` = geprüft, Beleg dahinter. `[ ]` = nicht geprüft (ehrlich offen).
-Messungen: Headless Edge, 390×844 px, DPR 2, Safe-Area-Emulation (oben 47, unten 34), hell und dunkel; Screenshots und Rohwerte in `docs/screenshots/` (`messung.json`).
+Messungen M1: Headless Edge, 390×844 px, DPR 2, Safe-Area-Emulation (oben 47, unten 34); Screenshots und Rohwerte in `src/app/screenshots-m1/` (`messung.json`).
 
 ## Checkliste
 
-- [x] **Tab-Bar unten mit Blur und Safe-Area** – `src/app/TabBar.tsx`: `fixed bottom-0`, `bg-bar` (88 % Deckkraft) + `backdrop-blur-xl`, `padding-bottom: env(safe-area-inset-bottom)`; 4 Tabs, aktiver Tab `text-accent`. Beleg: `training-hell.png` (Tab 49 px + 34 px Safe-Area), Test `AppRoutes.test.tsx` (4 Tabs, `aria-current`).
-- [x] **Large Title** – `Page` (`src/ui/Page.tsx`): 34 pt fett (`text-large-title`); beim Scrollen blendet die Blur-Leiste den kompakten Titel ein (Schwelle = gemessene Leistenhöhe). Beleg: `demo-2-hell.png` (kompakter Titel „Demo“ sichtbar).
-- [x] **Gruppierte Listen (inset grouped)** – `ListGroup`/`ListRow`: abgerundete Gruppe auf grauem Grund, Trennlinie mit Einzug, Chevron, Zeilen ≥ 44 pt. Beleg: `demo-1-hell.png`, Test `components.test.tsx`.
-- [x] **Karten: Radius und Schatten** – `Card`: 12 px (`rounded-card`), `shadow-card` (hell dezent, dunkel keiner), kein harter Rahmen. Beleg: `demo-1-*.png`.
-- [x] **Touch-Flächen ≥ 44 pt** – alle tippbaren Elemente `min-h-11` (44 px) bzw. Tab 49 px. Beleg: `messung.json` → `smallTargets` ist in allen Szenen leer (button, a, input, select, `[role=radio]`), Tests prüfen `min-h-11`/`min-w-11`.
-- [x] **Eingabefelder ≥ 16 px** – `input, select, textarea` = 17 px. Beleg: `messung.json` → `minInputFont` 17.
-- [x] **Dark Mode vollständig** – automatisch über `prefers-color-scheme`; iOS-Systemfarben als Tokens. Beleg: alle `*-dunkel.png`.
-- [x] **Tokens statt Hex in Komponenten** – Farben nur als Token-Klassen (`bg-card`, `text-label-2`, `text-accent`, `text-on-warning` …). Beleg: `grep -rnE "#[0-9a-fA-F]{3,8}\b" src --include=*.tsx --include=*.ts` → 0 Treffer; Hex nur in `src/index.css`.
-- [x] **Safe-Areas oben/unten/seitlich** – `--sat/--sab/--sal/--sar` (`env(safe-area-inset-*)`); oben Navigationsleiste, unten Tab-Bar und Sheet, seitlich `body`. Beleg: Emulation 47/34 px in allen Screenshots. **Offen:** seitliche Insets (Querformat) nicht visuell geprüft.
-- [x] **Kein horizontales Scrollen bei 390 px** – `messung.json` → `scrollWidth` = 390 auf allen Seiten und /demo (hell + dunkel).
-- [x] **Animationen 150–300 ms, `prefers-reduced-motion`** – Seitenwechsel 220 ms, Sheet 300 ms, Dialog 200 ms, Press-State 150 ms; bei reduzierter Bewegung ~0 ms (`index.css`). Beleg: CSS-Dauern; **nicht** visuell/flüssig gemessen.
-- [x] **Leerzustände/Fehlertexte deutsch und verständlich** – `EmptyState` (Icon, Titel, Text, optional Button; `tone="error"` = Alert), `Notice`, Feldfehler, `ErrorBoundary` („Etwas ist schiefgelaufen“ + „Neu laden“), Ladeindikator. Beleg: `demo-3/4-*.png`, Tests `components.test.tsx`, `AppRoutes.test.tsx`.
-- [x] **Häufige Aktionen mit wenigen Taps (Hinweis für C/E/G)** – Beleg aus der Code-Lage (H4): Satz loggen – im laufenden Training „Satz hinzufügen“ → „Satz speichern“ = 2 Taps, Gewicht/Wdh. aus dem vorigen Satz bzw. „Letztes Mal“ vorbelegt (`workoutBlocks.suggestSet`, `SetSheet`); erste Übung: Training starten → Übung hinzufügen → Übung wählen → Satz speichern = 4 Taps. Essen hinzufügen – zuletzt benutzte Lebensmittel oben, letzte Menge vorbelegt (`orderFoodsByRecency`, `lastAmountFor`), ein Tap „Hinzufügen“. **H5 (Skript, Headless Edge):** Taps gezählt (siehe Abschnitt „H5-Screenshot-Runde“): erster Satz eines neuen Trainings 4 Taps, weiterer Satz im laufenden Training 2 Taps, Essen hinzufügen 3 Taps. **Offen:** Tap-Zählung am echten Gerät (Daniel, K16).
-- [x] **Einheiten kg/kcal/g, deutsches Zahlenformat** – Einheit als Suffix im Feld (`unit="kg"`); Anzeige über `formatValue` (1.840, 81,5) und `formatUnit` (geschütztes Leerzeichen zwischen Zahl und Einheit: `82,5 kg`). **Features müssen `formatValue`/`formatUnit` nutzen**, keine eigene Formatierung. Beleg: Tests `components.test.tsx`, Demo.
-- [x] **Komponenten aus `src/ui` statt Eigenbau** – Code-Prüfung (H4): keine Hex-Farben außerhalb `src/index.css`, kein `text-success`/`text-warning` als Textfarbe, keine Eigenbau-Overlays (nur `TabBar` ist `fixed`, kein Overlay), keine eigene Zahlenformatierung für die Anzeige (`toFixed`/`Intl.NumberFormat`: 0 Treffer). Rohe Elemente in `src/features`: 2 Zurück-/Ziel-Buttons mit `min-h-11 min-w-11 pressable` (`WorkoutDetail`, `essen/SummaryCard`) und ein verstecktes Datei-`<input>` (Import). Bewusst tolerierte Stellen: `.replace('.', ',')` nur zur Vorbelegung von Eingabefeldern (`essen/forms.ts`, `gewicht/gewichtLogik.ts`, `WorkoutDetail`), `toLocaleString('de-AT')` für das Exportdatum (`EinstellungenPage`).
-- [x] **Barrierearm / Tastatur** – Rollen und deutsche aria-Labels (`IconButton label`, `role=dialog/alertdialog`, Diagramm `role=img` mit Beschreibung), sichtbarer Fokus. Overlays: Fokusfalle, Hintergrund `inert`, Escape nur für das oberste Overlay, Fokus zurück zum Auslöser; `SegmentedControl` mit Pfeiltasten (Roving-Tabindex). Beleg: `Sheet.test.tsx`, `ConfirmDialog.test.tsx`, `fields.test.tsx`.
-- [x] **Scroll-Sperre hinter Overlays (iOS)** – `body { position: fixed; top: -scrollY }` + `html { overflow: hidden }`, Zähler für verschachtelte Overlays, exaktes Zurücksetzen. Beleg: `Sheet.test.tsx`. **Offen:** Verhalten auf echtem iOS-Safari.
-- [x] **Seitenwechsel startet oben** – `window.scrollTo(0, 0)` bei Routenwechsel. Beleg: `AppRoutes.test.tsx`.
-- [x] **Kontrast WCAG AA (≥ 4,5:1 für Text)** – siehe Abschnitt „Kontrast“ (berechnet, alle Paare ≥ 4,5:1).
-- [ ] **Gerätetest iPhone (Safari/PWA)** – nicht geprüft.
-- [ ] **Tastaturhöhe im Sheet (Eingabefelder nicht verdeckt)** – nicht geprüft.
-- [ ] **Blur (`backdrop-filter`) auf echter GPU** – nicht geprüft; im Headless-Browser ist der Blur schwach, deshalb Leistenhintergrund 88 % deckend.
+- [x] **Tab-Leiste als Pill, nicht fixed (K22)** – `src/app/TabBar.tsx`: letztes Flex-Element der App-Spalte unter `[data-scroll-container]`, kein `fixed`, kein Blur; Pill 64 px, `bg-bar`, `shadow-bar`, darunter 8 px + `--sab`. Reihenfolge Essen · Training · Gewicht · Einstellungen, aktiv `bg-accent-soft text-on-accent-soft` + `aria-current`. Beleg: `AppRoutes.test.tsx`.
+- [x] **Nur der Inhalt scrollt** – App-Wurzel `fixed inset-0` (einzige Höhenquelle, seitliche Safe-Area nur hier), `html`/`body` ohne Scrollen. Ein neuer Seitenbereich darf keinen zweiten Scroll-Container, kein eigenes `vh`/`dvh` und kein zusätzliches seitliches Safe-Area-Padding einführen. Beleg: `AppRoutes.test.tsx` („Layoutstruktur“).
+- [x] **Scroll-Sperre hinter Overlays** – `useOverlay` sperrt `[data-scroll-container]` (overflow hidden, Position gemerkt, Zähler für verschachtelte Overlays). Beleg: `Sheet.test.tsx`. **Offen:** echtes iOS-Safari.
+- [x] **Seitenwechsel startet oben** – `scrollTop = 0` am Scroll-Container (nicht am Fenster); unbekannte Pfade fallen auf `/essen` zurück. Beleg: `AppRoutes.test.tsx`.
+- [x] **Theme Hell/Dunkel/System, Standard Hell (K23)** – `public/theme-init.js` vor dem ersten Zeichnen, `useTheme()` zur Laufzeit; Werte einmal in `src/index.css`. Beleg: `theme.test.tsx`, `designTokens.test.ts`, `csp.test.ts`. **Offen:** Auswahl in den Einstellungen (M3).
+- [x] **Large Title und Aktionen in einer Zeile** – `Page`: kein leerer Streifen über dem Titel (Titel bei Safe-Area + 3 px, vorher + 44 px); beim Wegscrollen erscheint die Leiste mit kompaktem Titel, die Aktionen bleiben stehen. Beleg: `Page.test.tsx`, `screenshots-m1/kopf/`.
+- [x] **Tokens statt Hex** – Farben nur als Token-Klassen bzw. `var(--c-…)`; Hex nur in `src/index.css` (Ausnahmen außerhalb von `src/ui`: `index.html` für `theme-color` und die zwei Manifest-Farben in `vite.config.ts`, Abgleich im Test). Beleg: `grep -rnE "#[0-9a-fA-F]{3,8}\b" src --include=*.tsx --include=*.ts --exclude=*.test.*` → 0 Treffer.
+- [x] **Touch-Flächen ≥ 44 px** – Buttons, Zeilen, Segmente, Wochentage `min-h-11`, Tabs 52 px. Beleg: `messung.json` (`smallTargets`), Tests.
+- [x] **Eingabefelder ≥ 17 px** – Beleg: `messung.json` (`minInputFont`).
+- [x] **Kein horizontales Scrollen bei 390 px** – Beleg: `messung.json` (`scrollWidth`).
+- [x] **Bewegung nur ohne `prefers-reduced-motion`** – Ring 600 ms, Balken 400 ms (`motion-safe:`); Seite 220 ms, Sheet 300 ms, Press 150 ms. Beleg: Tests, `index.css`. **Nicht** auf Flüssigkeit gemessen.
+- [x] **Grafik auch als Text** – Ring `role=img` mit allen Zahlen, Makro-Balken `progressbar`, Diagramm mit Beschreibung; „über Ziel“ steht als Text da. Beleg: `redesign.test.tsx`.
+- [x] **Häufige Aktionen mit wenigen Taps (K16)** – gemessen in M3 (worker2, Skript mit echten Tipps und Datenbank-Prüfung, Headless 390×844): erster Satz eines neuen Trainings **4** Taps, weiterer Satz **2**, erster Satz über die Vorlagenkarte **3**. Essen hinzufügen (M2, Skript mit echten Tipps und Datenbank-Prüfung, 390×844): zuletzt verwendetes Lebensmittel **3** Taps, neuer Treffer aus der Liste **3** (Texteingaben nicht gezählt) – wie H5. **Offen:** Zählung am echten Gerät (Daniel).
+- [x] **Komponenten aus `src/ui` statt Eigenbau** – keine eigenen Overlays, Farben nur als Tokens, Anzeige-Zahlen nur über `formatValue`/`formatUnit`; Icons aus `src/ui` (u. a. `PlayIcon`, `CheckIcon`, `ChevronRightIcon`). Fehlt etwas, wird es in `src/ui` ergänzt.
+- [x] **Einheiten und deutsches Zahlenformat** – nur `formatValue`/`formatUnit`. Beleg: Tests.
+- [x] **Leerzustände/Fehlertexte deutsch** – `EmptyState`, `Notice`, Feldfehler, `ErrorBoundary`.
+- [x] **Tastatur/Screenreader** – deutsche aria-Labels, Fokusfalle, `inert`, Escape-Stapel, Roving-Tabindex im `SegmentedControl`.
+- [x] **Kontrast** – alle Paare erfüllen AA (`node docs/design/kontrast.mjs`, Exit 0); `designTokens.test.ts` gleicht `index.css` mit der Palette des Skripts ab.
+- [ ] **Gerätetest iPhone (Safari/PWA)** – gerundete Schrift (`ui-rounded`; Windows zeigt den Ersatz), Farb- und Schattenwirkung (OLED), Tastaturhöhe im Sheet, Sheet und Dialog im Dunkelmodus gut von der abgedunkelten Fläche unterscheidbar.
 
-## H5-Screenshot-Runde (fertige App, Basis dfd8863)
+## iPhone-Abnahme: Statusleiste und App-Start
+
+`apple-mobile-web-app-status-bar-style` steht auf `default` (vorher `black-translucent`: weiße Schrift auf dem hellen Standard). Beleg für die Wahl: Apples (archivierte) Safari HTML Reference – bei `default` erscheint die Statusleiste normal; ein Kommentar im WebKit-Bugtracker (Bug 317153) rät, den Eintrag `black-translucent` zu entfernen; Berichte in Bug 301994 beschreiben seit iOS 26.1 einen Schleier über der Seite. **Am Gerät nicht geprüft**, daher abzunehmen:
+
+- [ ] Vor dem Neu-Anlegen **zuerst Daten exportieren** (Einstellungen). iOS übernimmt den Statusleisten-Stil vermutlich nur beim Anlegen des Symbols; beim Entfernen des Symbols können die App-Daten verloren gehen.
+- [ ] Hell: Uhr und Akku sind lesbar, die Leiste passt farblich zur Seite.
+- [ ] Dunkel und System: Uhr und Akku sind lesbar (welche Farbe iOS bei `default` nimmt, ist nicht belegt – auch bei Theme ≠ Gerätemodus ansehen).
+- [ ] Oben kein doppelter Abstand und kein Streifen: `Page` nutzt `--sat`, das bei `default` nach Berichten 0 ist.
+- [ ] Unten sitzt die Tab-Leiste richtig (Berichte nennen verschobene Viewport-Höhen ohne `black-translucent`, WebKit-Bug 316008).
+
+**Bekannte Einschränkung:** Das Manifest hat feste Startfarben (`theme_color`/`background_color` = `#F4F5F7`). Wer Dunkel nutzt, kann beim Kaltstart kurz eine helle Fläche sehen; `theme-init.js` wirkt erst, wenn das Dokument geladen ist.
+
+Mindestversion: `theme-init.js` nutzt `catch {` ohne Variable (iOS 11.3 oder neuer).
+
+## Farben und Kontrast (Spec §3)
+
+Text (Ziel ≥ 4,5:1):
+
+| Paar | Hell | Dunkel |
+|---|---|---|
+| label auf bg / card | 16,60 / 18,11 | 17,31 / 15,47 |
+| label auf card-2 | 15,86 | 13,72 |
+| label-2 auf bg / card / card-2 | 5,80 / 6,32 / 5,54 | 8,19 / 7,32 / 6,49 |
+| accent auf bg / card / card-2 | 4,91 / 5,35 / 4,69 | 10,17 / 9,08 / 8,06 |
+| on-accent auf accent-fill | 5,35 | 7,93 |
+| on-accent-soft auf accent-soft | 6,14 | 9,22 |
+| protein-/carbs-/fat-text auf card | 6,83 / 5,10 / 5,60 | 6,73 / 9,30 / 7,14 |
+| danger auf card / bg | 5,83 / 5,34 | 6,06 / 6,78 |
+| on-danger auf danger | 5,83 | 6,50 |
+| on-warning auf warning | 8,40 | 9,97 |
+
+Grafik (Ziel ≥ 3:1, gegen Karte / Spur): ring 4,10 / 3,31 (dunkel 9,08 / 7,11), protein 5,13 / 4,14 (5,67 / 4,44), carbs 3,76 / 3,03 (9,30 / 7,28), fat 4,42 / 3,57 (6,46 / 5,06).
+
+Regeln für Features:
+- Text nur mit `text-label`, `text-label-2`, `text-accent`, `text-danger`; auf farbigen Flächen das passende `text-on-*`.
+- `text-label-3` nur dekorativ.
+- `bg-protein`/`bg-carbs`/`bg-fat` sind Balken- und Punktfarben, **nie Textfarbe**. Farbiger Makrotext nur mit `text-protein-text`, `text-carbs-text`, `text-fat-text`.
+- `warning`/`success` nie als Textfarbe, nur als Fläche mit `on-*`.
+- Ziel überschritten immer auch als Text, nicht nur rot.
+
+## Verwendung der Komponenten
+
+Alles aus `import { … } from '../../ui'`. Zahlen über `formatValue`/`formatUnit`.
+
+```tsx
+<Page title="Essen" trailing={<IconButton label="Vorherige Woche" onClick={zurueck}><ChevronLeftIcon /></IconButton>}>…</Page>
+
+// Wochenstreifen: Daten als 'YYYY-MM-DD'; marked = Tage mit Einträgen; weekDays(tag) liefert Mo–So
+<WeekStrip selected={tag} today={heute} marked={tageMitEintraegen} onSelect={setTag} isDisabled={(d) => d > heute} />
+
+// Hero-Karte mit Kopf, Kalorien-Ring und Makros (ohne Ziel: goal weglassen, onSetGoal setzen)
+<Card hero heading="Heute" action={<Button variant="text" onClick={ziel}>Ziel ändern</Button>}>
+  <CalorieRing consumed={972} goal={goals?.kcal} onSetGoal={ziel} />
+  <div className="grid grid-cols-3 gap-3">
+    <MacroBar label="Eiweiß" macro="protein" value={94} goal={goals?.protein} />
+    …
+  </div>
+</Card>
+
+<ListGroup footer="Tippen zum Bearbeiten">
+  <ListRow title="Haferflocken" subtitle="80 g" value={formatUnit(298, 'kcal')} leading={<Avatar name="Haferflocken" />} onClick={edit} />
+</ListGroup>
+
+<Button fullWidth size="large">Speichern</Button>                 {/* primary */}
+<Button variant="soft">Aus Vorlage</Button>                        {/* secondary = Alias von soft */}
+<Button variant="gray">Heute</Button>
+<Button variant="text">Alle anzeigen</Button>
+<Button variant="destructive">Löschen</Button>
+<IconButton label="Hinzufügen"><PlusIcon /></IconButton>          {/* tone="accent"|"danger"|"neutral", filled={false} ohne Kreis */}
+<Badge tone="run">Läuft</Badge> <Badge tone="record">Rekord</Badge>
+
+<LineChart data={punkte} unit="kg" label="Körpergewicht" area />
+
+// Theme (für die Einstellungen in M3)
+const { theme, setTheme } = useTheme()
+<SegmentedControl label="Darstellung" value={theme} onChange={setTheme} options={THEME_OPTIONS} />
+
+<Sheet open={open} onClose={close} title="Neue Übung">
+  <TextField label="Name" value={name} onChange={setName} error={fehler} />
+  <NumberField label="Gewicht" unit="kg" value={kg} onChange={setKg} />
+  <Button fullWidth size="large" onClick={save}>Speichern</Button>
+</Sheet>
+<ConfirmDialog open={open} title="Übung löschen?" message="Das kann nicht rückgängig gemacht werden." confirmLabel="Löschen" destructive onConfirm={remove} onCancel={close} />
+```
+
+Eigene Overlays: `useOverlay` aus `src/ui` verwenden. Schrift: `text-display`, `text-large-title`, `text-title-1`, `text-title-2`, `text-headline`, `text-body`, `text-callout`, `text-footnote`, `text-caption`; Zahlen-Helden zusätzlich `font-rounded`. Radien: `rounded-card`, `rounded-inner`, `rounded-sheet`, `rounded-pill`. Flächen in Karten: `bg-card-2`. Eigene tippbare Elemente: `min-h-11 min-w-11 pressable`.
+
+Demo aller Komponenten: `#/demo` (`?sheet=1` / `?confirm=1`), nur im Entwicklungsmodus; im Produktivbuild fällt der Pfad auf `/essen` zurück.
+
+## Frühere Messrunden (Stand vor dem Redesign, nur als Verlauf)
+
+Die folgenden Befunde beziehen sich auf das alte Design (`docs/screenshots/`).
+
+### H5-Screenshot-Runde (fertige App, Basis dfd8863)
 
 Alle Belege unter `docs/screenshots/h5/` (`<kürzel>-…-hell|dunkel.png`, Rohwerte `messung-hell.json`, `messung-dunkel.json`). Headless Edge, 390×844, DPR 2, Safe-Area-Emulation oben 47 / unten 34 (`Emulation.setSafeAreaInsetsOverride`), `prefers-color-scheme` per CDP, Testdaten per Einmal-Seed in IndexedDB.
 
@@ -42,7 +132,7 @@ Alle Belege unter `docs/screenshots/h5/` (`<kürzel>-…-hell|dunkel.png`, Rohwe
 - [x] **Tab-Bar mit Safe-Area** – in allen Screenshots (49 px Leiste + 34 px unten).
 - **Offen (nur echtes iPhone):** echte Safe-Areas/Notch, Tastaturhöhe, Blur auf echter GPU, Animationsflüssigkeit, seitliche Insets (Querformat).
 
-## H5c-Screenshot-Nachlauf (nach Härtung H7, Basis e3b9c26)
+### H5c-Screenshot-Nachlauf (nach Härtung H7, Basis e3b9c26)
 
 Belege unter `docs/screenshots/h5c/` (`h5c-<nr>-…-hell|dunkel.png`, `messung-hell.json`, `messung-dunkel.json` inkl. `notes`). Gleiche Methode wie H5 (Headless Edge, 390×844, DPR 2, Safe-Area 47/34, Seed per IndexedDB, Fehler per Flag: `indexedDB.open` bzw. `IDBDatabase.transaction` schlägt fehl).
 
@@ -55,91 +145,5 @@ Belege unter `docs/screenshots/h5c/` (`h5c-<nr>-…-hell|dunkel.png`, `messung-h
 ## Offen / Einschränkungen
 
 - `inert` wird erst ab iOS 15.5 unterstützt; darunter greift nur die Fokusfalle + `aria-modal`.
-- Die Platzhalterfarbe `label-2` unterscheidet sich kaum von eingegebenem Text (AA-Kompromiss: Platzhalter müssen ≥ 4,5:1 haben).
-- Siehe außerdem die offenen `[ ]`-Punkte oben (Gerätetest iPhone, Tastaturhöhe im Sheet, Blur auf echter GPU).
-
-## Kontrast
-
-Berechnet nach WCAG 2.x (relative Luminanz; halbtransparente Farben auf dem jeweiligen Hintergrund zusammengesetzt). Ziel: Text ≥ 4,5:1. Nicht-Text (Chevron, Trennlinien, Platzhalter-Icons mit `label-3`) ist dekorativ und nicht Teil der Messung. Platzhaltertext in Feldern nutzt `label-2`.
-
-Token-Werte: hell `label-2 #606066`, `accent`/`accent-fill #0060C0`, `danger #C70012`; dunkel `label-2` = 60 % Weiß-Ton auf dem Hintergrund, `accent #0A84FF`, `accent-fill #0A6CD6` (weiße Schrift), `danger #FF453A`, `on-danger` schwarz. Hinweis: Das iOS-Standardblau `#007AFF` (4,0:1) und das Standard-Sekundärlabel (3,1:1) hätten AA verfehlt und wurden deshalb abgedunkelt.
-
-| Modus | Farbe | Hintergrund | Verhältnis |
-|---|---|---|---|
-| hell | Primärtext (label) | Seitenhintergrund | 18,82:1 |
-| hell | Sekundärtext (label-2) | Seitenhintergrund | 5,60:1 |
-| hell | Akzent-Text (accent) | Seitenhintergrund | 5,48:1 |
-| hell | Fehler-Text (danger) | Seitenhintergrund | 5,48:1 |
-| hell | Primärtext (label) | Karte | 21,00:1 |
-| hell | Sekundärtext (label-2) | Karte | 6,25:1 |
-| hell | Akzent-Text (accent) | Karte | 6,11:1 |
-| hell | Fehler-Text (danger) | Karte | 6,11:1 |
-| hell | Weiß (on-accent) | Primär-Button / Badge (accent-fill) | 6,11:1 |
-| hell | on-danger (weiß) | Badge danger | 6,11:1 |
-| hell | on-warning (schwarz) | Badge warning | 9,55:1 |
-| hell | on-success (schwarz) | Badge success | 9,46:1 |
-| hell | Primärtext | Aktives Segment | 21,00:1 |
-| dunkel | Primärtext (label) | Seitenhintergrund | 21,00:1 |
-| dunkel | Sekundärtext (label-2) | Seitenhintergrund | 6,36:1 |
-| dunkel | Akzent-Text (accent) | Seitenhintergrund | 5,76:1 |
-| dunkel | Fehler-Text (danger) | Seitenhintergrund | 6,16:1 |
-| dunkel | Primärtext (label) | Karte | 17,01:1 |
-| dunkel | Sekundärtext (label-2) | Karte | 5,94:1 |
-| dunkel | Akzent-Text (accent) | Karte | 4,66:1 |
-| dunkel | Fehler-Text (danger) | Karte | 4,99:1 |
-| dunkel | Weiß (on-accent) | Primär-Button / Badge (accent-fill) | 5,09:1 |
-| dunkel | on-danger (schwarz) | Badge danger | 6,16:1 |
-| dunkel | on-warning (schwarz) | Badge warning | 10,22:1 |
-| dunkel | on-success (schwarz) | Badge success | 10,39:1 |
-| dunkel | Primärtext | Aktives Segment | 5,99:1 |
-
-Regel für Features: Texte nur mit `text-label`, `text-label-2`, `text-accent`, `text-danger` (auf `bg-bg` oder `bg-card`); farbige Flächen nur mit den passenden `text-on-*`-Token. `text-success`/`text-warning` **nicht** für Text verwenden (nur als Fläche/Streifen). Sekundär-/Destruktiv-Buttons liegen auf `bg-card`, nicht auf einer Transparenzfläche.
-
-## Verwendung der Komponenten
-
-Alles aus `import { … } from '../../ui'` (Pfad je nach Ordner).
-
-```tsx
-// Seite mit Large Title und Aktion oben rechts
-<Page title="Training" trailing={<IconButton label="Training starten" onClick={start}><PlusIcon /></IconButton>}>
-  …
-</Page>
-
-// Gruppierte Liste mit Abschnitt; Zahlen immer über formatUnit (deutsches Format + geschütztes Leerzeichen)
-<SectionHeader>Übungen</SectionHeader>
-<ListGroup footer="Tippen zum Bearbeiten">
-  <ListRow title="Bankdrücken" subtitle="Brust" value={formatUnit(82.5, 'kg')} onClick={() => edit(id)} />
-  <ListRow title="Löschen" destructive onClick={() => setConfirm(true)} />
-</ListGroup>
-
-// Leerzustand mit Aktion
-<EmptyState icon={<DumbbellIcon width={56} height={56} />} title="Noch keine Übungen"
-  text="Lege deine erste Übung an." actionLabel="Übung anlegen" onAction={() => setOpen(true)} />
-
-// Sheet zum Anlegen/Bearbeiten (Felder: Strings; Zahl mit parseDecimal)
-<Sheet open={open} onClose={() => setOpen(false)} title="Neue Übung">
-  <TextField label="Name" value={name} onChange={setName} error={fehler} />
-  <NumberField label="Gewicht" unit="kg" value={kg} onChange={setKg} />   {/* parseDecimal(kg) → 82.5 | null */}
-  <Select label="Muskelgruppe" value={g} onChange={setG} options={[{ value: 'brust', label: 'Brust' }]} />
-  <Button fullWidth size="large" onClick={save}>Speichern</Button>
-</Sheet>
-
-// Bestätigung (Alert-Stil) – darf aus einem offenen Sheet geöffnet werden, Escape schließt zuerst den Dialog
-<ConfirmDialog open={open} title="Übung löschen?" message="Das kann nicht rückgängig gemacht werden."
-  confirmLabel="Löschen" destructive onConfirm={remove} onCancel={() => setOpen(false)} />
-
-// Diagramm (recharts wird lazy nachgeladen; < 2 Punkte → Leerzustand). x = fertig formatierter Text
-<LineChart data={[{ x: '01.11.', y: 82.4 }, { x: '04.11.', y: 82.1 }]} unit="kg" label="Körpergewicht" />
-
-// Hinweise, Etiketten, Karten, Segmente
-<Notice tone="error">Das Gewicht muss größer als 0 sein.</Notice>
-<Badge tone="warning">Neuer Rekord</Badge>
-<Card>…</Card>
-<SegmentedControl label="Mahlzeit" value={m} onChange={setM} options={[{ value: 'f', label: 'Frühstück' }, …]} />
-```
-
-Eigene Overlays: `useOverlay({ open, containerRef, initialFocusRef, onEscape })` aus `src/ui` verwenden (Escape-Stapel, Fokusfalle, Inert, Scroll-Sperre), nicht selbst bauen.
-
-Farben: `bg-bg` (Seitenhintergrund), `bg-card`, `bg-fill`, `text-label` / `text-label-2` / `text-label-3` (nur dekorativ), `text-accent`, `text-danger`, `border-sep`. Schrift: `text-large-title`, `text-title-1`, `text-title-2`, `text-body` (17), `text-callout` (16), `text-footnote` (13), `text-caption` (12). Eigene tippbare Elemente: `min-h-11 min-w-11` und `pressable`.
-
-Demo aller Komponenten: Route `/demo` (`#/demo`, nicht in der Tab-Bar); `?sheet=1` / `?confirm=1` öffnen Sheet/Dialog direkt. Nur im Entwicklungsmodus (`import.meta.env.DEV`), im Produktivbuild nicht enthalten (H5c: `#/demo` fällt dort auf `/training` zurück).
+- Die Platzhalterfarbe `label-2` unterscheidet sich kaum von eingegebenem Text (AA-Kompromiss).
+- Siehe außerdem die offenen `[ ]`-Punkte oben.

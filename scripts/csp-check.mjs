@@ -3,47 +3,132 @@
 // über CDP durch alle Funktionen und listet jeden CSP-Verstoß je Schritt auf.
 //
 //   npm run build && npx vite preview --port 4573 --strictPort     (in einem zweiten Terminal)
-//   node scripts/csp-check.mjs http://localhost:4573/ lauf-root
-//   BASE_PATH=/fitness-pwa/ npm run build ... → node scripts/csp-check.mjs http://localhost:4573/fitness-pwa/ lauf-base
+//   node scripts/csp-check.mjs http://localhost:4573/ root
+//   Unterpfad-Variante: siehe docs/csp.md
 //
-// Umgebung: EDGE = Pfad zu msedge.exe/chrome (Standard: Edge unter Windows), OUT = Ausgabeordner (Standard: Temp).
-// Wirkt nur gegen eine lokale Vorschau, schreibt nichts ins Repo. Node >= 22 (globales WebSocket/fetch).
-import { spawn } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+// Umgebung: EDGE = Pfad zu msedge.exe/chrome (Standard: Edge unter Windows), OUT = Ausgabeordner (Standard: Temp),
+// CDP_PORT = fester Debug-Port (muss frei sein; Standard: der Browser wählt selbst einen freien).
+// Das Skript verbindet sich nur mit dem Browser seines eigenen Wegwerf-Profils (csp-profile-*) und beendet am Ende
+// alle Prozesse dieses Profils.
+// Exit 0: alles erfüllt. 1: Verstoß, fehlgeschlagene Prüfung, Positivkontrolle nicht erkannt oder Browser-Rest. 2: Abbruch.
+// Wirkt nur gegen eine lokale Vorschau, schreibt nichts ins Repo. Node >= 22 (globales WebSocket).
+import { execFileSync, spawn } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 
 const [, , BASE_URL = 'http://localhost:4573/', LABEL = 'lauf'] = process.argv
 const EDGE = process.env.EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const OUT = process.env.OUT ?? join(tmpdir(), 'csp-check')
-const PORT = Number(process.env.CDP_PORT ?? 9333)
+const CDP_PORT = Number(process.env.CDP_PORT || 0) // 0 = der Browser wählt selbst einen freien Port
 mkdirSync(OUT, { recursive: true })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+/** Lauscht dort schon jemand? */
+const listening = (port, host) =>
+  new Promise((done) => {
+    const socket = connect({ port, host })
+    const end = (result) => {
+      socket.destroy()
+      done(result)
+    }
+    socket.setTimeout(1500, () => end(false))
+    socket.once('connect', () => end(true))
+    socket.once('error', () => end(false))
+  })
+if (!Number.isInteger(CDP_PORT) || CDP_PORT < 0 || CDP_PORT > 65535) {
+  console.error(`ABBRUCH: CDP_PORT "${process.env.CDP_PORT}" ist keine Portnummer`)
+  process.exit(2)
+}
+if (CDP_PORT && ((await listening(CDP_PORT, '127.0.0.1')) || (await listening(CDP_PORT, '::1')))) {
+  console.error(`ABBRUCH: CDP_PORT ${CDP_PORT} ist belegt (läuft dort noch ein Browser?). Anderen Port wählen oder CDP_PORT weglassen.`)
+  process.exit(2)
+}
 const profile = mkdtempSync(join(tmpdir(), 'csp-profile-'))
 
 // ---------- Browser und CDP ----------
-const proc = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' })
-process.on('exit', () => {
+const proc = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' })
+
+/** Prozess-IDs des Browsers mit dem eigenen Profil. proc.kill() allein reicht nicht: Edge läuft in weiteren Prozessen weiter. */
+function profilePids() {
+  const mark = basename(profile)
+  let out = ''
+  if (process.platform === 'win32') {
+    const command = `Get-CimInstance Win32_Process -Filter "Name='${basename(EDGE)}'" | Where-Object { $_.CommandLine -like '*${mark}*' } | ForEach-Object { $_.ProcessId }`
+    out = execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', command], { encoding: 'utf8' })
+  } else {
+    try {
+      out = execFileSync('pgrep', ['-f', mark], { encoding: 'utf8' })
+    } catch (e) {
+      if (e.status !== 1) throw e // 1 = nichts gefunden
+    }
+  }
+  return out.split(/\s+/).filter(Boolean).map(Number)
+}
+/** Beendet alle Prozesse des eigenen Profils und prüft, dass keiner übrig ist. Rückgabe: '' oder die Beschreibung des Rests. */
+function endBrowser() {
+  // synchron, damit es auch beim Abbruch (uncaughtException, Strg+C) zu Ende läuft
+  const pause = () => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500)
+  let rest
   try {
     proc.kill()
-  } catch {
-    /* schon beendet */
+    const until = Date.now() + 30_000
+    let pids = profilePids()
+    while (pids.length && Date.now() < until) {
+      for (const pid of pids) {
+        try {
+          process.kill(pid)
+        } catch {
+          /* schon beendet */
+        }
+      }
+      pause()
+      pids = profilePids()
+    }
+    rest = pids.length ? `${pids.length} Browser-Prozesse mit Profil ${basename(profile)} laufen noch (PID ${pids.join(', ')})` : ''
+  } catch (e) {
+    rest = `Rest nicht prüfbar (Profil ${basename(profile)}): ${e.message}`
   }
-})
-let version
-for (let i = 0; i < 60 && !version; i++) {
   try {
-    version = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json()
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
   } catch {
-    await sleep(300)
+    /* Profil noch gesperrt */
   }
+  return rest
 }
-if (!version) {
-  proc.kill()
-  throw new Error(`Browser nicht erreichbar (Port ${PORT}, Pfad ${EDGE})`)
+const abort = (e) => {
+  console.error('ABBRUCH:', e?.stack ?? e)
+  const rest = endBrowser()
+  console.error(rest ? `ACHTUNG: ${rest}` : 'Browser beendet: kein Rest')
+  process.exit(2)
 }
-const ws = new WebSocket(version.webSocketDebuggerUrl)
-await new Promise((r) => (ws.onopen = r))
+process.on('uncaughtException', abort)
+process.on('SIGINT', () => abort('abgebrochen (SIGINT)'))
+process.on('SIGTERM', () => abort('abgebrochen (SIGTERM)'))
+
+// Adresse finden. Ohne CDP_PORT steht sie in der Datei, die NUR der Browser dieses Profils schreibt. Mit festem Port
+// schreibt Edge diese Datei nicht: dann über den (vorher freien) Port fragen und unten prüfen, wem der Browser gehört.
+let endpoint
+for (let i = 0; i < 100 && !endpoint; i++) {
+  try {
+    if (CDP_PORT) {
+      const version = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`)).json()
+      endpoint = { port: CDP_PORT, url: version.webSocketDebuggerUrl }
+    } else {
+      const [port, path] = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')
+      if (port && path) endpoint = { port: Number(port), url: `ws://127.0.0.1:${port}${path.trim()}` }
+    }
+  } catch {
+    /* Browser noch nicht bereit */
+  }
+  if (!endpoint) await sleep(300)
+}
+if (!endpoint) throw new Error(`Browser nicht erreichbar (${CDP_PORT ? `Port ${CDP_PORT}` : 'kein DevToolsActivePort'}, Pfad ${EDGE})`)
+const ws = new WebSocket(endpoint.url)
+await new Promise((resolve, reject) => {
+  ws.onopen = resolve
+  ws.onerror = () => reject(new Error(`Keine Verbindung zu ${endpoint.url}`))
+})
 let nextId = 0
 const pending = new Map()
 const events = [] // { t, session, kind, text }
@@ -105,6 +190,13 @@ async function enableDomains(sessionId, type) {
   } catch {
     /* Ziel schon weg */
   }
+}
+
+if (CDP_PORT) {
+  // nie an einen fremden Browser hängen: sein Hauptprozess muss zum eigenen Profil gehören
+  const { processInfo } = await send('SystemInfo.getProcessInfo')
+  const pid = processInfo.find((p) => p.type === 'browser')?.id
+  if (!profilePids().includes(pid)) throw new Error(`Auf CDP_PORT ${CDP_PORT} antwortet ein fremder Browser (PID ${pid})`)
 }
 
 await send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: false, flatten: true })
@@ -286,7 +378,7 @@ try {
     check('Satz gespeichert', await bodyHas('70 kg'))
     await clickText('Satz 1')
     await clickText('Satz löschen')
-    check('ConfirmDialog offen', await has('[role=alertdialog],[role=dialog]'))
+    check('ConfirmDialog offen', await has('[role=alertdialog]')) // das Satz-Sheet allein zählt nicht
     await key('Escape') // ConfirmDialog schließen
     await clickText('Schließen') // Satz-Sheet schließen
   })
@@ -319,21 +411,27 @@ try {
     await ev(`document.querySelector('[role=dialog] form button[type=submit]')?.click()`)
     await sleep(900)
     check('Eintrag gespeichert (Sheet zu)', !(await has('[role=dialog]')))
-    await clickText('Tagesziel festlegen')
+    await clickText('Ziel festlegen') // ohne Tagesziel; mit Ziel heißt der Knopf „Ziel ändern“
     check('Sheet Tagesziel offen', await has('[role=dialog]'))
     await clickText('Schließen')
   })
 
-  await run('6 Essen: Ansicht Lebensmittel, Sheet Lebensmittel bearbeiten, Eintrag bearbeiten/löschen-Dialog', async (check) => {
-    await clickText('Lebensmittel', { within: '[role=radiogroup]' })
+  await run('6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog', async (check) => {
+    await clickText('Lebensmittel verwalten')
     await clickText('Haferflocken')
     check('Sheet Lebensmittel offen', await has('[role=dialog]'))
     await clickText('Lebensmittel löschen')
-    await key('Escape')
+    check('Löschdialog Lebensmittel offen', await has('[role=alertdialog]'))
+    await key('Escape') // nur den Dialog schließen, nichts löschen
     await clickText('Schließen')
-    await clickText('Tag', { within: '[role=radiogroup]' })
-    await clickText('Haferflocken')
-    check('Sheet Eintrag bearbeiten offen', await has('[role=dialog]'))
+    await clickText('Zurück zu Essen')
+    // die Eintragszeile beginnt mit dem Buchstaben-Kreis, deshalb nicht über den Anfang der Beschriftung suchen
+    await ev(`[...document.querySelectorAll('button')].find((b) => b.textContent.includes('Haferflocken'))?.click()`)
+    await sleep(500)
+    check('Sheet Eintrag bearbeiten offen', await bodyHas('Eintrag bearbeiten'))
+    await clickText('Eintrag löschen')
+    check('Löschdialog Eintrag offen', await has('[role=alertdialog]'))
+    await key('Escape')
     await clickText('Schließen')
   })
 
@@ -382,15 +480,19 @@ try {
     await sleep(1500)
     check('Vorschau sichtbar', await has('[data-testid=import-preview]'))
     await clickText('Aktuelle Daten ersetzen')
-    check('Bestätigungsdialog offen', await has('[role=alertdialog],[role=dialog]'))
+    check('Bestätigungsdialog offen', await has('[role=alertdialog]'))
     await clickText('Ersetzen')
     await sleep(1500)
     check('Import abgeschlossen (Vorschau weg)', !(await has('[data-testid=import-preview]')))
   })
 
   await run('11 Dunkelmodus: alle vier Tabs und Diagramme', async (check) => {
+    // Hell ist Standard (K23): „System“ speichern, sonst bliebe die App trotz emuliertem Dunkelmodus hell
     await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] })
+    await ev(`localStorage.setItem('fta-theme', 'system'); 1`)
     await nav(`${BASE_URL}#/training`, 1800)
+    check('theme-init.js hat das Theme gesetzt', (await ev('document.documentElement.dataset.theme')) === 'system')
+    check('Seitenhintergrund ist dunkel', (await ev('getComputedStyle(document.documentElement).backgroundColor')) === 'rgb(15, 17, 20)')
     for (const t of ['Essen', 'Gewicht', 'Einstellungen', 'Training']) {
       await tab(t)
       await sleep(900)
@@ -399,13 +501,14 @@ try {
     await sleep(1000)
     check('Diagramm im Dunkelmodus', await has('svg.recharts-surface, .recharts-wrapper svg'))
     await control(check, 'dunkelmodus-diagramm')
+    await ev(`localStorage.removeItem('fta-theme'); 1`)
     await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] })
   })
 
   await run('12 /#/demo gibt es im Produktivbuild nicht', async (check) => {
     await nav(`${BASE_URL}#/demo`, 1800)
     const hash = await ev('location.hash')
-    check(`Rückfall auf Training (Hash ${hash})`, hash.includes('/training') && (await bodyHas('Training')))
+    check(`Rückfall auf Essen (Hash ${hash})`, hash.includes('/essen') && (await bodyHas('Essen')))
   })
 
   await run('13 Offline-Neuladen nach Precache (Netzwerk aus)', async (check) => {
@@ -424,6 +527,14 @@ try {
   failure = e
   console.error('FEHLER im Lauf:', e?.stack ?? e)
 } finally {
+  // zuerst den Browser beenden, damit das Ergebnis im Bericht steht
+  await Promise.race([send('Browser.close').catch(() => {}), sleep(3000)])
+  try {
+    ws.close()
+  } catch {
+    /* egal */
+  }
+  const rest = endBrowser()
   const total = results.reduce((n, r) => n + r.violations.length, 0)
   const controlsOk = controlLog.length >= 5 && controlLog.every((c) => c.listener >= 2 && c.console >= 1)
   const failedChecks = results.flatMap((r) => r.checks).filter((c) => c.startsWith('✗')).length
@@ -434,6 +545,7 @@ try {
   const detail = results.flatMap((r) => [...r.violations.map((e) => `- VERSTOSS [${r.name}] (${e.session}) ${e.kind}: ${e.text}`), ...r.other.map((e) => `- Hinweis [${r.name}] (${e.session}) ${e.kind}: ${e.text}`)])
   lines.push('', '## Einzelmeldungen', ...(detail.length ? detail : ['- keine']))
   lines.push('', '## Ziele (Sitzungen)', ...[...sessions.values()].map((s) => `- ${s}`))
+  lines.push('', '## Browser', `- CDP-Port ${endpoint.port}${CDP_PORT ? ' (vorgegeben, vorher frei)' : ' (vom Browser gewählt)'}`, rest ? `- ACHTUNG: ${rest}` : '- beendet, kein Prozess des Profils übrig')
   const report = lines.join('\n')
   try {
     writeFileSync(join(OUT, `${LABEL}.md`), report)
@@ -441,17 +553,5 @@ try {
     console.error('Bericht konnte nicht geschrieben werden:', e)
   }
   console.log(report)
-  try {
-    ws.close()
-  } catch {
-    /* egal */
-  }
-  proc.kill()
-  await sleep(500)
-  try {
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
-  } catch {
-    /* Profil noch gesperrt */
-  }
-  process.exitCode = failure ? 2 : total === 0 && controlsOk && failedChecks === 0 ? 0 : 1
+  process.exitCode = failure ? 2 : total === 0 && controlsOk && failedChecks === 0 && !rest ? 0 : 1
 }

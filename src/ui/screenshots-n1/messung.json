@@ -1,0 +1,223 @@
+{
+ "hell": {
+  "scrollWidth": 390,
+  "kleinsteTippflaeche": {
+   "breite": 51.1,
+   "hoehe": 44
+  },
+  "eingabeSchrift": [
+   "17px",
+   "17px",
+   "17px"
+  ],
+  "woche": [
+   {
+    "tag": "24",
+    "gewaehlt": "false",
+    "luftUnterRing": 4,
+    "luftUeberRingZumKuerzel": 0
+   },
+   {
+    "tag": "26",
+    "gewaehlt": "true",
+    "luftUnterRing": 4,
+    "luftUeberRingZumKuerzel": 0
+   },
+   {
+    "tag": "27",
+    "gewaehlt": "false",
+    "luftUnterRing": 4,
+    "luftUeberRingZumKuerzel": 0
+   }
+  ],
+  "plain": {
+   "titelBisListe": 8,
+   "zeilenhoehe": 24
+  },
+  "action": {
+   "titelBisListe": 13,
+   "zeilenhoehe": 24,
+   "mitteAktionMinusMitteTitel": 0,
+   "tippHoehe": 44,
+   "treffbarePixel": 43,
+   "ueberlappungMitListe": 0
+  },
+  "m2alt": {
+   "titelBisListe": 13,
+   "zeilenhoehe": 24,
+   "mitteAktionMinusMitteTitel": 6,
+   "tippHoehe": 44,
+   "treffbarePixel": 37,
+   "ueberlappungMitListe": 6
+  },
+  "m3": {
+   "titelBisListe": 13,
+   "zeilenhoehe": 24,
+   "mitteAktionMinusMitteTitel": 0,
+   "tippHoehe": 44,
+   "treffbarePixel": 43,
+   "ueberlappungMitListe": 0
+  },
+  "titelZeilen": [
+   {
+    "zeilen": 1,
+    "gekuerzt": true,
+    "zeilenHoehe": 56
+   },
+   {
+    "zeilen": 2,
+    "gekuerzt": true,
+    "zeilenHoehe": 78
+   },
+   {
+    "zeilen": 2,
+    "gekuerzt": true,
+    "zeilenHoehe": 70
+   },
+   {
+    "zeilen": 2,
+    "gekuerzt": false,
+    "zeilenHoehe": 70
+   },
+   {
+    "zeilen": 1,
+    "gekuerzt": false,
+    "zeilenHoehe": 48
+   }
+  ],
+  "felder": [
+   {
+    "eingabeLinks": 60,
+    "icon": {
+     "breite": 20,
+     "links": 32
+    },
+    "feldHoehe": 48
+   },
+   {
+    "eingabeLinks": 60,
+    "icon": {
+     "breite": 20,
+     "links": 32
+    },
+    "feldHoehe": 48
+   },
+   {
+    "eingabeLinks": 32,
+    "icon": null,
+    "feldHoehe": 48
+   }
+  ]
+ },
+ "dunkel": {
+  "scrollWidth": 390,
+  "kleinsteTippflaeche": {
+   "breite": 51.1,
+   "hoehe": 44
+  },
+  "eingabeSchrift": [
+   "17px",
+   "17px",
+   "17px"
+  ],
+  "woche": [
+   {
+    "tag": "24",
+    "gewaehlt": "false",
+    "luftUnterRing": 4,
+    "luftUeberRingZumKuerzel": 0
+   },
+   {
+    "tag": "26",
+    "gewaehlt": "true",
+    "luftUnterRing": 4,
+    "luftUeberRingZumKuerzel": 0
+   },
+   {
+    "tag": "27",
+    "gewaehlt": "false",
+    "luftUnterRing": 4,
+    "luftUeberRingZumKuerzel": 0
+   }
+  ],
+  "plain": {
+   "titelBisListe": 8,
+   "zeilenhoehe": 24
+  },
+  "action": {
+   "titelBisListe": 13,
+   "zeilenhoehe": 24,
+   "mitteAktionMinusMitteTitel": 0,
+   "tippHoehe": 44,
+   "treffbarePixel": 43,
+   "ueberlappungMitListe": 0
+  },
+  "m2alt": {
+   "titelBisListe": 13,
+   "zeilenhoehe": 24,
+   "mitteAktionMinusMitteTitel": 6,
+   "tippHoehe": 44,
+   "treffbarePixel": 37,
+   "ueberlappungMitListe": 6
+  },
+  "m3": {
+   "titelBisListe": 13,
+   "zeilenhoehe": 24,
+   "mitteAktionMinusMitteTitel": 0,
+   "tippHoehe": 44,
+   "treffbarePixel": 43,
+   "ueberlappungMitListe": 0
+  },
+  "titelZeilen": [
+   {
+    "zeilen": 1,
+    "gekuerzt": true,
+    "zeilenHoehe": 56
+   },
+   {
+    "zeilen": 2,
+    "gekuerzt": true,
+    "zeilenHoehe": 78
+   },
+   {
+    "zeilen": 2,
+    "gekuerzt": true,
+    "zeilenHoehe": 70
+   },
+   {
+    "zeilen": 2,
+    "gekuerzt": false,
+    "zeilenHoehe": 70
+   },
+   {
+    "zeilen": 1,
+    "gekuerzt": false,
+    "zeilenHoehe": 48
+   }
+  ],
+  "felder": [
+   {
+    "eingabeLinks": 60,
+    "icon": {
+     "breite": 20,
+     "links": 32
+    },
+    "feldHoehe": 48
+   },
+   {
+    "eingabeLinks": 60,
+    "icon": {
+     "breite": 20,
+     "links": 32
+    },
+    "feldHoehe": 48
+   },
+   {
+    "eingabeLinks": 32,
+    "icon": null,
+    "feldHoehe": 48
+   }
+  ]
+ },
+ "konsolenFehler": []
+}

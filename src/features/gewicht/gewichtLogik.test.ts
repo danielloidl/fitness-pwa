@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseDecimal } from '../../ui'
 import {
   buildChartData,
+  changeToPreviousWeek,
   formatDateFull,
   formatDateShort,
   latestEntry,
@@ -92,5 +93,26 @@ describe('Eingabe', () => {
     ['-5', 'Das Gewicht muss größer als 0 sein.'],
   ])('lehnt „%s“ ab', (input, error) => {
     expect(parseWeight(input, parseDecimal)).toEqual({ ok: false, error })
+  })
+})
+
+describe('changeToPreviousWeek', () => {
+  it('Kalenderwoche Mo–So: Sonntag zählt zur Vorwoche, Montag zur neuen Woche', () => {
+    // 08.11.2026 ist ein Sonntag, 09.11. ein Montag
+    expect(changeToPreviousWeek([e(1, '2026-11-08', 80), e(2, '2026-11-09', 80.5)])).toBe(0.5)
+    expect(changeToPreviousWeek([e(1, '2026-11-09', 80), e(2, '2026-11-15', 81)])).toBeUndefined()
+  })
+
+  it('über den Jahreswechsel und unabhängig von der Eingabereihenfolge', () => {
+    expect(changeToPreviousWeek([e(2, '2027-01-05', 79), e(1, '2026-12-29', 80)])).toBe(-1)
+  })
+
+  it('rundet auf 0,1 kg ohne Gleitkomma-Reste und ohne −0', () => {
+    expect(changeToPreviousWeek([e(1, '2026-11-05', 82.4), e(2, '2026-11-12', 82.1)])).toBe(-0.3)
+    expect(Object.is(changeToPreviousWeek([e(1, '2026-11-05', 82), e(2, '2026-11-12', 81.96)]), 0)).toBe(true)
+  })
+
+  it('ohne Einträge undefined', () => {
+    expect(changeToPreviousWeek([])).toBeUndefined()
   })
 })

@@ -252,3 +252,123 @@ Vergleich Quelle gegen JSON für 21 übernommene Einträge und 2 Auslassungen. D
 Ausgelassen (Quelle gegen JSON): Zeile 239 `F110400` Apfel getrocknet, Fett `<LOD`: steht nicht im JSON; Zeile 268 `F603600` Orangensaft, Fett `<LOD or <LOQ`: steht nicht im JSON.
 
 Automatische Prüfung: `node scripts/build-bls.mjs <xlsx> --verify` liest die Quelle neu ein und prüft: (a) Quellzeilen 7.140 = JSON 7.090 + ausgelassen 50; (b) jeder JSON-Eintrag stimmt in Reihenfolge, Code, Name und allen vier Werten mit der Quelle überein; (c) die Stichprobe aus `stichprobe.json`; (d) die zwei Auslassungen. Letzter Lauf: `verify: OK`. Ohne die XLSX prüft `src/data/bls/bls-lebensmittel.test.ts` (läuft in `npm test`) Schema, Plausibilität, Eindeutigkeit der Codes, Summe 7.090 + 50 = 7.140 und die Stichprobe.
+
+## Suchsynonyme (keine Änderung der Quelldaten)
+
+Stand 2026-11-25 (Kriterium K24). Die BLS-Liste verwendet bundesdeutsche Bezeichnungen. Damit österreichische Begriffe etwas finden, ergänzt die Suche ihre **Suchwörter** um die deutschen Entsprechungen. Namen, Werte und Dateien der Quelle bleiben unverändert; die Angaben zur CC-BY-4.0-Kennzeichnung und zum Änderungsvermerk (Abschnitt 2) sind davon nicht berührt. Die Liste steht in `src/features/essen/catalog/synonyme.ts`. Sie ist eine Auswahl der Entwickler, kein Bestandteil des BLS. `synonyme.test.ts` prüft jeden Begriff gegen die echte Liste.
+
+Die Spalte „Namen in der BLS-Liste“ nennt Beispiele, die in `bls-lebensmittel.json` wirklich vorkommen.
+
+| Österreichisch | gesucht wird auch | Namen in der BLS-Liste (Beispiele) |
+|---|---|---|
+| Topfen, Speisetopfen | Speisequark; nachrangig Quark | „Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.“ u. a. Fettstufen |
+| Magertopfen | Magerquark, Speisequark Magerstufe | „Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.“ |
+| Paradeiser, Paradeis | Tomate, Tomaten | „Tomate roh“ |
+| Erdäpfel, Erdapfel | Kartoffel, Kartoffeln | „Kartoffel geschält, roh“ |
+| Obers | Schlagsahne; nachrangig Sahne | „Schlagsahne mind. 30 % Fett“ |
+| Schlagobers | Schlagsahne | „Schlagsahne mind. 36 % Fett“ |
+| Kaffeeobers | Kaffeesahne | „Kaffeesahne mind. 10 % Fett“ |
+| Sauerrahm | saure Sahne | „Sauerrahm/Saure Sahne, mind. 10 % Fett“ |
+| Faschiert(es) | Hackfleisch | „Rind Hackfleisch, roh“, „Schwein/Rind, Hackfleisch gemischt, roh“ |
+| Semmel | Brötchen, Weizenbrötchen | „Weizenbrötchen“ |
+| Marille | Aprikose | „Aprikose roh“ |
+| Karfiol | Blumenkohl | „Blumenkohl roh“ |
+| Kren | Meerrettich | „Meerrettich roh“ |
+| Fisole(n) | grüne Bohnen | „Grüne Bohnen gekocht“ |
+| Schwammerl | Pilze, Mischpilze | „Mischpilze roh“ |
+| Eierschwammerl | Pfifferling | „Pfifferling roh“ |
+| Zwetschke | Zwetschge, Pflaume | „Zwetschge roh“, „Pflaume roh“ |
+| Ribisel | Johannisbeere | „Johannisbeere rot, roh“ |
+| Melanzani | Aubergine | „Aubergine roh“ |
+| Vogerlsalat | Feldsalat | „Feldsalat/Rapunzel, roh“ |
+| Häuptelsalat | Kopfsalat | „Kopfsalat roh“ |
+| Kukuruz | Mais, Zuckermais | „Mais roh“, „Zuckermais roh“ |
+| Germ | Backhefe; nachrangig Hefe | „Backhefe frisch (Frischbackhefe)“ |
+| Kohlsprossen | Rosenkohl | „Rosenkohl roh“ |
+| Kletzen | Birne getrocknet | „Birne getrocknet“ |
+| Powidl | Pflaumenmus | „Pflaumenmus“ |
+| Rote Rübe(n) | Rote Bete | „Rote Rübe/Rote Bete, roh“, „Rote-Bete-Salat (roh) …“ |
+| Stelze | Schweinshaxe, Eisbein | „Schweinshaxe geschmort, mit Sauce“, „Eisbein gepökelt, gekocht“ |
+| Beiried | Rind Roastbeef | „Rind Roastbeef (Rücken) roh“ |
+| Lungenbraten | Rind Filet, Rinderfilet | „Rind Filet/Lende, roh“ |
+| Rahm | Sauerrahm; danach Schlagsahne; nachrangig Sahne | „Sauerrahm/Schmand, mind. 20 % Fett“ (Platz 1), „Schlagsahne mind. 36 % Fett“ |
+| Hendl | Hähnchen Brust/ganz, Brat-/Grillhähnchen; nachrangig Hähnchen | „Hähnchen Brust, ohne Haut, roh“, „Grillhähnchen“ |
+| Palatschinke(n) | Pfannkuchen, Eierkuchen | „Pfannkuchen/Eierkuchen, ungesüßt, mit Milch 3,5 % Fett, gebraten“ |
+| Schwarzbeere(n) | Heidelbeere | „Heidelbeere roh“ |
+| Kipferl | Hörnchen; nachrangig Croissant | „Hörnchen (Blätterteig)“, „Vanillehörnchen/Vanillekipferl (Mürbeteig)“ |
+| Weckerl | Brötchen, Weizenbrötchen | „Weizenbrötchen“ |
+| Brösel | Paniermehl, Semmelbrösel | „Paniermehl/Semmelbrösel/Semmelmehl“ |
+| Ringlotte | Reineclaude | „Reineclaude gedünstet“ (nur dieser; „Reineclaude roh“ gehört zu den 50 Auslassungen, Abschnitt 3) |
+| Kohl (nur dieses Wort) | Wirsing | „Wirsing roh“; „Kohlrabi“, „Rotkohl“ usw. werden normal gesucht |
+
+**Kein Treffer in BLS:** Jeder Begriff der Tabelle hat eine Entsprechung in der Liste. Für „Grammeln“ (auch „Grieben“) und für einzelne Gerichte gibt es nichts; dafür wird nichts erfunden:
+
+| Eingabe | Befund | Verhalten der Suche |
+|---|---|---|
+| Grammeln | weder „Grammel“ noch „Grieben“ in BLS | keine Treffer |
+| Topfenknödel | kein Quarkknödel in BLS | zeigt Quark-Grundprodukte und -gerichte |
+| Marillenknödel | kein Aprikosenknödel in BLS | zeigt Aprikosen-Einträge |
+
+### Regel Teilwörter
+
+- Ein Wort gilt als österreichischer Begriff, wenn es der Form entspricht, auch mit Endung `n`, `en`, `s`, `e`, `es`, `er` („Marillen“, „Faschiertes“).
+- Beginnt ein längeres Wort mit der Form und folgen mindestens 3 Zeichen, wird der erste Teil ersetzt („Topfen|strudel“ → „Quarkstrudel“). Ein Fugen-`n`/`en`/`s` kann dabei entfallen („Paradeiser|sauce“ → „Tomatensauce“). Das Wort selbst wird weiter mitgesucht („Germknödel“ bleibt „Germknödel“).
+- Findet eine Zusammensetzung gar nichts, zählt ihr erster Teil.
+- Steht der österreichische Begriff selbst nur zufällig in einem Namen („obers“ in „Oberschale“, „germ“ in „Magermilchpulver“), stehen diese Namen hinter den Treffern der Entsprechung.
+- Groß-/Kleinschreibung und Umlautschreibweisen regelt `normalize()` („Erdäpfel“ = „Erdaepfel“ = „Erdapfel“).
+
+### Regel unvollständige Treffer
+
+Gilt für alle Suchen mit mehreren Wörtern:
+
+1. Treffer mit **allen** Wörtern stehen immer zuerst.
+2. Nur wenn es davon **weniger als 5** gibt, folgen Treffer mit einem Teil der Wörter (sonst ist die Suche gelungen und der Rest wäre Beiwerk).
+3. Mindestens eines der passenden Wörter muss **3 Zeichen** haben; „tb“ oder einzelne Buchstaben allein erzeugen keine Trefferflut („tb“ steckt in 129 Namen). Beispiel: „tb topfen“ → Speisequark.
+4. Eigene Lebensmittel mit nur teilweisem Treffer erscheinen nur, wenn weder bei ihnen noch in der Liste etwas alle Wörter enthält.
+5. Ein eigenes Lebensmittel und der identische Katalogeintrag zählen für die Schwelle nur einmal.
+6. `searchFoods` kennzeichnet unvollständige Treffer mit `partial: true` (die Oberfläche kann sie abtrennen).
+
+### Sortierung der Treffer (K25)
+
+Auch die Reihenfolge ändert nichts an den Daten.
+
+- Zuerst zählt, wo das Suchwort im Namen steht (Namensanfang vor später, ganzes Wort vor Wortteil).
+- **Nur Katalogtreffer:** Namen mit Merkmalen eines zusammengesetzten Gerichts rücken nach hinten: die Wörter „mit“, „aus“, „im“ oder Wortenden wie „-auflauf“, „-kuchen“, „-strudel“, „-suppe“, „-salat“ (Liste in `catalog/gerichte.ts`). Geprüft werden ganze Wörter mit Umlauten („küchenfertig“ ist kein Kuchen); „Sojasauce“ und Blattsalate wie „Feldsalat“ sind ausgenommen; Wurst gilt nicht als Gericht. Wer selbst nach dem Gericht sucht („kartoffelsalat“), bekommt für dieses Merkmal keinen Abzug. Eigene Lebensmittel werden nie abgewertet.
+- **Nur Katalogtreffer:** Einträge, deren BLS-Schlüssel (Feld `i`) mit **X oder Y** beginnt, werden wie Gerichte nach hinten gestellt (2.050 von 7.090). Kein Abzug, wenn der Name mit genau dem gesuchten Wort beginnt („vanillequark“, „hühnerbrühe“).
+  - **ANNAHME:** X und Y sind zubereitete Speisen. Das ist an den Namen abgelesen (z. B. „Quarkremoulade“, „Vanillequark“) und **nicht** belegt. `BLS_4_0_Dokumentation_DE.pdf` (Datei wie in Abschnitt „Prüfung der Kürzel“), Abschnitt 2.4 „BLS Code-Systematik“, Seite 6, sagt nur: „Der Code folgt weitestgehend der Struktur [Buchstabe][6 Ziffern], wobei der führende Buchstabe die Hauptlebensmittelgruppe kennzeichnet“. Als einziges Beispiel steht dort C = Getreide; eine Liste der Buchstaben fehlt im Text.
+  - Folge für gegarte Grundprodukte: Die schlichten Einträge („Tomate gedünstet“, „Kartoffel geschält, gekocht“) haben andere Buchstaben und keinen Abzug. X/Y-Varianten wie „Tomaten gedünstet (mit Fett und Salz)“ oder „Kartoffeln geschält, roh gebraten“ stehen dahinter. Brühen („Hühnerbrühe“, „Gemüsebrühe“) sind selbst X/Y: Unter „brühe“ stehen deshalb andere Einträge wie „Rindfleischbrühe Konserve“ vor ihnen.
+- **Nur Katalogtreffer, Grundwort einer Zusammensetzung:** Für manche Wörter hat die Liste nur Sorten („Speisequark“, „Schlagsahne“), kein Produkt, das schlicht so heißt. Dann steht eine Zusammensetzung, die auf das Suchwort **endet**, vor einer, die damit beginnt („Quarkbällchen“). Das gilt nur, wenn kein Grundprodukt mit dem Wort beginnt („Apfel roh“) und weniger als drei es als eigenes Wort führen („Rind Filet“, „Mais Mehl“); Suchwort mindestens 4, Vorderteil mindestens 4 Buchstaben.
+- **Nur Katalogtreffer:** Ein Wort, das per Bindestrich ein folgendes bestimmt („Sahne-Eclairs“), zählt wie ein Wortanfang, nicht wie das ganze Wort. Das trifft auch Namen wie „Soja-Bolognese“ (unter „soja“ hinter Bohne, Öl und Mehl) und „Cola-Misch-Getränk“ (unter „cola“ hinter den Colagetränken). Eigene Lebensmittel („Müsli-Mix“) sind ausgenommen.
+- Bei gleichem Rang stehen Grundprodukte mit „roh“ vorn, dann kürzere Namen.
+- „Ei“/„Eier“ meint zusätzlich „Hühnerei“.
+- Bei leerer Suche stehen zuletzt und häufig genutzte eigene Lebensmittel oben (jede Benutzung zählt, nach 14 Tagen nur noch halb; `catalog/usage.ts`).
+
+Diese Regeln sind eine Näherung. Für sehr allgemeine Wörter steht nicht unbedingt das erwartete Produkt oben. Erste Treffer in der Liste, Stand 2026-11-26:
+
+| Suche | erster Treffer |
+|---|---|
+| „rind“ | Rind Blut, roh |
+| „hähnchen“ | Hähnchen Herz, roh |
+| „käse“ | Leberkäse |
+| „huhn“ | Suppenhuhn Innereien, roh |
+
+### Messung Suchdauer
+
+Messskript: `node src/features/essen/catalog/messen.mjs` (misst `searchFoods` über die echte Liste mit 7.090 Einträgen).
+
+Gemessen am 2026-11-26 mit Node v26.13.0 ohne Browser, Windows 10, Intel Core i5-6500 3,20 GHz; je 50 Aufrufe nach einem Aufwärmlauf, während auf dem Rechner auch andere Arbeit lief (Ausreißer beim Höchstwert). Erster Aufruf inklusive einmaliger Vorbereitung der Namen: 180 ms.
+
+| Suche | Median (ms) | Höchstwert (ms) |
+|---|---|---|
+| e | 10,8 | 16,3 |
+| a | 12,4 | 26,4 |
+| apfel | 4,3 | 11,4 |
+| topfen | 15,2 | 59,1 |
+| apfel gekocht | 9,7 | 12,5 |
+| tb topfen | 19,6 | 37,8 |
+| paradeisersauce | 34,7 | 63,0 |
+| marillenknödel | 32,1 | 38,2 |
+| rahm | 20,5 | 45,5 |
+| apfel mit zimt und zucker | 20,4 | 27,8 |
+
+Auf dem iPhone ist nicht gemessen.

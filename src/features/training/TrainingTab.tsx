@@ -1,15 +1,27 @@
 import { useState } from 'react'
-import { getAllExercises, getAllTemplates, getAllWorkouts, getSetsByWorkout, isValidDateString, todayDateString } from '../../db'
+import {
+  getAllExercises,
+  getAllTemplates,
+  getAllWorkouts,
+  getSetsByWorkout,
+  getSetsForExercise,
+  isValidDateString,
+  todayDateString,
+} from '../../db'
 import type { WorkoutSet } from '../../types'
-import { Badge, Button, Card, EmptyState, ListGroup, ListRow, Notice, SectionHeader, Select, Sheet, TextField } from '../../ui'
+import { Badge, Button, Card, EmptyState, ListGroup, ListRow, Notice, PlayIcon, SectionHeader, Select, Sheet, TextField } from '../../ui'
 import { startWorkout } from './actions'
 import { FUTURE_DATE_MESSAGE, formatDayLong, isFutureDate } from './dates'
+import { HistoryCard } from './HistoryCard'
 import { LoadError } from './LoadError'
 import { errorMessage } from './messages'
+import { daysAgoText, exerciseCountText, plannedSetsText, setCountText } from './overview'
+import { recordSetIds } from './records'
+import { TemplateCards } from './TemplateCards'
 import { useBusy } from './useBusy'
 import { useLoad } from './useLoad'
 
-/** Tab „Training“: laufendes Training oder Start-Buttons, darunter der Verlauf (neueste zuerst). */
+/** Tab „Training“: laufendes Training oder Start-Karte, Vorlagen als Karten, darunter der Verlauf (neueste zuerst). */
 export function TrainingTab({
   onOpenWorkout,
   onGoToTemplates,
@@ -21,7 +33,11 @@ export function TrainingTab({
     const [workouts, exercises, templates] = await Promise.all([getAllWorkouts(), getAllExercises(), getAllTemplates()])
     const setLists = await Promise.all(workouts.map((w) => getSetsByWorkout(w.id)))
     const setsByWorkout = new Map<number, WorkoutSet[]>(workouts.map((w, i) => [w.id, setLists[i]!]))
-    return { workouts, exercises, templates, setsByWorkout }
+    // Rekorde je Übung über die gesamte Historie (gleiche Regel wie in der Detailansicht)
+    const exerciseIds = [...new Set(setLists.flat().map((s) => s.exerciseId))]
+    const histories = await Promise.all(exerciseIds.map((id) => getSetsForExercise(id)))
+    const records = new Set(histories.flatMap((h) => [...recordSetIds(h)]))
+    return { workouts, exercises, templates, setsByWorkout, records }
   })
   const [templateSheet, setTemplateSheet] = useState(false)
   const [retroSheet, setRetroSheet] = useState(false)
@@ -30,10 +46,15 @@ export function TrainingTab({
 
   if (loadError) return <LoadError onRetry={reload} />
   if (!data) return null
-  const { workouts, exercises, templates, setsByWorkout } = data
+  const { workouts, exercises, templates, setsByWorkout, records } = data
   const exerciseName = new Map(exercises.map((e) => [e.id, e.name]))
   const running = workouts.find((w) => w.endedAt === undefined)
   const history = workouts.filter((w) => w.endedAt !== undefined)
+  const last = history[0]
+  const lastName = templates.find((t) => t.id === last?.templateId)?.name
+  const lastText = last
+    ? `Letztes Training: ${lastName ? `${lastName}, ` : ''}${daysAgoText(last.date, todayDateString())}`
+    : undefined
 
   function start(templateId?: number) {
     return run(async () => {
@@ -59,13 +80,9 @@ export function TrainingTab({
 
       {running ? (
         <div className="mx-4">
-          <Card>
-            <div className="flex items-center justify-between">
-              <h2 className="text-title-2 font-bold">Laufendes Training</h2>
-              <Badge tone="accent">Läuft</Badge>
-            </div>
-            <p className="mt-1 text-callout text-label-2">
-              {formatDayLong(running.date)} · {countText(setsByWorkout.get(running.id)?.length ?? 0)}
+          <Card hero heading="Laufendes Training" action={<Badge tone="run">Läuft</Badge>}>
+            <p className="text-callout text-label-2">
+              {formatDayLong(running.date)} · {setCountText(setsByWorkout.get(running.id)?.length ?? 0)}
             </p>
             <Button fullWidth size="large" className="mt-3" onClick={() => onOpenWorkout(running.id)}>
               Fortsetzen
@@ -73,45 +90,54 @@ export function TrainingTab({
           </Card>
         </div>
       ) : (
-        <div className="mx-4 space-y-2">
-          <Button fullWidth size="large" disabled={busy} onClick={() => void start()}>
-            Training starten
-          </Button>
-          <div className="flex gap-2">
+        <div className="mx-4">
+          <Card hero>
+            <h2 className="text-title-2">Bereit fürs Training?</h2>
+            {lastText ? <p className="mt-1 text-footnote text-label-2">{lastText}</p> : null}
+            <Button fullWidth size="large" className="mt-4" disabled={busy} onClick={() => void start()}>
+              <PlayIcon width={20} height={20} />
+              Training starten
+            </Button>
             <Button
-              variant="secondary"
-              className="flex-1"
+              variant="soft"
+              fullWidth
+              className="mt-2.5"
               aria-label="Aus Vorlage starten"
               disabled={busy}
               onClick={() => setTemplateSheet(true)}
             >
               Aus Vorlage
             </Button>
-            <Button variant="secondary" className="flex-1" onClick={() => setRetroSheet(true)}>
+            <Button variant="text" fullWidth className="mt-1" onClick={() => setRetroSheet(true)}>
               Nachtragen
             </Button>
-          </div>
+          </Card>
         </div>
       )}
+
+      {!running && templates.length > 0 ? (
+        <TemplateCards templates={templates} disabled={busy} onStart={(id) => void start(id)} onShowAll={onGoToTemplates} />
+      ) : null}
 
       <SectionHeader>Verlauf</SectionHeader>
       {history.length === 0 ? (
         <EmptyState title="Noch kein Training" text="Abgeschlossene Trainings erscheinen hier, die neuesten zuerst." />
       ) : (
-        <ListGroup>
+        <div className="mx-4 space-y-3">
           {history.map((w) => {
             const sets = setsByWorkout.get(w.id) ?? []
-            const names = [...new Set(sets.map((s) => exerciseName.get(s.exerciseId) ?? 'Gelöschte Übung'))]
             return (
-              <ListRow
+              <HistoryCard
                 key={w.id}
-                title={formatDayLong(w.date)}
-                subtitle={`${countText(sets.length)}${names.length ? ` · ${names.join(', ')}` : ''}`}
+                date={w.date}
+                exerciseNames={[...new Set(sets.map((s) => exerciseName.get(s.exerciseId) ?? 'Gelöschte Übung'))]}
+                setCount={sets.length}
+                hasRecord={sets.some((s) => records.has(s.id))}
                 onClick={() => onOpenWorkout(w.id)}
               />
             )
           })}
-        </ListGroup>
+        </div>
       )}
 
       <Sheet open={templateSheet} onClose={() => setTemplateSheet(false)} title="Aus Vorlage starten">
@@ -132,7 +158,7 @@ export function TrainingTab({
                 <ListRow
                   key={t.id}
                   title={t.name}
-                  subtitle={`${t.items.length} Übungen · ${t.items.reduce((n, i) => n + i.sets, 0)} Sätze`}
+                  subtitle={`${exerciseCountText(t.items.length)} · ${plannedSetsText(t.items.reduce((n, i) => n + i.sets, 0))}`}
                   onClick={() => void start(t.id)}
                 />
               ))}
@@ -151,10 +177,6 @@ export function TrainingTab({
       />
     </div>
   )
-}
-
-function countText(n: number): string {
-  return n === 0 ? 'Noch keine Sätze' : n === 1 ? '1 Satz' : `${n} Sätze`
 }
 
 function RetroSheet({

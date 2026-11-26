@@ -1,0 +1,107 @@
+{
+ "ziel-null-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "ziel-null-knoepfe-hell": [
+  "Ziel festlegen"
+ ],
+ "aktualisiere-hell": {
+  "status": {
+   "x": 293,
+   "y": 91,
+   "r": 370,
+   "b": 103
+  },
+  "text": {
+   "x": 293,
+   "y": 89,
+   "r": 370,
+   "b": 105
+  },
+  "pfeile": [
+   {
+    "x": 278,
+    "y": 47,
+    "r": 322,
+    "b": 91
+   },
+   {
+    "x": 330,
+    "y": 47,
+    "r": 374,
+    "b": 91
+   }
+  ],
+  "heute": [
+   {
+    "x": 283,
+    "y": 183,
+    "r": 370,
+    "b": 227
+   }
+  ],
+  "ueberdeckt": [],
+  "scrollWidth": 390
+ },
+ "danach-hell": {
+  "status": false,
+  "h2": "Gegessen am 19.11."
+ },
+ "ziel-null-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "ziel-null-knoepfe-dunkel": [
+  "Ziel festlegen"
+ ],
+ "aktualisiere-dunkel": {
+  "status": {
+   "x": 293,
+   "y": 91,
+   "r": 370,
+   "b": 103
+  },
+  "text": {
+   "x": 293,
+   "y": 89,
+   "r": 370,
+   "b": 105
+  },
+  "pfeile": [
+   {
+    "x": 278,
+    "y": 47,
+    "r": 322,
+    "b": 91
+   },
+   {
+    "x": 330,
+    "y": 47,
+    "r": 374,
+    "b": 91
+   }
+  ],
+  "heute": [
+   {
+    "x": 283,
+    "y": 183,
+    "r": 370,
+    "b": 227
+   }
+  ],
+  "ueberdeckt": [],
+  "scrollWidth": 390
+ },
+ "danach-dunkel": {
+  "status": false,
+  "h2": "Gegessen am 19.11."
+ },
+ "fehlerKonsole": []
+}

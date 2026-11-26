@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, EmptyState, ForkKnifeIcon, ListGroup, ListRow, TextField, formatUnit, formatValue } from '../../ui'
+import { Button, EmptyState, ForkKnifeIcon, ListGroup, ListRow, SearchIcon, TextField, formatUnit, formatValue } from '../../ui'
 import type { Food } from '../../types'
 import { FoodSheet } from './FoodSheet'
 import { filterFoods } from './nutrition'
@@ -28,7 +28,7 @@ export function FoodsView({ foods, reload }: FoodsViewProps) {
       ) : (
         <>
           <div className="mx-4">
-            <TextField label="Suchen" value={query} onChange={setQuery} placeholder="Lebensmittel suchen" autoComplete="off" type="search" />
+            <TextField label="Suchen" leadingIcon={<SearchIcon />} value={query} onChange={setQuery} placeholder="Lebensmittel suchen" autoComplete="off" type="search" />
           </div>
           {visible.length === 0 ? (
             <EmptyState title="Nichts gefunden" text={`Kein Lebensmittel passt zu „${query.trim()}“.`} />
@@ -38,6 +38,7 @@ export function FoodsView({ foods, reload }: FoodsViewProps) {
                 <ListRow
                   key={f.id}
                   title={f.name}
+                  titleLines={2}
                   subtitle={`pro 100 g · E ${formatValue(f.protein)} · KH ${formatValue(f.carbs)} · F ${formatValue(f.fat)}`}
                   value={formatUnit(f.kcal, 'kcal')}
                   onClick={() => setSheet(f)}

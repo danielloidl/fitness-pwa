@@ -41,6 +41,9 @@ async function renderDay() {
   return user
 }
 
+/** M2: Gegessene kcal stehen am Kalorien-Ring. */
+const ringText = () => within(screen.getByTestId('summary')).getByRole('img').getAttribute('aria-label')
+
 async function openSheet(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Essen hinzufügen' }))
   return screen.findByRole('dialog', { name: 'Essen hinzufügen' })
@@ -59,8 +62,9 @@ async function search(user: ReturnType<typeof userEvent.setup>, sheet: HTMLEleme
 describe('Katalog laden', () => {
   it('Start und Essen-Tab (auch die Lebensmittel-Ansicht) laden die Liste nicht; erst das Öffnen des Sheets', async () => {
     const user = await renderDay()
-    await user.click(screen.getByRole('radio', { name: 'Lebensmittel' }))
-    await user.click(screen.getByRole('radio', { name: 'Tag' }))
+    await user.click(screen.getByRole('button', { name: 'Lebensmittel verwalten' }))
+    await user.click(screen.getByRole('button', { name: 'Zurück zu Essen' }))
+    await screen.findByTestId('summary')
     expect(importCatalog).not.toHaveBeenCalled()
     await openSheet(user)
     await waitFor(() => expect(importCatalog).toHaveBeenCalledTimes(1))
@@ -182,7 +186,7 @@ describe('Suche im Sheet', () => {
 
 describe('Katalogeintrag loggen', () => {
   async function logFromCatalog(user: ReturnType<typeof userEvent.setup>, query: string, name: RegExp, amount: string) {
-    const kcalBefore = screen.getByTestId('summary-kcal').textContent
+    const kcalBefore = ringText()
     const sheet = await openSheet(user)
     await search(user, sheet, query)
     await user.click(within(sheet).getByRole('button', { name }))
@@ -192,7 +196,7 @@ describe('Katalogeintrag loggen', () => {
     await user.click(within(sheet).getByRole('button', { name: 'Hinzufügen' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     // Die Seite lädt nach dem Speichern neu; erst wenn die Summe sich geändert hat, ist die Ansicht stabil (kein Klick ins Leere)
-    await waitFor(() => expect(screen.getByTestId('summary-kcal').textContent).not.toBe(kcalBefore))
+    await waitFor(() => expect(ringText()).not.toBe(kcalBefore))
   }
 
   it('Treffer + Menge → Food mit den Katalogwerten und Eintrag mit richtiger Summe; Tagessumme stimmt', async () => {
@@ -203,7 +207,7 @@ describe('Katalogeintrag loggen', () => {
     const entries = await getAllFoodEntries()
     expect(entries).toHaveLength(1)
     expect(entries[0]).toMatchObject({ date: TODAY, foodId: foods[0]!.id, amountG: 200 })
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('118 kcal')) // 200 g × 59 kcal / 100 g
+    await waitFor(() => expect(ringText()).toBe('118 kcal gegessen, kein Ziel festgelegt')) // 200 g × 59 kcal / 100 g
   })
 
   it('Vorschau vor dem Speichern zeigt die Nährwerte der Menge (150 g Apfel roh = 87 kcal)', async () => {
@@ -221,7 +225,7 @@ describe('Katalogeintrag loggen', () => {
     await logFromCatalog(user, 'quark', /Magerquark/, '50')
     expect(await getAllFoods()).toHaveLength(1)
     expect(await getAllFoodEntries()).toHaveLength(2)
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('101 kcal')) // 150 g × 67 kcal / 100 g = 100,5
+    await waitFor(() => expect(ringText()).toBe('101 kcal gegessen, kein Ziel festgelegt')) // 150 g × 67 kcal / 100 g = 100,5
   })
 
   it('Abbrechen erzeugt kein Food: Auswahl + Menge, dann Sheet schließen', async () => {

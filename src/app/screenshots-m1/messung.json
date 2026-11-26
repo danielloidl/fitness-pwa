@@ -1,0 +1,338 @@
+{
+ "keinAufblitzen": {
+  "nichts, Gerät dunkel": {
+   "bg": "rgb(244, 245, 247)",
+   "theme": "hell",
+   "color": "#F4F5F7",
+   "rootLeer": true
+  },
+  "dunkel, Gerät hell": {
+   "bg": "rgb(15, 17, 20)",
+   "theme": "dunkel",
+   "color": "#0F1114",
+   "rootLeer": true
+  },
+  "hell, Gerät dunkel": {
+   "bg": "rgb(244, 245, 247)",
+   "theme": "hell",
+   "color": "#F4F5F7",
+   "rootLeer": true
+  },
+  "system, Gerät dunkel": {
+   "bg": "rgb(15, 17, 20)",
+   "theme": "system",
+   "color": "#0F1114",
+   "rootLeer": true
+  },
+  "system, Gerät hell": {
+   "bg": "rgb(244, 245, 247)",
+   "theme": "system",
+   "color": "#F4F5F7",
+   "rootLeer": true
+  },
+  "ungültig, Gerät dunkel": {
+   "bg": "rgb(244, 245, 247)",
+   "theme": "hell",
+   "color": "#F4F5F7",
+   "rootLeer": true
+  },
+  "GEGENPROBE dunkel, theme-init.js blockiert": {
+   "bg": "rgb(244, 245, 247)",
+   "theme": null,
+   "color": "#F4F5F7",
+   "rootLeer": true
+  }
+ },
+ "demo-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-sheet-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-dialog-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-sheet-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-dialog-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-sheet-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": 17,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "demo-dialog-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "essen-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "training-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "gewicht-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "einstellungen-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "einstellungen-ende-hell": {
+  "theme": "hell",
+  "bg": "rgb(244, 245, 247)",
+  "themeColor": "#F4F5F7",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false,
+  "scrollTop": 521
+ },
+ "essen-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "training-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "gewicht-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "einstellungen-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "einstellungen-ende-dunkel": {
+  "theme": "dunkel",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false,
+  "scrollTop": 521
+ },
+ "essen-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "training-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "gewicht-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "einstellungen-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false
+ },
+ "einstellungen-ende-system": {
+  "theme": "system",
+  "bg": "rgb(15, 17, 20)",
+  "themeColor": "#0F1114",
+  "abgeschnitten": [],
+  "scrollWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "navUnten": 844,
+  "innerHeight": 844,
+  "dokumentScrollt": false,
+  "scrollTop": 521
+ },
+ "fehler": []
+}

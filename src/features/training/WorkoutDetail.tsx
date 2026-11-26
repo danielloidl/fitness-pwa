@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   deleteSet,
   deleteWorkout,
@@ -16,9 +16,9 @@ import type { Exercise, WorkoutSet } from '../../types'
 import {
   Badge,
   Button,
+  Card,
   ConfirmDialog,
   EmptyState,
-  formatUnit,
   ListGroup,
   ListRow,
   Notice,
@@ -32,9 +32,11 @@ import { addSetToWorkout, changeWorkoutDate, finishWorkout } from './actions'
 import { FUTURE_DATE_MESSAGE, formatDayLong, isFutureDate } from './dates'
 import { LoadError } from './LoadError'
 import { errorMessage } from './messages'
+import { plannedSetsText } from './overview'
 import { recordSetIds } from './records'
-import { lastTimeText, setLine } from './setText'
+import { kgText, lastTimeText } from './setText'
 import { SetSheet } from './SetSheet'
+import { SetTable } from './SetTable'
 import type { SetSheetState } from './SetSheet'
 import { useBusy } from './useBusy'
 import { useLoad } from './useLoad'
@@ -45,7 +47,7 @@ interface SetTarget {
   existing?: WorkoutSet
 }
 
-/** Detailansicht eines Trainings: Übungsblöcke mit Sätzen, Rekord-Badges, Training beenden/Datum ändern/löschen. */
+/** Detailansicht eines Trainings: je Übung eine Karte mit Satztabelle; Beenden im Kopf, Datum ändern/löschen unten. */
 export function WorkoutDetail({
   workoutId,
   onBack,
@@ -85,7 +87,10 @@ export function WorkoutDetail({
   const [dateSheet, setDateSheet] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [notice, setNotice] = useState<{ tone: 'success' | 'error'; text: string }>()
-  const { run: runFinish } = useBusy()
+  const { busy: finishing, run: runFinish } = useBusy()
+  // bleibt gesetzt, bis die Ansicht neu geladen ist: ein zweiter Tipp darf die Endzeit nicht überschreiben
+  const finished = useRef(false)
+  const [ended, setEnded] = useState(false)
 
   if (loadError) {
     return (
@@ -142,7 +147,7 @@ export function WorkoutDetail({
     } else {
       const { isRecord } = await addSetToWorkout({ workoutId, exerciseId: target.exerciseId, existingSets: sets, weightKg, reps })
       setNotice(
-        isRecord ? { tone: 'success', text: `Neuer Rekord bei ${nameOf(target.exerciseId)}: ${formatUnit(weightKg, 'kg')}` } : undefined,
+        isRecord ? { tone: 'success', text: `Neuer Rekord bei ${nameOf(target.exerciseId)}: ${kgText(weightKg)}` } : undefined,
       )
     }
     reload()
@@ -156,8 +161,11 @@ export function WorkoutDetail({
 
   function finish() {
     return runFinish(async () => {
+      if (finished.current) return
       try {
         await finishWorkout(workout)
+        finished.current = true
+        setEnded(true)
         setNotice(undefined)
         reload()
       } catch (e) {
@@ -179,11 +187,18 @@ export function WorkoutDetail({
   return (
     <div>
       <div className="px-4">
-        <BackButton onBack={onBack} />
-        <div className="mb-2 flex items-center gap-2">
-          <h2 className="text-title-2 font-bold">{formatDayLong(workout.date)}</h2>
-          {running ? <Badge tone="accent">Läuft</Badge> : null}
+        <div className="mb-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <div className="justify-self-start">
+            <BackButton onBack={onBack} />
+          </div>
+          {running ? <Badge tone="run">Läuft</Badge> : <span />}
+          {running ? (
+            <Button variant="text" className="-mr-3 justify-self-end" aria-label="Training beenden" disabled={finishing || ended} onClick={() => void finish()}>
+              Beenden
+            </Button>
+          ) : null}
         </div>
+        <h2 className="text-title-1">{formatDayLong(workout.date)}</h2>
         {data.template ? <p className="text-callout text-label-2">Vorlage: {data.template.name}</p> : null}
       </div>
 
@@ -203,38 +218,39 @@ export function WorkoutDetail({
         />
       ) : (
         <>
-          {blocks.map((block) => (
-            <section key={block.exerciseId} aria-label={nameOf(block.exerciseId)}>
-              <SectionHeader
-                action={
-                  block.targetSets === undefined ? undefined : (
-                    <span className="text-footnote text-label-2">Ziel: {block.targetSets} Sätze</span>
-                  )
-                }
-              >
-                {nameOf(block.exerciseId)}
-              </SectionHeader>
-              <ListGroup footer={lastTimeText(lastSets.get(block.exerciseId) ?? [])}>
-                {block.sets.map((s, i) => (
-                  <ListRow
-                    key={s.id}
-                    title={`Satz ${i + 1}`}
-                    subtitle={records.has(s.id) ? <Badge tone="warning">Neuer Rekord</Badge> : undefined}
-                    value={setLine(s)}
-                    onClick={() => void openSet({ exerciseId: block.exerciseId, existing: s })}
-                  />
-                ))}
-                <ListRow
-                  title="Satz hinzufügen"
-                  leading={<PlusIcon width={20} height={20} />}
-                  chevron={false}
-                  onClick={() => void openSet({ exerciseId: block.exerciseId })}
-                />
-              </ListGroup>
-            </section>
-          ))}
-          <div className="mx-4 mt-4">
-            <Button variant="secondary" fullWidth onClick={() => setPicker(true)}>
+          {blocks.map((block) => {
+            const previous = lastSets.get(block.exerciseId) ?? []
+            const lastText = lastTimeText(previous)
+            return (
+              <section key={block.exerciseId} aria-label={nameOf(block.exerciseId)} className="mx-4 mt-3">
+                <Card
+                  heading={nameOf(block.exerciseId)}
+                  action={
+                    block.targetSets === undefined ? undefined : (
+                      <span className="shrink-0 text-footnote text-label-2">Ziel: {plannedSetsText(block.targetSets)}</span>
+                    )
+                  }
+                >
+                  {block.sets.length > 0 ? (
+                    <SetTable
+                      sets={block.sets}
+                      lastSets={previous}
+                      records={records}
+                      onEdit={(s) => void openSet({ exerciseId: block.exerciseId, existing: s })}
+                    />
+                  ) : null}
+                  {lastText ? <p className="mt-2 text-footnote text-label-2">{lastText}</p> : null}
+                  <Button variant="soft" fullWidth className="mt-3" onClick={() => void openSet({ exerciseId: block.exerciseId })}>
+                    <PlusIcon width={18} height={18} />
+                    Satz hinzufügen
+                  </Button>
+                </Card>
+              </section>
+            )
+          })}
+          <div className="mx-4 mt-3">
+            <Button fullWidth size="large" onClick={() => setPicker(true)}>
+              <PlusIcon width={20} height={20} />
               Übung hinzufügen
             </Button>
           </div>
@@ -244,7 +260,6 @@ export function WorkoutDetail({
       <SectionHeader>Training</SectionHeader>
       <ListGroup>
         <ListRow title="Datum ändern" value={formatDayLong(workout.date)} onClick={() => setDateSheet(true)} />
-        {running ? <ListRow title="Training beenden" onClick={() => void finish()} /> : null}
         <ListRow title="Training löschen" destructive onClick={() => setConfirmDelete(true)} />
       </ListGroup>
 

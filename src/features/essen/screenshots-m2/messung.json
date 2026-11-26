@@ -1,0 +1,215 @@
+{
+ "leer-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "ohne-ziel-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "gefuellt-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "gefuellt-unten-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "verwalten-scroll-hell": {
+  "vorher": 262,
+  "inListe": 0,
+  "zurueck": 262
+ },
+ "lebensmittel-verwalten-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": [
+   "Eigener Müsliriegel mit Nüssen und Schokolade"
+  ]
+ },
+ "vorige-woche-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "suche-zuletzt-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": [
+   "Eigener Müsliriegel mit Nüssen und Schokolade"
+  ]
+ },
+ "suche-topfen-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": [
+   "Speisequark Halbfettstufe, 20 % Fett i. Tr.",
+   "Speisequark Viertelfettstufe, 10 % Fett i. Tr.",
+   "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.",
+   "Quarkkeulchen (gerührter Hefeteig) gebraten",
+   "Gerollte Marzipan-Nuss-Schnitten (Quark-Öl-Teig)",
+   "Speisequarkzubereitung mind. 30 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung mind. 40 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung mind. 10 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung < 10 % Fett i. Tr., mit Fruchtzubereitung, gesüßt",
+   "Speisequarkzubereitung < 10 % Fett i. Tr., mit Vanillezubereitung, gesüßt",
+   "Speisequarkzubereitung mind. 40 % Fett i. Tr., mit Fruchtzubereitung, gesüßt",
+   "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Fruchtzubereitung, gesüßt",
+   "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Vanillezubereitung, gesüßt",
+   "Speisequarkzubereitung < 10 % Fett i. Tr., mit Fruchtzubereitung, Zucker und Süßungsmitteln"
+  ]
+ },
+ "ueber-ziel-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "sheet-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": []
+ },
+ "fehler-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "leer-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "ohne-ziel-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "gefuellt-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "gefuellt-unten-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "verwalten-scroll-dunkel": {
+  "vorher": 262,
+  "inListe": 0,
+  "zurueck": 262
+ },
+ "lebensmittel-verwalten-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": [
+   "Eigener Müsliriegel mit Nüssen und Schokolade"
+  ]
+ },
+ "vorige-woche-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "suche-zuletzt-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": [
+   "Eigener Müsliriegel mit Nüssen und Schokolade"
+  ]
+ },
+ "suche-topfen-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": [
+   "Speisequark Halbfettstufe, 20 % Fett i. Tr.",
+   "Speisequark Viertelfettstufe, 10 % Fett i. Tr.",
+   "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.",
+   "Quarkkeulchen (gerührter Hefeteig) gebraten",
+   "Gerollte Marzipan-Nuss-Schnitten (Quark-Öl-Teig)",
+   "Speisequarkzubereitung mind. 30 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung mind. 40 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung mind. 10 % Fett i. Tr., mit Kräutern",
+   "Speisequarkzubereitung < 10 % Fett i. Tr., mit Fruchtzubereitung, gesüßt",
+   "Speisequarkzubereitung < 10 % Fett i. Tr., mit Vanillezubereitung, gesüßt",
+   "Speisequarkzubereitung mind. 40 % Fett i. Tr., mit Fruchtzubereitung, gesüßt",
+   "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Fruchtzubereitung, gesüßt",
+   "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Vanillezubereitung, gesüßt",
+   "Speisequarkzubereitung < 10 % Fett i. Tr., mit Fruchtzubereitung, Zucker und Süßungsmitteln"
+  ]
+ },
+ "ueber-ziel-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "sheet-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17,
+  "abgeschnitten": []
+ },
+ "fehler-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null,
+  "abgeschnitten": []
+ },
+ "tapsZuletzt": {
+  "taps": 3,
+  "neueEintraege": 1
+ },
+ "tapsKatalog": {
+  "taps": 3,
+  "neueEintraege": 1
+ },
+ "fehlerKonsole": []
+}

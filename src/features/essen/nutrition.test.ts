@@ -7,13 +7,11 @@ import {
   filterFoods,
   formatDateDe,
   lastAmountFor,
-  orderFoodsByRecency,
-  progressPercent,
   rawNutrition,
-  remaining,
   roundMacro,
   shiftDate,
 } from './nutrition'
+import { orderFoodsByUsage } from './catalog'
 
 const food = (id: number, name: string, kcal = 100, protein = 10, carbs = 20, fat = 5): Food => ({ id, name, kcal, protein, carbs, fat })
 const entry = (id: number, foodId: number, amountG: number, createdAt = id) => ({ id, date: '2026-11-12', foodId, amountG, createdAt })
@@ -73,41 +71,23 @@ describe('Tagessumme', () => {
   })
 })
 
-describe('Ziel: Anteil und Rest', () => {
-  it('Prozent ist auf 0…100 begrenzt', () => {
-    expect(progressPercent(500, 2000)).toBe(25)
-    expect(progressPercent(3000, 2000)).toBe(100)
-    expect(progressPercent(0, 2000)).toBe(0)
-  })
-
-  it('Ziel 0: leer bei 0, voll sobald etwas verbraucht wurde', () => {
-    expect(progressPercent(0, 0)).toBe(0)
-    expect(progressPercent(10, 0)).toBe(100)
-  })
-
-  it('verbleibend und überschritten', () => {
-    expect(remaining(1240, 2500)).toEqual({ left: 1260, over: 0 })
-    expect(remaining(2620, 2500)).toEqual({ left: 0, over: 120 })
-    expect(remaining(2500, 2500)).toEqual({ left: 0, over: 0 })
-  })
-})
-
-describe('Auswahl: zuletzt benutzte zuerst', () => {
+// M2: eine einzige Reihenfolge-Logik (catalog/usage.ts); orderFoodsByRecency ist entfallen.
+describe('Auswahl: zuletzt und häufig benutzte zuerst (K25)', () => {
   const foods = [food(1, 'Banane'), food(2, 'Apfel'), food(3, 'Zucker'), food(4, 'Quark')]
 
-  it('benutzte nach letzter Benutzung (neueste zuerst), danach unbenutzte alphabetisch', () => {
+  it('häufiger benutzte vor nur neueren, danach unbenutzte alphabetisch', () => {
     const entries = [entry(10, 3, 10, 100), entry(11, 1, 10, 300), entry(12, 3, 10, 200)]
-    // Zucker zuletzt bei 200, Banane bei 300 → Banane, Zucker; unbenutzt: Apfel, Quark
-    expect(orderFoodsByRecency(foods, entries).map((f) => f.name)).toEqual(['Banane', 'Zucker', 'Apfel', 'Quark'])
+    // Zucker 2 Einträge, Banane 1 (100 ms neuer) → Zucker, Banane; unbenutzt: Apfel, Quark
+    expect(orderFoodsByUsage(foods, entries).map((f) => f.name)).toEqual(['Zucker', 'Banane', 'Apfel', 'Quark'])
   })
 
   it('ohne Einträge rein alphabetisch', () => {
-    expect(orderFoodsByRecency(foods, []).map((f) => f.name)).toEqual(['Apfel', 'Banane', 'Quark', 'Zucker'])
+    expect(orderFoodsByUsage(foods, []).map((f) => f.name)).toEqual(['Apfel', 'Banane', 'Quark', 'Zucker'])
   })
 
-  it('gleiche Zeit: höhere Eintrags-id gilt als neuer', () => {
+  it('gleiche Häufigkeit und Zeit: nach Name', () => {
     const entries = [entry(1, 1, 10, 500), entry(2, 2, 10, 500)]
-    expect(orderFoodsByRecency(foods, entries).map((f) => f.name).slice(0, 2)).toEqual(['Apfel', 'Banane'])
+    expect(orderFoodsByUsage(foods, entries).map((f) => f.name).slice(0, 2)).toEqual(['Apfel', 'Banane'])
   })
 
   it('Menge vom letzten Mal', () => {
@@ -157,9 +137,9 @@ describe('Gleichstand und Sortierung (Randfälle)', () => {
     expect(lastAmountFor(1, [entry(9, 1, 80, 1000), entry(2, 1, 30, 2000)])).toBe(30)
   })
 
-  it('orderFoodsByRecency: nie benutzte Lebensmittel mit Umlauten stehen nach deutscher Sortierung (Ö bei O, nicht am Ende)', () => {
+  it('orderFoodsByUsage: nie benutzte Lebensmittel mit Umlauten stehen nach deutscher Sortierung (Ö bei O, nicht am Ende)', () => {
     const foods = [food(1, 'Zucker'), food(2, 'Öl'), food(3, 'Banane'), food(4, 'Nuss'), food(5, 'Äpfel')]
-    expect(orderFoodsByRecency(foods, []).map((f) => f.name)).toEqual(['Äpfel', 'Banane', 'Nuss', 'Öl', 'Zucker'])
+    expect(orderFoodsByUsage(foods, []).map((f) => f.name)).toEqual(['Äpfel', 'Banane', 'Nuss', 'Öl', 'Zucker'])
   })
 
   it('filterFoods: Umlaute und Großschreibung (Ä findet ä)', () => {

@@ -1,0 +1,434 @@
+[
+  {
+    "what": "K21: Start ohne Hash landet auf #/essen",
+    "ok": true,
+    "data": "#/essen"
+  },
+  {
+    "what": "K21: #/xyz landet auf #/essen",
+    "ok": true,
+    "data": "#/essen"
+  },
+  {
+    "what": "Essen: Inhalt länger als Container",
+    "ok": true,
+    "data": {
+      "sh": 1789,
+      "ch": 794
+    }
+  },
+  {
+    "what": "Essen: Leiste bündig unten (Anfang)",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 0,
+      "sh": 1789,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Essen: Container endet an der Leiste",
+    "ok": true,
+    "data": {
+      "c": 794,
+      "n": 794
+    }
+  },
+  {
+    "what": "Essen: kein horizontales Scrollen",
+    "ok": true,
+    "data": 390
+  },
+  {
+    "what": "Essen: Wischen scrollt den Container, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 385,
+      "sh": 1789,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Essen: Kopfleiste bleibt oben (sticky)",
+    "ok": true,
+    "data": 0
+  },
+  {
+    "what": "Essen: kompakter Titel eingeblendet",
+    "ok": true,
+    "data": "1"
+  },
+  {
+    "what": "Essen: Überziehen am Ende: Fenster bleibt, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 995,
+      "sh": 1789,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Essen: Überziehen am Anfang: Fenster bleibt, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 0,
+      "sh": 1789,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Gewicht: Inhalt länger als Container",
+    "ok": true,
+    "data": {
+      "sh": 2278,
+      "ch": 794
+    }
+  },
+  {
+    "what": "Gewicht: Leiste bündig unten (Anfang)",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 0,
+      "sh": 2278,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Gewicht: Container endet an der Leiste",
+    "ok": true,
+    "data": {
+      "c": 794,
+      "n": 794
+    }
+  },
+  {
+    "what": "Gewicht: kein horizontales Scrollen",
+    "ok": true,
+    "data": 390
+  },
+  {
+    "what": "Gewicht: Wischen scrollt den Container, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 604,
+      "sh": 2278,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Gewicht: Kopfleiste bleibt oben (sticky)",
+    "ok": true,
+    "data": 0
+  },
+  {
+    "what": "Gewicht: kompakter Titel eingeblendet",
+    "ok": true,
+    "data": "1"
+  },
+  {
+    "what": "Gewicht: Überziehen am Ende: Fenster bleibt, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 1484,
+      "sh": 2278,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Gewicht: Überziehen am Anfang: Fenster bleibt, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 0,
+      "sh": 2278,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Tabwechsel: Container oben, Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 0,
+      "sh": 1789,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Gegenprobe ohne Sheet: Mausrad scrollt",
+    "ok": true,
+    "data": 350
+  },
+  {
+    "what": "Gegenprobe ohne Sheet: Wischen scrollt",
+    "ok": true,
+    "data": 393
+  },
+  {
+    "what": "Sheet offen, Container gesperrt",
+    "ok": true,
+    "data": {
+      "dialog": true,
+      "overflow": "hidden"
+    }
+  },
+  {
+    "what": "Sheet offen: Wischen und Mausrad verschieben den Hintergrund nicht",
+    "ok": true,
+    "data": {
+      "before": 130,
+      "now": 130,
+      "winY": 0
+    }
+  },
+  {
+    "what": "Viewport 450 px: fokussiertes Feld im Sheet sichtbar, Sheet <= 92 %",
+    "ok": true,
+    "data": {
+      "tag": "INPUT",
+      "top": 328,
+      "bottom": 372,
+      "h": 450,
+      "panel": 371
+    }
+  },
+  {
+    "what": "Sheet zu: Scrollposition erhalten, overflow zurück, Leiste bündig",
+    "ok": true,
+    "data": {
+      "before": 130,
+      "now": 130
+    }
+  },
+  {
+    "what": "Viewport 450 px: Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 450,
+      "navTop": 400,
+      "innerH": 450,
+      "winY": 0,
+      "docH": 450,
+      "bodyTop": 0,
+      "top": 130,
+      "sh": 2278,
+      "ch": 400,
+      "sBottom": 400,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "Viewport zurück auf 844 px: Leiste bündig",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 130,
+      "sh": 2278,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "H7d: Block „Sicherung bereit“ vollständig im Container (über der Leiste)",
+    "ok": true,
+    "data": {
+      "top": 314,
+      "bottom": 480,
+      "cTop": 0,
+      "cBottom": 794
+    }
+  },
+  {
+    "what": "H7d: dabei gescrollt hat der Container, nicht das Fenster",
+    "ok": true,
+    "data": {
+      "navBottom": 844,
+      "navTop": 794,
+      "innerH": 844,
+      "winY": 0,
+      "docH": 844,
+      "bodyTop": 0,
+      "top": 992,
+      "sh": 2219,
+      "ch": 794,
+      "sBottom": 794,
+      "sw": 390,
+      "headerTop": 0
+    }
+  },
+  {
+    "what": "H7d: scrollingElement.scrollTop bleibt 0 nach scrollIntoView der Importvorschau",
+    "ok": true,
+    "data": {
+      "scrollingTop": 0,
+      "htmlTop": 0,
+      "bodyTop": 0,
+      "winY": 0,
+      "docSH": 844,
+      "innerH": 844,
+      "rootH": 844,
+      "navBottom": 844
+    }
+  },
+  {
+    "what": "Höhe 450 px + scrollIntoView: Dokument scrollt nicht, Wurzel = Fensterhöhe",
+    "ok": true,
+    "data": {
+      "scrollingTop": 0,
+      "htmlTop": 0,
+      "bodyTop": 0,
+      "winY": 0,
+      "docSH": 450,
+      "innerH": 450,
+      "rootH": 450,
+      "navBottom": 450
+    }
+  },
+  {
+    "what": "Höhe 844 px + scrollIntoView: Dokument scrollt nicht, Wurzel = Fensterhöhe",
+    "ok": true,
+    "data": {
+      "scrollingTop": 0,
+      "htmlTop": 0,
+      "bodyTop": 0,
+      "winY": 0,
+      "docSH": 844,
+      "innerH": 844,
+      "rootH": 844,
+      "navBottom": 844
+    }
+  },
+  {
+    "what": "Erzwungener Scrollversuch am Dokument bleibt wirkungslos",
+    "ok": true,
+    "data": {
+      "scrollingTop": 0,
+      "htmlTop": 0,
+      "bodyTop": 0,
+      "winY": 0,
+      "docSH": 844,
+      "innerH": 844,
+      "rootH": 844,
+      "navBottom": 844
+    }
+  },
+  {
+    "what": "Querformat, Inset 47 px: Tab-Bar und Inhalt genau einmal eingerückt",
+    "ok": true,
+    "data": {
+      "w": 844,
+      "rootPad": [
+        "47px",
+        "47px"
+      ],
+      "bodyPad": [
+        "0px",
+        "0px"
+      ],
+      "navPad": [
+        "0px",
+        "0px"
+      ],
+      "nav": [
+        47,
+        797
+      ],
+      "inhalt": [
+        47,
+        797
+      ]
+    }
+  },
+  {
+    "what": "keine Konsolenfehler/CSP-Meldungen",
+    "ok": true,
+    "data": []
+  }
+]

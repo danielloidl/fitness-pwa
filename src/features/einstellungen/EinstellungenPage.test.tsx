@@ -74,7 +74,7 @@ function readBlob(blob: Blob): Promise<string> {
 async function renderPage() {
   const user = userEvent.setup()
   render(<EinstellungenPage />)
-  await screen.findByText(/Datensätze$/)
+  await screen.findByText(/Datens(atz|ätze)$/)
   return user
 }
 
@@ -136,7 +136,7 @@ describe('Export (zweistufig)', () => {
     await seedAll()
     const user = await renderPage()
     const ready = await createFile(user)
-    expect(ready).toHaveTextContent('1 Übungen, 1 Trainings, 1 Sätze, 1 Vorlagen, 1 Lebensmittel, 1 Essenseinträge, 1 Körpergewichte, 1 Einstellungen')
+    expect(ready).toHaveTextContent('1 Übung, 1 Training, 1 Satz, 1 Vorlage, 1 Lebensmittel, 1 Essenseintrag, 1 Körpergewicht, 1 Einstellung')
     expect(downloads).toHaveLength(0)
     expect(screen.queryByText(/Sicherung erstellt/)).not.toBeInTheDocument()
     expect(await getSetting('lastExportAt')).toBeUndefined()
@@ -148,7 +148,7 @@ describe('Export (zweistufig)', () => {
     const user = await renderPage()
     await createFile(user)
     await downloadAndConfirm(user)
-    await screen.findByText(/Sicherung erstellt: 1 Übungen/)
+    await screen.findByText(/Sicherung erstellt: 1 Übung,/)
 
     expect(downloads).toHaveLength(1)
     expect(downloads[0]?.name).toBe('fitness-sicherung-2026-11-22.json')
@@ -199,7 +199,7 @@ describe('Export (zweistufig)', () => {
     expect(await getSetting('lastExportAt')).toBeUndefined()
 
     await user.click(screen.getByRole('button', { name: ARRIVED }))
-    await screen.findByText(/Sicherung erstellt: 1 Übungen/)
+    await screen.findByText(/Sicherung erstellt: 1 Übung,/)
     expect(await getSetting('lastExportAt')).toBe(NOW.getTime())
     expect(screen.queryByRole('button', { name: ARRIVED })).not.toBeInTheDocument()
     await waitFor(() => expect(screen.getByText('heute')).toBeInTheDocument())
@@ -490,7 +490,7 @@ describe('Import: Vorschau und Sicherheitsabfrage', () => {
     expect(within(preview).getByText('Lebensmittel').closest('li')).toHaveTextContent('2')
     expect(within(preview).getByText('Übungen').closest('li')).toHaveTextContent('0')
     expect(within(preview).getByText('Erstellt').closest('li')).toHaveTextContent('20. November 2026')
-    expect(screen.getByText(/Aktuell gespeichert: 1 Übungen/)).toBeInTheDocument()
+    expect(screen.getByText(/Aktuell gespeichert: 1 Übung,/)).toBeInTheDocument()
     // noch nichts ersetzt
     expect(await getAllTableData()).toEqual(before)
 
@@ -612,7 +612,7 @@ describe('Export bei Lesefehler und Blob-URL', () => {
 
     await db.open()
     await user.click(screen.getByRole('button', { name: 'Erneut laden' }))
-    expect(await screen.findByText('1 Datensätze')).toBeInTheDocument()
+    expect(await screen.findByText('1 Datensatz')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(screen.queryByText(/Der Export ist nicht möglich/)).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Daten exportieren' })).toBeEnabled()
@@ -645,7 +645,7 @@ describe('Export bei Lesefehler und Blob-URL', () => {
 
     await user.click(screen.getByRole('button', { name: 'Zuerst aktuelle Daten sichern' }))
     const ready = await screen.findByTestId('export-ready')
-    expect(ready).toHaveTextContent('Sicherung bereit: 1 Übungen')
+    expect(ready).toHaveTextContent('Sicherung bereit: 1 Übung,')
     expect(screen.getByRole('button', { name: SAVE })).toBeInTheDocument()
     expect(screen.getByTestId('import-preview')).toBeInTheDocument()
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
@@ -794,7 +794,7 @@ describe('Export bei Lesefehler und Blob-URL', () => {
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
     const user = userEvent.setup()
     const view = render(<EinstellungenPage />)
-    await screen.findByText(/Datensätze$/)
+    await screen.findByText(/Datens(atz|ätze)$/)
     await createFile(user)
     await downloadAndConfirm(user)
     await screen.findByText(/Sicherung erstellt/)

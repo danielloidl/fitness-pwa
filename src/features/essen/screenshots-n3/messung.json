@@ -1,0 +1,323 @@
+{
+ "fold-essen-leer-hell": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 632,
+  "knopfUnten": 684,
+  "sichtbar": true,
+  "hinweisUnten": 600
+ },
+ "tab-leer-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "fold-essen-gefuellt-hell": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 594,
+  "knopfUnten": 646,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "tab-gefuellt-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "titel-zuletzt-hell": [
+  {
+   "name": "Eigener Müsliriegel mit Nüssen und Schokolade",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Apfel roh",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Mein Topfenaufstrich mit Schnittlauch und Radieschen",
+   "zeilen": 2,
+   "gekuerzt": false
+  }
+ ],
+ "suche-zuletzt-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "titel-topfen-hell": [
+  {
+   "name": "Mein Topfenaufstrich mit Schnittlauch und Radieschen",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Rahmstufe, 50 % Fett i. Tr.",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Fettstufe, 40 % Fett i. Tr.",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Halbfettstufe, 20 % Fett i. Tr.",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Viertelfettstufe, 10 % Fett i. Tr.",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarkstollen (Rührmasse)",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarkblätterteig gebacken",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarktaschen (Quark-Öl-Teig)",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarkbällchen (Hefeteig) frittiert",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 30 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 40 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 10 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  }
+ ],
+ "suche-topfen-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "titel-verwalten-hell": [
+  {
+   "name": "Apfel roh",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Eigener Müsliriegel mit Nüssen und Schokolade",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Mein Topfenaufstrich mit Schnittlauch und Radieschen",
+   "zeilen": 2,
+   "gekuerzt": false
+  }
+ ],
+ "lebensmittel-verwalten-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "fold-essen-leer-dunkel": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 632,
+  "knopfUnten": 684,
+  "sichtbar": true,
+  "hinweisUnten": 600
+ },
+ "tab-leer-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "fold-essen-gefuellt-dunkel": {
+  "knopf": "Essen hinzufügen",
+  "scrollTop": 0,
+  "hoehe": 844,
+  "sat": "47px",
+  "tabLeisteOben": 730,
+  "tabKarteOben": 738,
+  "knopfOben": 594,
+  "knopfUnten": 646,
+  "sichtbar": true,
+  "hinweisUnten": null
+ },
+ "tab-gefuellt-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": null
+ },
+ "titel-zuletzt-dunkel": [
+  {
+   "name": "Eigener Müsliriegel mit Nüssen und Schokolade",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Apfel roh",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Mein Topfenaufstrich mit Schnittlauch und Radieschen",
+   "zeilen": 2,
+   "gekuerzt": false
+  }
+ ],
+ "suche-zuletzt-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "titel-topfen-dunkel": [
+  {
+   "name": "Mein Topfenaufstrich mit Schnittlauch und Radieschen",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Rahmstufe, 50 % Fett i. Tr.",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Fettstufe, 40 % Fett i. Tr.",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Halbfettstufe, 20 % Fett i. Tr.",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Viertelfettstufe, 10 % Fett i. Tr.",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarkstollen (Rührmasse)",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarkblätterteig gebacken",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarktaschen (Quark-Öl-Teig)",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Quarkbällchen (Hefeteig) frittiert",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 30 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 40 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 20 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Speisequarkzubereitung mind. 10 % Fett i. Tr., mit Kräutern",
+   "zeilen": 2,
+   "gekuerzt": false
+  }
+ ],
+ "suche-topfen-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "titel-verwalten-dunkel": [
+  {
+   "name": "Apfel roh",
+   "zeilen": 1,
+   "gekuerzt": false
+  },
+  {
+   "name": "Eigener Müsliriegel mit Nüssen und Schokolade",
+   "zeilen": 2,
+   "gekuerzt": false
+  },
+  {
+   "name": "Mein Topfenaufstrich mit Schnittlauch und Radieschen",
+   "zeilen": 2,
+   "gekuerzt": false
+  }
+ ],
+ "lebensmittel-verwalten-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "kleineTippflaechen": [],
+  "minEingabeschrift": 17
+ },
+ "fehlerKonsole": []
+}

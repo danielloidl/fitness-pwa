@@ -14,6 +14,7 @@ import { makeFood, makeFoodEntry, resetDb } from '../../db/testing'
 import EssenPage from './EssenPage'
 import { loadCatalog } from './catalog'
 import { TagView } from './TagView'
+import { WeekArrows } from './WeekArrows'
 
 // Die echte Lebensmittelliste (7.090 Einträge) wird in diesen Tests nicht geladen: leerer Katalog als Standard
 const importCatalog = vi.hoisted(() => vi.fn<() => Promise<unknown>>())
@@ -42,7 +43,7 @@ const HAFER = { name: 'Haferflocken', kcal: 372, protein: 13.5, carbs: 58.7, fat
 async function renderPage() {
   const user = userEvent.setup()
   render(<EssenPage />)
-  await screen.findByRole('radio', { name: 'Tag' })
+  await screen.findByRole('heading', { level: 1, name: 'Essen' })
   return user
 }
 
@@ -52,11 +53,22 @@ async function renderDay() {
   return user
 }
 
+/** M2: Die Lebensmittelliste ist eine Unteransicht (Zeile „Lebensmittel verwalten“ statt Segment). */
 async function renderFoods() {
   const user = await renderPage()
-  await user.click(screen.getByRole('radio', { name: 'Lebensmittel' }))
+  await user.click(await screen.findByRole('button', { name: 'Lebensmittel verwalten' }))
   return user
 }
+
+/** M2: Gegessene kcal und Ziel stehen am Kalorien-Ring (aria-label). */
+const ring = () => within(screen.getByTestId('summary')).getByRole('img')
+const ringText = () => ring().getAttribute('aria-label')
+const noGoal = (kcal: string) => `${kcal} kcal gegessen, kein Ziel festgelegt`
+const ringProgress = () => within(ring()).getByTestId('ring-progress')
+/** Tag im Wochenstreifen (Name z. B. „Mittwoch, 11. November, mit Einträgen“). */
+const day = (label: string) => screen.getByRole('button', { name: new RegExp(`^${label.replace('.', '\\.')}(,|$)`) })
+const GESTERN = 'Mittwoch, 11. November'
+const MORGEN = 'Freitag, 13. November'
 
 const dialog = (name: string) => screen.getByRole('dialog', { name })
 const noDialog = () => waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
@@ -177,7 +189,7 @@ describe('K11 Essen loggen', () => {
     await addFood(makeFood({ name: 'Apfel', kcal: 52, protein: 0.3, carbs: 14, fat: 0.2 }))
     const user = await renderDay()
     expect(await screen.findByText('Heute noch nichts gegessen')).toBeInTheDocument()
-    expect(screen.getByTestId('summary-kcal')).toHaveTextContent('0 kcal')
+    expect(ringText()).toBe(noGoal('0'))
 
     await user.click(screen.getByRole('button', { name: 'Essen hinzufügen' }))
     const sheet = dialog('Essen hinzufügen')
@@ -190,7 +202,7 @@ describe('K11 Essen loggen', () => {
     const row = await screen.findByRole('button', { name: /Haferflocken/ })
     expect(row).toHaveTextContent('150 g')
     expect(row).toHaveTextContent('558 kcal')
-    expect(screen.getByTestId('summary-kcal')).toHaveTextContent('558 kcal')
+    expect(ringText()).toBe(noGoal('558'))
     const summary = screen.getByTestId('summary')
     expect(summary).toHaveTextContent('20,3 g') // Eiweiß
     expect(summary).toHaveTextContent('88,1 g') // Kohlenhydrate
@@ -199,7 +211,7 @@ describe('K11 Essen loggen', () => {
     expect(entries).toMatchObject([{ date: TODAY, amountG: 150 }])
   })
 
-  it('Auswahl: zuletzt benutzte Lebensmittel stehen oben, danach alphabetisch', async () => {
+  it('Auswahl: zuletzt und häufig benutzte Lebensmittel stehen oben (K25), danach unbenutzte alphabetisch', async () => {
     await addFood(makeFood({ name: 'Apfel' }))
     const banane = await addFood(makeFood({ name: 'Banane' }))
     const zucker = await addFood(makeFood({ name: 'Zucker' }))
@@ -213,7 +225,9 @@ describe('K11 Essen loggen', () => {
     const order = within(sheet)
       .getAllByRole('button', { name: /pro 100 g/ })
       .map((b) => b.textContent?.match(/^(Apfel|Banane|Mehl|Zucker)/)?.[1])
-    expect(order).toEqual(['Banane', 'Zucker', 'Apfel', 'Mehl'])
+    // K25 (M2): die App sortiert nach Häufigkeit mit Altersgewicht (orderFoodsByUsage) statt nur nach letzter Benutzung.
+    // Zucker (2 Einträge) steht deshalb vor Banane (1 Eintrag, 100 ms neuer).
+    expect(order).toEqual(['Zucker', 'Banane', 'Apfel', 'Mehl'])
   })
 
   it('Menge vom letzten Mal ist vorbelegt, und die Auswahl lässt sich suchen', async () => {
@@ -274,7 +288,8 @@ describe('K11 Essen loggen', () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 }))
     const user = await renderDay()
-    expect(await screen.findByTestId('summary-kcal')).toHaveTextContent('372 kcal')
+    await screen.findByTestId('summary')
+    expect(ringText()).toBe(noGoal('372'))
     await user.click(screen.getByRole('button', { name: /Haferflocken/ }))
     const sheet = dialog('Eintrag bearbeiten')
     expect(within(sheet).getByLabelText('Menge')).toHaveValue('100')
@@ -282,7 +297,7 @@ describe('K11 Essen loggen', () => {
     await user.type(within(sheet).getByLabelText('Menge'), '200')
     await user.click(within(sheet).getByRole('button', { name: 'Speichern' }))
     await noDialog()
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('744 kcal'))
+    await waitFor(() => expect(ringText()).toBe(noGoal('744')))
     expect((await getAllFoodEntries())[0]?.amountG).toBe(200)
   })
 
@@ -323,7 +338,7 @@ describe('Nacharbeit E: Lebensmittel im Add-Sheet und Obergrenzen', () => {
     // und in der Lebensmittelliste
     await user.keyboard('{Escape}')
     await noDialog()
-    await user.click(screen.getByRole('radio', { name: 'Lebensmittel' }))
+    await user.click(screen.getByRole('button', { name: 'Lebensmittel verwalten' }))
     expect(await screen.findByText('Reis')).toBeInTheDocument()
     expect(await getAllFoods()).toHaveLength(1)
   })
@@ -375,7 +390,7 @@ describe('Nacharbeit E: Lebensmittel im Add-Sheet und Obergrenzen', () => {
   it('Tagesziel: 10.000 ok, knapp darüber und riesige Zahl werden abgelehnt', async () => {
     await setDailyGoal({ kcal: 2000, protein: 100, carbs: 200, fat: 60 })
     const user = await renderDay()
-    await user.click(await screen.findByRole('button', { name: 'Tagesziel ändern' }))
+    await user.click(await screen.findByRole('button', { name: 'Ziel ändern' }))
     const sheet = dialog('Tagesziel')
     const kcal = within(sheet).getByLabelText('Kalorien')
     await user.clear(kcal)
@@ -396,7 +411,7 @@ describe('Nacharbeit E: Lebensmittel im Add-Sheet und Obergrenzen', () => {
 })
 
 describe('K11 Datumsnavigation', () => {
-  it('Vortag, Folgetag und Heute zeigen die Einträge des jeweiligen Tages im deutschen Format', async () => {
+  it('Gestern, Morgen (Wochenstreifen) und „Heute“ zeigen die Einträge des jeweiligen Tages im deutschen Format', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 }))
     await addFoodEntry(makeFoodEntry(id, { date: YESTERDAY, amountG: 250 }))
@@ -405,17 +420,17 @@ describe('K11 Datumsnavigation', () => {
     expect(screen.getByText('Donnerstag, 12. November 2026')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Heute' })).not.toBeInTheDocument() // schon heute
 
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
+    await user.click(day(GESTERN))
     expect(await screen.findByText('Gestern')).toBeInTheDocument()
     expect(screen.getByText('Mittwoch, 11. November 2026')).toBeInTheDocument()
     expect(await screen.findByRole('button', { name: /Haferflocken/ })).toHaveTextContent('250 g')
-    expect(screen.getByTestId('summary-kcal')).toHaveTextContent('930 kcal')
+    expect(ringText()).toBe(noGoal('930'))
 
     await user.click(screen.getByRole('button', { name: 'Heute' }))
     expect(await screen.findByText('Donnerstag, 12. November 2026')).toBeInTheDocument()
     expect(await screen.findByRole('button', { name: /Haferflocken/ })).toHaveTextContent('100 g')
 
-    await user.click(screen.getByRole('button', { name: 'Folgetag' }))
+    await user.click(day(MORGEN))
     expect(await screen.findByText('Morgen')).toBeInTheDocument()
     expect(await screen.findByText('Für diesen Tag ist nichts eingetragen')).toBeInTheDocument()
   })
@@ -423,7 +438,7 @@ describe('K11 Datumsnavigation', () => {
   it('Essen wird für den angezeigten Tag gespeichert, nicht für heute', async () => {
     await addFood(makeFood(HAFER))
     const user = await renderDay()
-    await user.click(await screen.findByRole('button', { name: 'Vortag' }))
+    await user.click(day(GESTERN))
     await screen.findByText('Gestern')
     await user.click(await screen.findByRole('button', { name: 'Essen hinzufügen' }))
     const sheet = dialog('Essen hinzufügen')
@@ -436,14 +451,15 @@ describe('K11 Datumsnavigation', () => {
 })
 
 describe('K11 Tagesziel', () => {
-  it('ohne Ziel: Hinweis mit Button; Eingabe speichert das Ziel und zeigt „noch X kcal“', async () => {
+  it('ohne Ziel: Ring ohne Ziel mit „Ziel festlegen“; Eingabe speichert das Ziel und zeigt die übrigen kcal', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 150 })) // 558 kcal
     const user = await renderDay()
-    expect(await screen.findByText(/Lege ein Tagesziel fest/)).toBeInTheDocument()
+    await waitFor(() => expect(ringText()).toBe(noGoal('558')))
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ziel ändern' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Tagesziel festlegen' }))
+    await user.click(screen.getByRole('button', { name: 'Ziel festlegen' }))
     const sheet = dialog('Tagesziel')
     await user.type(within(sheet).getByLabelText('Kalorien'), '2500')
     await user.type(within(sheet).getByLabelText('Eiweiß'), '150')
@@ -454,35 +470,37 @@ describe('K11 Tagesziel', () => {
 
     expect(await getDailyGoal()).toEqual({ kcal: 2500, protein: 150, carbs: 280.5, fat: 70 })
     const summary = await screen.findByTestId('summary')
-    await waitFor(() => expect(summary).toHaveTextContent('558 von 2.500 kcal verbraucht'))
-    expect(summary).toHaveTextContent('noch 1.942 kcal')
+    await waitFor(() => expect(ringText()).toBe('558 von 2.500 kcal gegessen, 1.942 übrig'))
+    expect(summary).toHaveTextContent('1.942kcal übrig')
+    expect(summary).toHaveTextContent('Gegessen 558')
+    expect(summary).toHaveTextContent('Ziel 2.500')
     expect(summary).toHaveTextContent('20,3 / 150 g')
     expect(summary).toHaveTextContent('88,1 / 280,5 g')
-    const bar = screen.getByRole('progressbar', { name: 'Kalorien' })
-    expect(bar).toHaveAttribute('aria-valuenow', '558')
-    expect(bar).toHaveAttribute('aria-valuemax', '2500')
-    expect(screen.getByRole('button', { name: 'Tagesziel ändern' })).toBeInTheDocument()
-    expect(screen.queryByText('Über dem Ziel')).not.toBeInTheDocument()
+    const bar = screen.getByRole('progressbar', { name: 'Eiweiß' })
+    expect(bar).toHaveAttribute('aria-valuenow', '20.3')
+    expect(bar).toHaveAttribute('aria-valuemax', '150')
+    expect(screen.getByRole('button', { name: 'Ziel ändern' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ziel festlegen' })).not.toBeInTheDocument()
+    expect(summary).not.toHaveTextContent('über Ziel')
   })
 
-  it('Ziel überschritten: sichtbar als Hinweis „Über dem Ziel“ mit Differenz, Balken voll', async () => {
+  it('Ziel überschritten: „+58 kcal über Ziel“, Ring voll in der Warnfarbe', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 150 })) // 558 kcal
     await setDailyGoal({ kcal: 500, protein: 100, carbs: 100, fat: 100 })
     await renderDay()
     const summary = await screen.findByTestId('summary')
-    await waitFor(() => expect(summary).toHaveTextContent('Über dem Ziel'))
-    expect(summary).toHaveTextContent('58 kcal drüber')
-    expect(summary).not.toHaveTextContent('noch')
-    const bar = screen.getByRole('progressbar', { name: 'Kalorien' })
-    expect((bar.firstElementChild as HTMLElement).style.width).toBe('100%')
-    expect(bar.firstElementChild).toHaveClass('bg-warning')
+    await waitFor(() => expect(ringText()).toBe('558 von 500 kcal gegessen, 58 über Ziel'))
+    expect(summary).toHaveTextContent('+58kcal über Ziel')
+    expect(summary).not.toHaveTextContent('übrig')
+    expect(ringProgress()).toHaveAttribute('stroke', 'var(--c-danger)')
+    expect(Number(ringProgress().getAttribute('stroke-dashoffset'))).toBeCloseTo(0, 5)
   })
 
   it('Ziel ändern ist vorbelegt; ungültige Eingaben zeigen Fehler und speichern nicht', async () => {
     await setDailyGoal({ kcal: 2000, protein: 100, carbs: 200, fat: 60 })
     const user = await renderDay()
-    await user.click(await screen.findByRole('button', { name: 'Tagesziel ändern' }))
+    await user.click(await screen.findByRole('button', { name: 'Ziel ändern' }))
     const sheet = dialog('Tagesziel')
     expect(within(sheet).getByLabelText('Kalorien')).toHaveValue('2000')
     await user.clear(within(sheet).getByLabelText('Kalorien'))
@@ -503,7 +521,7 @@ describe('Inkonsistente Daten und Fehler', () => {
     const orphan = await screen.findByRole('button', { name: /Unbekanntes Lebensmittel/ })
     expect(orphan).toHaveTextContent('500 g')
     expect(orphan).toHaveTextContent('zählt nicht mit')
-    expect(screen.getByTestId('summary-kcal')).toHaveTextContent('372 kcal')
+    expect(ringText()).toBe(noGoal('372'))
     expect(screen.getByTestId('summary')).toHaveTextContent('1 Eintrag ohne Lebensmittel zählt nicht mit')
 
     // lässt sich öffnen und löschen
@@ -551,7 +569,7 @@ describe('Tippflächen', () => {
     await addFood(makeFood(HAFER))
     const user = await renderDay()
     await screen.findByTestId('summary')
-    await user.click(screen.getByRole('button', { name: 'Tagesziel festlegen' }))
+    await user.click(screen.getByRole('button', { name: 'Ziel festlegen' }))
     const buttons = screen.getAllByRole('button', { hidden: true })
     expect(buttons.length).toBeGreaterThan(5)
     for (const b of buttons) {
@@ -568,40 +586,38 @@ describe('Tagessumme und Ziel (Grenzfälle)', () => {
     const id = await addFood(makeFood(APFEL))
     for (let i = 0; i < 4; i++) await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 33, createdAt: 10 + i }))
     await renderDay()
-    expect(await screen.findByTestId('summary-kcal')).toHaveTextContent('69 kcal')
+    await screen.findByTestId('summary')
+    await waitFor(() => expect(ringText()).toBe(noGoal('69')))
     const rows = screen.getAllByRole('button', { name: /Apfel/ })
     expect(rows).toHaveLength(4)
     for (const r of rows) expect(r).toHaveTextContent('17 kcal')
   })
 
-  it('Verbrauch genau = Ziel: „noch 0 kcal“, kein „Über dem Ziel“, Balken voll in der Normalfarbe', async () => {
+  it('Verbrauch genau = Ziel: „0 kcal übrig“, nicht „über Ziel“, Ring voll in der Normalfarbe', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 })) // 372 kcal
     await setDailyGoal({ kcal: 372, protein: 100, carbs: 100, fat: 100 })
     await renderDay()
     const summary = await screen.findByTestId('summary')
-    await waitFor(() => expect(summary).toHaveTextContent('372 von 372 kcal verbraucht'))
-    expect(summary).toHaveTextContent('noch 0 kcal')
-    expect(summary).not.toHaveTextContent('Über dem Ziel')
-    const fill = screen.getByRole('progressbar', { name: 'Kalorien' }).firstElementChild as HTMLElement
-    expect(fill.style.width).toBe('100%')
-    expect(fill).toHaveClass('bg-accent')
-    expect(fill).not.toHaveClass('bg-warning')
+    await waitFor(() => expect(ringText()).toBe('372 von 372 kcal gegessen, 0 übrig'))
+    expect(summary).toHaveTextContent('0kcal übrig')
+    expect(summary).not.toHaveTextContent('über Ziel')
+    expect(Number(ringProgress().getAttribute('stroke-dashoffset'))).toBeCloseTo(0, 5)
+    expect(ringProgress()).toHaveAttribute('stroke', 'var(--c-ring)')
   })
 
-  it('Verbrauch = Ziel + 1: „Über dem Ziel“, 1 kcal drüber, Warnfarbe', async () => {
+  it('Verbrauch = Ziel + 1: „+1 kcal über Ziel“, Warnfarbe', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 })) // 372 kcal
     await setDailyGoal({ kcal: 371, protein: 100, carbs: 100, fat: 100 })
     await renderDay()
     const summary = await screen.findByTestId('summary')
-    await waitFor(() => expect(summary).toHaveTextContent('Über dem Ziel'))
-    expect(summary).toHaveTextContent('1 kcal drüber')
-    const fill = screen.getByRole('progressbar', { name: 'Kalorien' }).firstElementChild as HTMLElement
-    expect(fill).toHaveClass('bg-warning')
+    await waitFor(() => expect(ringText()).toBe('372 von 371 kcal gegessen, 1 über Ziel'))
+    expect(summary).toHaveTextContent('+1kcal über Ziel')
+    expect(ringProgress()).toHaveAttribute('stroke', 'var(--c-danger)')
   })
 
-  it('Balkenbreite entspricht dem Anteil; auch die Makro-Balken (Eiweiß, Kohlenhydrate, Fett) haben eigene Breite und Farbe', async () => {
+  it('Ring und Balken entsprechen dem Anteil; die Makro-Balken (Eiweiß, Kohlenhydrate, Fett) haben eigene Breite und Farbe', async () => {
     const id = await addFood(makeFood(HAFER)) // 372 kcal, 13,5 E, 58,7 KH, 7 F pro 100 g
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 }))
     await setDailyGoal({ kcal: 2000, protein: 100, carbs: 200, fat: 5 })
@@ -611,18 +627,24 @@ describe('Tagessumme und Ziel (Grenzfälle)', () => {
       const bar = await screen.findByRole('progressbar', { name })
       return { w: parseFloat((bar.firstElementChild as HTMLElement).style.width), el: bar.firstElementChild as HTMLElement }
     }
-    await waitFor(async () => expect((await width('Kalorien')).w).toBeCloseTo(18.6, 5))
-    expect((await width('Kalorien')).el).toHaveClass('bg-accent')
-    expect((await width('Eiweiß')).w).toBeCloseTo(13.5, 5)
+    // 372 von 2000 kcal: der Ring zeigt 18,6 % des Umfangs
+    await waitFor(() => expect(ringText()).toBe('372 von 2.000 kcal gegessen, 1.628 übrig'))
+    const length = Number(ringProgress().getAttribute('stroke-dasharray'))
+    expect(Number(ringProgress().getAttribute('stroke-dashoffset'))).toBeCloseTo(length * (1 - 0.186), 5)
+    expect(ringProgress()).toHaveAttribute('stroke', 'var(--c-ring)')
+    await waitFor(async () => expect((await width('Eiweiß')).w).toBeCloseTo(13.5, 5))
+    expect((await width('Eiweiß')).el).toHaveClass('bg-protein')
+    expect((await width('Kohlenhydrate')).el).toHaveClass('bg-carbs')
     expect((await width('Kohlenhydrate')).w).toBeCloseTo(29.35, 5)
     const fat = await width('Fett') // 7 von 5 g: Anteil auf 100 % begrenzt, über dem Ziel
     expect(fat.w).toBe(100)
-    expect(fat.el).toHaveClass('bg-warning')
+    expect(fat.el).toHaveClass('bg-fat') // Makrofarbe bleibt; „über Ziel“ steht als Text darunter
+    expect(screen.getByTestId('summary')).toHaveTextContent('über Ziel')
   })
 
   it('Tagesziel mit Nachkommastelle: wird gespeichert und beim erneuten Öffnen genauso vorbelegt', async () => {
     const user = await renderDay()
-    await user.click(await screen.findByRole('button', { name: 'Tagesziel festlegen' }))
+    await user.click(await screen.findByRole('button', { name: 'Ziel festlegen' }))
     const sheet = dialog('Tagesziel')
     await user.type(within(sheet).getByLabelText('Kalorien'), '2100,5')
     await user.type(within(sheet).getByLabelText('Eiweiß'), '99,5')
@@ -632,7 +654,7 @@ describe('Tagessumme und Ziel (Grenzfälle)', () => {
     await noDialog()
     expect(await getDailyGoal()).toEqual({ kcal: 2100.5, protein: 99.5, carbs: 250, fat: 60.25 })
 
-    await user.click(await screen.findByRole('button', { name: 'Tagesziel ändern' }))
+    await user.click(await screen.findByRole('button', { name: 'Ziel ändern' }))
     const again = dialog('Tagesziel')
     expect(within(again).getByLabelText('Kalorien')).toHaveValue('2100,5')
     expect(within(again).getByLabelText('Eiweiß')).toHaveValue('99,5')
@@ -654,10 +676,10 @@ describe('Lebensmittel ändern und anlegen (Eingaben)', () => {
     await user.click(within(sheet).getByRole('button', { name: 'Speichern' }))
     await noDialog()
 
-    await user.click(screen.getByRole('radio', { name: 'Tag' }))
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('400 kcal'))
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('400 kcal'))
+    await user.click(screen.getByRole('button', { name: 'Zurück zu Essen' }))
+    await waitFor(() => expect(ringText()).toBe(noGoal('400')))
+    await user.click(day(GESTERN))
+    await waitFor(() => expect(ringText()).toBe(noGoal('400')))
   })
 
   it('neues Lebensmittel zeigt den Hinweis auf frühere Tage nicht', async () => {
@@ -723,37 +745,64 @@ describe('Eintrag ändern, der inzwischen fehlt', () => {
     await user.click(within(sheet).getByRole('button', { name: 'Speichern' }))
     expect(await within(sheet).findByRole('alert')).toHaveTextContent('Dieser Eintrag existiert nicht mehr')
     expect(await getAllFoodEntries()).toEqual([])
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('0 kcal'))
+    await waitFor(() => expect(ringText()).toBe(noGoal('0')))
   })
 })
 
-describe('Datumsnavigation', () => {
+describe('Datumsnavigation an den Grenzen des Kalenders', () => {
   const data = (date: string) => ({ date, foods: [], items: [], allEntries: [], goal: undefined })
+  const view = (date: string, onDate: (d: string) => void) => (
+    <>
+      <WeekArrows date={date} onDate={onDate} />
+      <TagView data={data(date)} date={date} today={TODAY} onDate={onDate} reload={() => {}} note={null} onNote={() => {}} onManage={() => {}} />
+    </>
+  )
 
-  it('am 01.01.1900 ist „Vortag“ gesperrt (keine Sackgasse), „Folgetag“ geht', async () => {
+  it('am 01.01.1900 ist „Vorige Woche“ gesperrt (keine Sackgasse), „Nächste Woche“ und der nächste Tag gehen', async () => {
     const onDate = vi.fn()
     const user = userEvent.setup()
-    render(<TagView data={data('1900-01-01')} date={'1900-01-01'} today={TODAY} onDate={onDate} reload={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Vortag' })).toBeDisabled()
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
+    render(view('1900-01-01', onDate))
+    expect(screen.getByRole('button', { name: 'Vorige Woche' })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: 'Vorige Woche' }))
     expect(onDate).not.toHaveBeenCalled()
-    await user.click(screen.getByRole('button', { name: 'Folgetag' }))
-    expect(onDate).toHaveBeenCalledWith('1900-01-02')
+    await user.click(screen.getByRole('button', { name: 'Nächste Woche' }))
+    expect(onDate).toHaveBeenLastCalledWith('1900-01-08')
+    await user.click(day('Dienstag, 2. Januar'))
+    expect(onDate).toHaveBeenLastCalledWith('1900-01-02')
   })
 
-  it('am 31.12.9999 ist „Folgetag“ gesperrt, „Vortag“ geht', async () => {
+  it('am 03.01.1900 (erste Kalenderwoche): zurück gesperrt, alle Tage der Woche wählbar', async () => {
     const onDate = vi.fn()
     const user = userEvent.setup()
-    render(<TagView data={data('9999-12-31')} date={'9999-12-31'} today={TODAY} onDate={onDate} reload={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Folgetag' })).toBeDisabled()
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
-    expect(onDate).toHaveBeenCalledWith('9999-12-30')
+    render(view('1900-01-03', onDate))
+    // eine Woche zurück wäre der 27.12.1899
+    expect(screen.getByRole('button', { name: 'Vorige Woche' })).toBeDisabled()
+    expect(within(screen.getByRole('group', { name: 'Woche' })).getAllByRole('button')).toHaveLength(7)
+    await user.click(day('Montag, 1. Januar'))
+    expect(onDate).toHaveBeenLastCalledWith('1900-01-01')
+    await user.click(screen.getByRole('button', { name: 'Nächste Woche' }))
+    expect(onDate).toHaveBeenLastCalledWith('1900-01-10')
   })
 
-  it('normale Tage: beide Pfeile aktiv', () => {
-    render(<TagView data={data(TODAY)} date={TODAY} today={TODAY} onDate={() => {}} reload={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Vortag' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Folgetag' })).toBeEnabled()
+  it('am 31.12.9999 ist „Nächste Woche“ gesperrt; im Streifen sind nur die Tage bis Freitag Knöpfe', async () => {
+    const onDate = vi.fn()
+    const user = userEvent.setup()
+    render(view('9999-12-31', onDate))
+    expect(screen.getByRole('button', { name: 'Nächste Woche' })).toBeDisabled()
+    const week = within(screen.getByRole('group', { name: 'Woche' }))
+    // Montag 27. bis Freitag 31.12.; Samstag und Sonntag lägen außerhalb des Kalenders
+    expect(week.getAllByRole('button')).toHaveLength(5)
+    await user.click(day('Montag, 27. Dezember'))
+    expect(onDate).toHaveBeenLastCalledWith('9999-12-27')
+    await user.click(screen.getByRole('button', { name: 'Vorige Woche' }))
+    expect(onDate).toHaveBeenCalledWith('9999-12-24')
+  })
+
+  it('normale Tage: beide Pfeile aktiv, sieben Tage Mo–So im Streifen', () => {
+    render(view(TODAY, () => {}))
+    expect(screen.getByRole('button', { name: 'Vorige Woche' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Nächste Woche' })).toBeEnabled()
+    expect(within(screen.getByRole('group', { name: 'Woche' })).getAllByRole('button')).toHaveLength(7)
   })
 })
 
@@ -763,18 +812,18 @@ describe('Mitternacht', () => {
     await addFoodEntry(makeFoodEntry(id, { date: '2026-11-13', amountG: 100 })) // 372 kcal am nächsten Tag
     await renderDay()
     expect(screen.getByText('Donnerstag, 12. November 2026')).toBeInTheDocument()
-    expect(screen.getByTestId('summary-kcal')).toHaveTextContent('0 kcal')
+    expect(ringText()).toBe(noGoal('0'))
 
     vi.setSystemTime(new Date(2026, 10, 13, 0, 5, 0))
     fireEvent(window, new Event('focus'))
     expect(await screen.findByText('Freitag, 13. November 2026')).toBeInTheDocument()
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('372 kcal'))
+    await waitFor(() => expect(ringText()).toBe(noGoal('372')))
     expect(screen.getByText('Heute')).toBeInTheDocument()
   })
 
   it('wer einen anderen Tag angesehen hat, bleibt dort (nur „Heute“ rückt weiter)', async () => {
     const user = await renderDay()
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
+    await user.click(day(GESTERN))
     expect(await screen.findByText('Mittwoch, 11. November 2026')).toBeInTheDocument()
     vi.setSystemTime(new Date(2026, 10, 13, 0, 5, 0))
     fireEvent(window, new Event('focus'))
@@ -805,12 +854,12 @@ describe('Tageswechsel bei offenen Fenstern (W3)', () => {
     expect(entries[0]).toMatchObject({ date: TODAY, foodId: id, amountG: 80 })
   })
 
-  it('Vortag tippen: alte Zeilen und Tagessumme bleiben bis zum Laden stehen (kein „Lädt …“-Ersatz)', async () => {
+  it('Gestern antippen: alte Zeilen und Tagessumme bleiben bis zum Laden stehen (kein „Lädt …“-Ersatz)', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 })) // 372 kcal
     await addFoodEntry(makeFoodEntry(id, { date: YESTERDAY, amountG: 50 })) // 186 kcal
     const user = await renderDay()
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('372 kcal'))
+    await waitFor(() => expect(ringText()).toBe(noGoal('372')))
 
     let release: () => void = () => {}
     const gate = new Promise<void>((r) => (release = r))
@@ -820,14 +869,14 @@ describe('Tageswechsel bei offenen Fenstern (W3)', () => {
       return real(...a)
     }) as typeof db.foods.bulkGet)
 
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
+    await user.click(day(GESTERN))
     expect(await screen.findByText('Aktualisiere …')).toBeInTheDocument()
     expect(screen.queryByText('Lädt …')).not.toBeInTheDocument()
-    expect(screen.getByTestId('summary-kcal')).toHaveTextContent('372 kcal')
+    expect(ringText()).toBe(noGoal('372'))
     expect(screen.getAllByRole('button', { name: /Haferflocken/ })).toHaveLength(1)
 
     release()
-    await waitFor(() => expect(screen.getByTestId('summary-kcal')).toHaveTextContent('186 kcal'))
+    await waitFor(() => expect(ringText()).toBe(noGoal('186')))
     expect(screen.queryByText('Aktualisiere …')).not.toBeInTheDocument()
     expect(screen.getByText('Mittwoch, 11. November 2026')).toBeInTheDocument()
   })
@@ -842,7 +891,7 @@ describe('useToday: Aufräumen und Hintergrund', () => {
     const setI = vi.spyOn(window, 'setInterval')
     const clearI = vi.spyOn(window, 'clearInterval')
     const { unmount } = render(<EssenPage />)
-    await screen.findByRole('radio', { name: 'Tag' })
+    await screen.findByTestId('summary')
     const vis = addDoc.mock.calls.find((c) => c[0] === 'visibilitychange')
     const foc = addWin.mock.calls.find((c) => c[0] === 'focus')
     expect(vis).toBeDefined()
@@ -874,28 +923,29 @@ describe('useToday: Aufräumen und Hintergrund', () => {
   })
 })
 
-describe('Fortschrittsbalken (ARIA)', () => {
-  it('Ziel 0 und Verbrauch darüber: valuemax ≥ 1 und valuenow innerhalb [0, max]', async () => {
+describe('Ring und Balken (ARIA)', () => {
+  // M2: Der Ring ist kein progressbar mehr (role="img" mit Text); „Ziel 0“ gilt als „kein Ziel“ (src/ui).
+  it('Ziel 0 und Verbrauch darüber: keine Balken ohne gültiges Ziel, Ring ohne Fortschritt', async () => {
     const id = await addFood(makeFood(HAFER))
     await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 }))
     await setDailyGoal({ kcal: 0, protein: 0, carbs: 0, fat: 0 })
     await renderDay()
-    const bar = await screen.findByRole('progressbar', { name: 'Kalorien' })
-    const max = Number(bar.getAttribute('aria-valuemax'))
-    const now = Number(bar.getAttribute('aria-valuenow'))
-    expect(max).toBeGreaterThanOrEqual(1)
-    expect(now).toBeGreaterThanOrEqual(0)
-    expect(now).toBeLessThanOrEqual(max)
+    await waitFor(() => expect(ringText()).toBe(noGoal('372')))
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(within(ring()).queryByTestId('ring-progress')).not.toBeInTheDocument()
+    expect(screen.getByTestId('summary')).toHaveTextContent('13,5 g')
   })
 
   it('Verbrauch über dem Ziel: valuenow wird auf valuemax geklemmt', async () => {
     const id = await addFood(makeFood(HAFER))
-    await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 })) // 372
-    await setDailyGoal({ kcal: 300, protein: 100, carbs: 100, fat: 100 })
+    await addFoodEntry(makeFoodEntry(id, { date: TODAY, amountG: 100 })) // Fett 7 g
+    await setDailyGoal({ kcal: 300, protein: 100, carbs: 100, fat: 5 })
     await renderDay()
-    const bar = await screen.findByRole('progressbar', { name: 'Kalorien' })
-    expect(bar).toHaveAttribute('aria-valuemax', '300')
-    expect(bar).toHaveAttribute('aria-valuenow', '300')
+    const bar = await screen.findByRole('progressbar', { name: 'Fett' })
+    expect(bar).toHaveAttribute('aria-valuemax', '5')
+    expect(bar).toHaveAttribute('aria-valuenow', '5')
+    expect(bar).toHaveAttribute('aria-valuetext', `7 von 5${String.fromCharCode(0xa0)}g, über Ziel`)
+    expect(ringText()).toBe('372 von 300 kcal gegessen, 72 über Ziel')
   })
 })
 
@@ -911,23 +961,23 @@ describe('Navigation vom Ziel-Tag aus und Ladefehler beim Tageswechsel (H7b-Nach
     return release
   }
 
-  it('zweimal schnell „Vortag“ ergibt vorgestern (nicht gestern)', async () => {
+  it('zweimal schnell „Vorige Woche“ ergibt zwei Wochen zurück (gerechnet wird vom Ziel-Tag)', async () => {
     const user = await renderDay()
     const release = gateFoodsLookup()
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
-    expect(screen.getByText('Dienstag, 10. November 2026')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Vorige Woche' }))
+    await user.click(screen.getByRole('button', { name: 'Vorige Woche' }))
+    expect(screen.getByText('Donnerstag, 29. Oktober 2026')).toBeInTheDocument()
     release()
     await waitFor(() => expect(screen.queryByText('Aktualisiere …')).not.toBeInTheDocument())
-    expect(screen.getByText('Dienstag, 10. November 2026')).toBeInTheDocument()
+    expect(screen.getByText('Donnerstag, 29. Oktober 2026')).toBeInTheDocument()
   })
 
-  it('„Vortag“, dann sofort „Folgetag“ landet wieder am Ausgangstag; „Heute“-Button passt zum Ziel-Tag', async () => {
+  it('„Vorige Woche“, dann sofort „Nächste Woche“ landet wieder am Ausgangstag; „Heute“-Button passt zum Ziel-Tag', async () => {
     const user = await renderDay()
     const release = gateFoodsLookup()
-    await user.click(screen.getByRole('button', { name: 'Vortag' }))
+    await user.click(screen.getByRole('button', { name: 'Vorige Woche' }))
     expect(screen.getByRole('button', { name: 'Heute' })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Folgetag' }))
+    await user.click(screen.getByRole('button', { name: 'Nächste Woche' }))
     expect(screen.queryByRole('button', { name: 'Heute' })).not.toBeInTheDocument()
     expect(screen.getByText('Donnerstag, 12. November 2026')).toBeInTheDocument()
     release()

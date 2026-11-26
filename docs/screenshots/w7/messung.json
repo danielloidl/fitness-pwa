@@ -1,0 +1,1984 @@
+{
+ "meta": {
+  "commit": "784a58b",
+  "basis": "705328b",
+  "datum": "2026-11-26",
+  "browser": "Edg/158.0.4370.33",
+  "safeArea": {
+   "mit": {
+    "sat": "47px",
+    "sab": "34px",
+    "navPadding": "42px",
+    "titelHuellePadding": "47px"
+   },
+   "ohne": {
+    "sat": "0px",
+    "sab": "0px",
+    "navPadding": "8px",
+    "titelHuellePadding": "0px"
+   }
+  },
+  "konsole": 0,
+  "csp": 0
+ },
+ "aufnahmen": [
+  {
+   "nr": "01",
+   "name": "essen-leer",
+   "theme": "hell",
+   "seed": "S0",
+   "datei": "01-essen-leer-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 44,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "02",
+   "name": "essen-suche-leer-neu",
+   "theme": "hell",
+   "seed": "S0",
+   "datei": "02-essen-suche-leer-neu-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 357
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "03",
+   "name": "essen-verwalten-leer",
+   "theme": "hell",
+   "seed": "S0",
+   "datei": "03-essen-verwalten-leer-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "13",
+   "name": "training-leer",
+   "theme": "hell",
+   "seed": "S0",
+   "datei": "13-training-leer-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "21",
+   "name": "gewicht-leer",
+   "theme": "hell",
+   "seed": "S0",
+   "datei": "21-gewicht-leer-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "25",
+   "name": "einstellungen-leer",
+   "theme": "hell",
+   "seed": "S0",
+   "datei": "25-einstellungen-leer-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "04",
+   "name": "essen-gefuellt",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "04-essen-gefuellt-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 44,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [
+     "Eigener Müsliriegel mit Nüssen und Schokolade"
+    ],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "05",
+   "name": "essen-gefuellt-unten",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "05-essen-gefuellt-unten-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 44,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [
+     "Eigener Müsliriegel mit Nüssen und Schokolade"
+    ],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "06",
+   "name": "essen-suche-leer",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "06-essen-suche-leer-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 557
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "07",
+   "name": "essen-suche-topfen",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "07-essen-suche-topfen-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 776.5
+    },
+    "gekuerzt": [
+     "Speisequarkzubereitung < 10 % Fett i. Tr., mit Fruchtzuberei"
+    ],
+    "cspVerstoesse": []
+   },
+   "treffer": [
+    "Speisequark Rahmstufe, 50 % Fett i. Tr.",
+    "Speisequark Fettstufe, 40 % Fett i. Tr.",
+    "Speisequark Halbfettstufe, 20 % Fett i. Tr.",
+    "Speisequark Viertelfettstufe, 10 % Fett i. Tr.",
+    "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr."
+   ],
+   "konsole": []
+  },
+  {
+   "nr": "08",
+   "name": "essen-menge",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "08-essen-menge-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 381
+    },
+    "gekuerzt": [
+     "Speisequark Rahmstufe, 50 % Fett i. Tr."
+    ],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "09",
+   "name": "essen-ziel",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "09-essen-ziel-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 529
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "10",
+   "name": "essen-verwalten",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "10-essen-verwalten-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "11",
+   "name": "essen-eintrag",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "11-essen-eintrag-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 407
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "12",
+   "name": "essen-loeschen-dialog",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "12-essen-loeschen-dialog-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 407
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "14",
+   "name": "training-gefuellt",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "14-training-gefuellt-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "15",
+   "name": "training-uebungen",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "15-training-uebungen-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "16",
+   "name": "training-uebungsdetail",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "16-training-uebungsdetail-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "17",
+   "name": "training-vorlagen",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "17-training-vorlagen-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "22",
+   "name": "gewicht-gefuellt",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "22-gewicht-gefuellt-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 48
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "23",
+   "name": "gewicht-eintragen",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "23-gewicht-eintragen-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 411
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "24",
+   "name": "gewicht-loeschen-dialog",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "24-gewicht-loeschen-dialog-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 391
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "26",
+   "name": "einstellungen-darstellung",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "26-einstellungen-darstellung-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "27",
+   "name": "einstellungen-unten",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "27-einstellungen-unten-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "28",
+   "name": "einstellungen-sicherung-bereit",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "28-einstellungen-sicherung-bereit-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "29",
+   "name": "einstellungen-importvorschau",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "29-einstellungen-importvorschau-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "30",
+   "name": "einstellungen-importvorschau-unten",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "30-einstellungen-importvorschau-unten-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "31",
+   "name": "einstellungen-ersetzen-dialog",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "31-einstellungen-ersetzen-dialog-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "32",
+   "name": "training-vorlage-sheet",
+   "theme": "hell",
+   "seed": "S1",
+   "datei": "32-training-vorlage-sheet-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 231
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "18",
+   "name": "training-laufend",
+   "theme": "hell",
+   "seed": "S2",
+   "datei": "18-training-laufend-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 81.2,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "19",
+   "name": "training-satz-sheet",
+   "theme": "hell",
+   "seed": "S2",
+   "datei": "19-training-satz-sheet-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 305
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "20",
+   "name": "training-satz-loeschen-dialog",
+   "theme": "hell",
+   "seed": "S2",
+   "datei": "20-training-satz-loeschen-dialog-hell.png",
+   "befunde": [],
+   "messung": {
+    "theme": "hell",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 357
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "01",
+   "name": "essen-leer",
+   "theme": "dunkel",
+   "seed": "S0",
+   "datei": "01-essen-leer-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 44,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "02",
+   "name": "essen-suche-leer-neu",
+   "theme": "dunkel",
+   "seed": "S0",
+   "datei": "02-essen-suche-leer-neu-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 357
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "03",
+   "name": "essen-verwalten-leer",
+   "theme": "dunkel",
+   "seed": "S0",
+   "datei": "03-essen-verwalten-leer-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "13",
+   "name": "training-leer",
+   "theme": "dunkel",
+   "seed": "S0",
+   "datei": "13-training-leer-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "21",
+   "name": "gewicht-leer",
+   "theme": "dunkel",
+   "seed": "S0",
+   "datei": "21-gewicht-leer-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "25",
+   "name": "einstellungen-leer",
+   "theme": "dunkel",
+   "seed": "S0",
+   "datei": "25-einstellungen-leer-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "04",
+   "name": "essen-gefuellt",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "04-essen-gefuellt-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 44,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [
+     "Eigener Müsliriegel mit Nüssen und Schokolade"
+    ],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "05",
+   "name": "essen-gefuellt-unten",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "05-essen-gefuellt-unten-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 44,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [
+     "Eigener Müsliriegel mit Nüssen und Schokolade"
+    ],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "06",
+   "name": "essen-suche-leer",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "06-essen-suche-leer-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 557
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "07",
+   "name": "essen-suche-topfen",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "07-essen-suche-topfen-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 776.5
+    },
+    "gekuerzt": [
+     "Speisequarkzubereitung < 10 % Fett i. Tr., mit Fruchtzuberei"
+    ],
+    "cspVerstoesse": []
+   },
+   "treffer": [
+    "Speisequark Rahmstufe, 50 % Fett i. Tr.",
+    "Speisequark Fettstufe, 40 % Fett i. Tr.",
+    "Speisequark Halbfettstufe, 20 % Fett i. Tr.",
+    "Speisequark Viertelfettstufe, 10 % Fett i. Tr.",
+    "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr."
+   ],
+   "konsole": []
+  },
+  {
+   "nr": "08",
+   "name": "essen-menge",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "08-essen-menge-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 381
+    },
+    "gekuerzt": [
+     "Speisequark Rahmstufe, 50 % Fett i. Tr."
+    ],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "09",
+   "name": "essen-ziel",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "09-essen-ziel-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 529
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "10",
+   "name": "essen-verwalten",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "10-essen-verwalten-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "11",
+   "name": "essen-eintrag",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "11-essen-eintrag-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 407
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "12",
+   "name": "essen-loeschen-dialog",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "12-essen-loeschen-dialog-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 407
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "14",
+   "name": "training-gefuellt",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "14-training-gefuellt-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "15",
+   "name": "training-uebungen",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "15-training-uebungen-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "16",
+   "name": "training-uebungsdetail",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "16-training-uebungsdetail-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "17",
+   "name": "training-vorlagen",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "17-training-vorlagen-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "22",
+   "name": "gewicht-gefuellt",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "22-gewicht-gefuellt-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 88.5,
+     "hoehe": 48
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "23",
+   "name": "gewicht-eintragen",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "23-gewicht-eintragen-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 411
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "24",
+   "name": "gewicht-loeschen-dialog",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "24-gewicht-loeschen-dialog-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 391
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "26",
+   "name": "einstellungen-darstellung",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "26-einstellungen-darstellung-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "27",
+   "name": "einstellungen-unten",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "27-einstellungen-unten-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "28",
+   "name": "einstellungen-sicherung-bereit",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "28-einstellungen-sicherung-bereit-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "29",
+   "name": "einstellungen-importvorschau",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "29-einstellungen-importvorschau-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "30",
+   "name": "einstellungen-importvorschau-unten",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "30-einstellungen-importvorschau-unten-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 58.1,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "31",
+   "name": "einstellungen-ersetzen-dialog",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "31-einstellungen-ersetzen-dialog-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": null,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "32",
+   "name": "training-vorlage-sheet",
+   "theme": "dunkel",
+   "seed": "S1",
+   "datei": "32-training-vorlage-sheet-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 231
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "18",
+   "name": "training-laufend",
+   "theme": "dunkel",
+   "seed": "S2",
+   "datei": "18-training-laufend-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 81.2,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": null,
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "19",
+   "name": "training-satz-sheet",
+   "theme": "dunkel",
+   "seed": "S2",
+   "datei": "19-training-satz-sheet-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 89.9,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": 17,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 305
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  },
+  {
+   "nr": "20",
+   "name": "training-satz-loeschen-dialog",
+   "theme": "dunkel",
+   "seed": "S2",
+   "datei": "20-training-satz-loeschen-dialog-dunkel.png",
+   "befunde": [],
+   "messung": {
+    "theme": "dunkel",
+    "scrollWidth": 390,
+    "inhaltScrollWidth": 390,
+    "fensterScroll": 0,
+    "kleinsteTippflaeche": {
+     "breite": 136,
+     "hoehe": 44
+    },
+    "zuKleineTippflaechen": [],
+    "kleinsteEingabeschrift": null,
+    "tabLeiste": {
+     "unten": 844,
+     "paddingUnten": "42px"
+    },
+    "titelOben": 50,
+    "sheet": {
+     "inhaltPaddingUnten": "50px",
+     "hoehe": 357
+    },
+    "gekuerzt": [],
+    "cspVerstoesse": []
+   },
+   "konsole": []
+  }
+ ]
+}

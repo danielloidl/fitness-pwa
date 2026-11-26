@@ -1,0 +1,88 @@
+{
+ "m3b-uebersicht-icons-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [
+   "Beine und Rumpf (lang benannt)"
+  ]
+ },
+ "m3b-satztabelle-kg-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "m3b-verlauf-karte-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "m3b-bestleistung-kg-hell": {
+  "theme": "hell",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "konsolenFehler-hell": [],
+ "m3b-uebersicht-icons-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": [
+   "Beine und Rumpf (lang benannt)"
+  ]
+ },
+ "m3b-satztabelle-kg-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "m3b-verlauf-karte-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "m3b-bestleistung-kg-dunkel": {
+  "theme": "dunkel",
+  "scrollWidth": 390,
+  "containerScrollWidth": 390,
+  "containerClientWidth": 390,
+  "smallTargets": [],
+  "minInputFont": null,
+  "ueberRand": [],
+  "abgeschnitten": []
+ },
+ "konsolenFehler-dunkel": []
+}

@@ -2,11 +2,12 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cx } from './cx'
 
 /**
- * Button im iOS-Stil. Mindesthöhe 44 pt (Standard) bzw. 50 pt (groß).
- * Nutzung: <Button onClick={…}>Speichern</Button>
- *          <Button variant="destructive" size="large" fullWidth>Löschen</Button>
+ * Pill-Button (Spec §6.7). 44 px (regular) bzw. 52 px (large).
+ * primary: Hauptaktion · soft: getönt · gray: neutral · text: ohne Fläche · destructive: roter Text.
+ * `secondary` ist der bisherige Name für soft.
+ * Nutzung: <Button onClick={…}>Speichern</Button>  ·  <Button variant="soft" size="large" fullWidth>Aus Vorlage</Button>
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'destructive'
+export type ButtonVariant = 'primary' | 'soft' | 'secondary' | 'gray' | 'text' | 'destructive'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
@@ -15,10 +16,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
 }
 
+const soft = 'bg-accent-soft text-on-accent-soft'
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent-fill text-on-accent font-semibold',
-  secondary: 'bg-card text-accent font-semibold shadow-card',
-  destructive: 'bg-card text-danger font-semibold shadow-card',
+  primary: 'bg-accent-fill text-on-accent',
+  soft,
+  secondary: soft,
+  gray: 'bg-card-2 text-label',
+  text: 'text-accent',
+  destructive: 'text-danger',
 }
 
 export function Button({
@@ -34,8 +39,9 @@ export function Button({
     <button
       type={type}
       className={cx(
-        'pressable inline-flex items-center justify-center gap-2 rounded-card px-4 text-body disabled:opacity-40 disabled:pointer-events-none',
-        size === 'large' ? 'min-h-[50px]' : 'min-h-11',
+        'pressable inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-pill px-5 text-headline disabled:pointer-events-none disabled:opacity-40',
+        // min-h-11 bleibt immer; die große Variante erreicht 52 px über den Innenabstand (22 px Zeile + 2 × 15 px)
+        size === 'large' && 'py-[15px]',
         fullWidth && 'w-full',
         variants[variant],
         className,

@@ -1,12 +1,52 @@
 # CSP-Konsolenprotokoll
 
-Erzeugt mit `scripts/csp-check.mjs` (Edge/Chromium headless über CDP, ein Browser, 390×844, Produktivbuild per `vite preview`). Stand 2026-11-25. **Aussage: 0 Verstöße im Edge/Chromium-Headless-Lauf**; Safari/iPhone, echter Browser-Download und echtes Teilen sind damit nicht belegt (Blob nur „erzeugt“, `navigator.share` nur als Stub). Die Richtlinie steht in `docs/csp.md`.
+## Lauf vom 2026-11-26 auf dem Endstand der Welle 7
 
-Gezählt werden `securitypolicyviolation`-Ereignisse im Seitenkontext (Listener wird bei jeder Navigation neu installiert, meldet sofort per Konsole, eindeutige id je Verstoß) sowie Konsolen-/Log-Meldungen mit "Refused to"/"violates the following Content Security Policy" der Seite und des Service-Worker-Ziels. Alle Konsolenfehler und Skriptfehler werden zusätzlich als "Hinweis" aufgelistet (keine vorhanden). Die Positivkontrollen erzeugen absichtlich Verstöße (Bild und fetch auf `https://example.org/__control__/…`) im jeweiligen Zustand und müssen im selben Schritt über Listener und Konsole erkannt werden; sie zählen nicht zur Summe.
+- **Stand:** App-Code `705328b`, Prüfskript aus `656eda5` (Branch `orch/fitness-pwa-A3`; gegenüber `705328b` nur zwei verschärfte Dialogprüfungen).
+- **Umgebung:** Edge headless über CDP, 390×844, Produktivbuild per `vite preview`, Git-Bash unter Windows.
+- **Befehle** (`OUT` zeigte in die Ablage der Sitzung, die Vorschau-Server wurden direkt über `node node_modules/vite/bin/vite.js preview` gestartet; root ohne, base mit vorgegebenem Port):
 
-Die Zeilen "Ziele" mit chrome-extension:… sind Hintergrundseiten des Browserprofils und nicht Teil der App.
+```
+npm run build
+npx vite preview --port 4573 --strictPort
+node scripts/csp-check.mjs http://localhost:4573/ root
+MSYS_NO_PATHCONV=1 BASE_PATH=/fitness-pwa/ npx vite build --outDir <Ablage>/dist-base --emptyOutDir
+MSYS_NO_PATHCONV=1 BASE_PATH=/fitness-pwa/ npx vite preview --outDir <Ablage>/dist-base --port 4574 --strictPort
+MSYS_NO_PATHCONV=1 CDP_PORT=9342 node scripts/csp-check.mjs http://localhost:4574/fitness-pwa/ base
+```
 
-# CSP-Lauf root (http://localhost:4573/)
+### Ergebnis
+
+| Variante | CSP-Verstöße | Positivkontrollen | Prüfungen | Browser-Rest | Exit |
+|---|---|---|---|---|---|
+| Stamm | 0 | 5 von 5 erkannt | 40 von 40 erfüllt | keiner | 0 |
+| `/fitness-pwa/` | 0 | 5 von 5 erkannt | 40 von 40 erfüllt | keiner | 0 |
+
+„Keiner“ wurde nach jedem Lauf auch von außen gezählt (Edge-Prozesse mit Profil `csp-profile-*`: 0).
+
+### Gegenproben (absichtlich fehlerhafte Kopien außerhalb des Repos bzw. gestellte Lage)
+
+Mit dem Stand `656eda5` neu gemessen ist nur die erste Zeile. Die übrigen stammen vom Lauf davor (Skript `96336e1`); seither sind im Skript nur die zwei Dialogprüfungen geändert.
+
+| Gegenprobe | Erwartet und gemessen |
+|---|---|
+| Nur ein Sheet offen statt Bestätigungsdialog (Schritt 3: „Satz löschen“ nicht geklickt; Schritt 10: ein Element mit `role="dialog"` statt „Aktuelle Daten ersetzen“) | Exit 1, „ConfirmDialog offen“ und „Bestätigungsdialog offen“ fehlgeschlagen (als Folge auch „Import abgeschlossen“) |
+| Falsche Bedienung (Klick auf „Gibt es nicht“ statt „Ziel festlegen“) | Exit 1, „Sheet Tagesziel offen“ fehlgeschlagen, kein Rest |
+| Absichtlicher Verstoß ohne Kontroll-Kennung (`fetch` auf Fremdhost) | Exit 1, Verstoß in Schritt 7 gemeldet (3 Meldungen), kein Rest |
+| Abbruch nach dem Browserstart (Ausnahme im Aufbau) | Exit 2, „Browser beendet: kein Rest“, von außen 0 |
+| `CDP_PORT` belegt | Exit 2 vor dem Browserstart, kein neuer Profilordner |
+| Aufräumen sabotiert | Exit 1, Bericht nennt die übrigen Browser-Prozesse (danach von Hand beendet) |
+| Fremder Browser auf dem Port, Vorab-Prüfung ausgebaut | Exit 2 „antwortet ein fremder Browser“, der fremde Browser lief weiter |
+
+Nicht geprüft: Strg+C (abgefangen per SIGINT-Handler), andere Betriebssysteme als Windows. Nicht belegt: Safari/iPhone, echter Browser-Download, echtes Teilen (Blob nur „erzeugt“, `navigator.share` nur als Stub).
+
+## Zählweise
+
+Gezählt werden `securitypolicyviolation`-Ereignisse im Seitenkontext (Listener wird bei jeder Navigation neu installiert, meldet sofort per Konsole, eindeutige id je Verstoß) sowie Konsolen-/Log-Meldungen mit "Refused to"/"violates the following Content Security Policy" der Seite und des Service-Worker-Ziels. Alle Konsolenfehler und Skriptfehler werden zusätzlich als "Hinweis" aufgelistet (in den Läufen unten keine). Die Positivkontrollen erzeugen absichtlich Verstöße (Bild und fetch auf `https://example.org/__control__/…`) im jeweiligen Zustand und müssen im selben Schritt über Listener und Konsole erkannt werden; sie zählen nicht zur Summe.
+
+In den Berichten unten sind die browsereigenen Ziele (Erweiterungen, Downloads) der Lesbarkeit wegen weggelassen.
+
+## CSP-Lauf root (http://localhost:4573/)
 
 Gesamt: 0 Verstöße
 
@@ -17,13 +57,13 @@ Gesamt: 0 Verstöße
 | 3 Training: Liste, Training starten, Übung/Satz-Sheet, Satz löschen (ConfirmDialog) | 0 | ✓ Verlauf sichtbar<br>✓ Sheet "Übung hinzufügen" offen<br>✓ Satz gespeichert<br>✓ ConfirmDialog offen |
 | 4 Training: Übungen, Übungsverlauf mit Diagramm, Vorlagen-Sheet | 0 | ✓ Diagramm (svg) gerendert<br>✓ Sheet Vorlage offen |
 | 5 Essen: Tag, Sheet, Lebensmittelsuche mit dynamischem Katalog-Chunk, Eintrag speichern | 0 | ✓ Tagesansicht<br>✓ Sheet offen<br>✓ Positivkontrolle "essen-sheet-offen": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Katalog-Treffer geladen<br>✓ Eintrag gespeichert (Sheet zu)<br>✓ Sheet Tagesziel offen |
-| 6 Essen: Ansicht Lebensmittel, Sheet Lebensmittel bearbeiten, Eintrag bearbeiten/löschen-Dialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen |
+| 6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Löschdialog Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen<br>✓ Löschdialog Eintrag offen |
 | 7 Gewicht: Liste, Diagramm, Sheet Gewicht eintragen | 0 | ✓ Diagramm (svg) gerendert<br>✓ Positivkontrolle "gewicht-diagramm": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Sheet offen |
 | 8 Einstellungen: Quellen-Abschnitt, Export (Blob-Download) | 0 | ✓ Datenquellen-Abschnitt<br>✓ "Sicherung bereit"<br>✓ Download-Hinweis<br>✓ Blob mit Sicherung erzeugt und als Download ausgelöst |
 | 9 Einstellungen: Export (navigator.share-Stub) | 0 | ✓ navigator.share mit 1 Datei aufgerufen |
 | 10 Einstellungen: Import (Datei wählen, Vorschau, Bestätigung) | 0 | ✓ Vorschau sichtbar<br>✓ Bestätigungsdialog offen<br>✓ Import abgeschlossen (Vorschau weg) |
-| 11 Dunkelmodus: alle vier Tabs und Diagramme | 0 | ✓ Diagramm im Dunkelmodus<br>✓ Positivkontrolle "dunkelmodus-diagramm": Verstoß erkannt (Listener 2, Konsole 3) |
-| 12 /#/demo gibt es im Produktivbuild nicht | 0 | ✓ Rückfall auf Training (Hash #/training) |
+| 11 Dunkelmodus: alle vier Tabs und Diagramme | 0 | ✓ theme-init.js hat das Theme gesetzt<br>✓ Seitenhintergrund ist dunkel<br>✓ Diagramm im Dunkelmodus<br>✓ Positivkontrolle "dunkelmodus-diagramm": Verstoß erkannt (Listener 2, Konsole 3) |
+| 12 /#/demo gibt es im Produktivbuild nicht | 0 | ✓ Rückfall auf Essen (Hash #/essen) |
 | 13 Offline-Neuladen nach Precache (Netzwerk aus) | 0 | ✓ App startet offline<br>✓ Katalogsuche offline (Chunk aus Precache)<br>✓ Positivkontrolle "offline-suchergebnis": Verstoß erkannt (Listener 2, Konsole 3) |
 
 Positivkontrollen (absichtliche Verstöße im jeweiligen Zustand, zählen nicht zur Summe): 5 Stück, alle erkannt
@@ -36,16 +76,18 @@ Positivkontrollen (absichtliche Verstöße im jeweiligen Zustand, zählen nicht 
 | dunkelmodus-diagramm | 11 Dunkelmodus: alle vier Tabs und Diagramme | 2 | 3 |
 | offline-suchergebnis | 13 Offline-Neuladen nach Precache (Netzwerk aus) | 2 | 3 |
 
-## Einzelmeldungen
+### Einzelmeldungen
 - keine
 
-## Ziele (Sitzungen)
+### Ziele (Sitzungen)
 - page
 - service_worker:http://localhost:4573/sw.js
-- other:
 
+### Browser
+- CDP-Port 60861 (vom Browser gewählt)
+- beendet, kein Prozess des Profils übrig
 
-# CSP-Lauf base (http://localhost:4574/fitness-pwa/)
+## CSP-Lauf base (http://localhost:4574/fitness-pwa/)
 
 Gesamt: 0 Verstöße
 
@@ -56,13 +98,13 @@ Gesamt: 0 Verstöße
 | 3 Training: Liste, Training starten, Übung/Satz-Sheet, Satz löschen (ConfirmDialog) | 0 | ✓ Verlauf sichtbar<br>✓ Sheet "Übung hinzufügen" offen<br>✓ Satz gespeichert<br>✓ ConfirmDialog offen |
 | 4 Training: Übungen, Übungsverlauf mit Diagramm, Vorlagen-Sheet | 0 | ✓ Diagramm (svg) gerendert<br>✓ Sheet Vorlage offen |
 | 5 Essen: Tag, Sheet, Lebensmittelsuche mit dynamischem Katalog-Chunk, Eintrag speichern | 0 | ✓ Tagesansicht<br>✓ Sheet offen<br>✓ Positivkontrolle "essen-sheet-offen": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Katalog-Treffer geladen<br>✓ Eintrag gespeichert (Sheet zu)<br>✓ Sheet Tagesziel offen |
-| 6 Essen: Ansicht Lebensmittel, Sheet Lebensmittel bearbeiten, Eintrag bearbeiten/löschen-Dialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen |
+| 6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Löschdialog Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen<br>✓ Löschdialog Eintrag offen |
 | 7 Gewicht: Liste, Diagramm, Sheet Gewicht eintragen | 0 | ✓ Diagramm (svg) gerendert<br>✓ Positivkontrolle "gewicht-diagramm": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Sheet offen |
 | 8 Einstellungen: Quellen-Abschnitt, Export (Blob-Download) | 0 | ✓ Datenquellen-Abschnitt<br>✓ "Sicherung bereit"<br>✓ Download-Hinweis<br>✓ Blob mit Sicherung erzeugt und als Download ausgelöst |
 | 9 Einstellungen: Export (navigator.share-Stub) | 0 | ✓ navigator.share mit 1 Datei aufgerufen |
 | 10 Einstellungen: Import (Datei wählen, Vorschau, Bestätigung) | 0 | ✓ Vorschau sichtbar<br>✓ Bestätigungsdialog offen<br>✓ Import abgeschlossen (Vorschau weg) |
-| 11 Dunkelmodus: alle vier Tabs und Diagramme | 0 | ✓ Diagramm im Dunkelmodus<br>✓ Positivkontrolle "dunkelmodus-diagramm": Verstoß erkannt (Listener 2, Konsole 3) |
-| 12 /#/demo gibt es im Produktivbuild nicht | 0 | ✓ Rückfall auf Training (Hash #/training) |
+| 11 Dunkelmodus: alle vier Tabs und Diagramme | 0 | ✓ theme-init.js hat das Theme gesetzt<br>✓ Seitenhintergrund ist dunkel<br>✓ Diagramm im Dunkelmodus<br>✓ Positivkontrolle "dunkelmodus-diagramm": Verstoß erkannt (Listener 2, Konsole 3) |
+| 12 /#/demo gibt es im Produktivbuild nicht | 0 | ✓ Rückfall auf Essen (Hash #/essen) |
 | 13 Offline-Neuladen nach Precache (Netzwerk aus) | 0 | ✓ App startet offline<br>✓ Katalogsuche offline (Chunk aus Precache)<br>✓ Positivkontrolle "offline-suchergebnis": Verstoß erkannt (Listener 2, Konsole 3) |
 
 Positivkontrollen (absichtliche Verstöße im jeweiligen Zustand, zählen nicht zur Summe): 5 Stück, alle erkannt
@@ -75,11 +117,13 @@ Positivkontrollen (absichtliche Verstöße im jeweiligen Zustand, zählen nicht 
 | dunkelmodus-diagramm | 11 Dunkelmodus: alle vier Tabs und Diagramme | 2 | 3 |
 | offline-suchergebnis | 13 Offline-Neuladen nach Precache (Netzwerk aus) | 2 | 3 |
 
-## Einzelmeldungen
+### Einzelmeldungen
 - keine
 
-## Ziele (Sitzungen)
+### Ziele (Sitzungen)
 - page
 - service_worker:http://localhost:4574/fitness-pwa/sw.js
-- other:
 
+### Browser
+- CDP-Port 9342 (vorgegeben, vorher frei)
+- beendet, kein Prozess des Profils übrig

@@ -146,6 +146,32 @@ describe('CSP und Build-Ausgabe', () => {
     }
   }
 
+  /** K23: theme-init.js läuft als klassisches Skript vor allem anderen, mit richtigem Basis-Pfad, und liegt offline vor. */
+  function expectThemeInit(outDir: string, doc: Document, prefix: string) {
+    const scripts = [...doc.querySelectorAll('script')]
+    const init = scripts.filter((s) => s.getAttribute('src')?.endsWith('theme-init.js'))
+    expect(init).toHaveLength(1)
+    expect(init[0]!.getAttribute('src')).toBe(`${prefix}theme-init.js`)
+    expect(init[0]!.parentElement).toBe(doc.head)
+    for (const attr of ['type', 'defer', 'async']) expect(init[0]!.hasAttribute(attr), attr).toBe(false)
+    expect(scripts[0]).toBe(init[0])
+    expect(scripts.findIndex((s) => s.type === 'module')).toBeGreaterThan(0)
+    // die Meta-Tags, die das Skript anpasst, stehen davor
+    for (const name of ['theme-color', 'color-scheme']) {
+      const meta = doc.querySelector(`meta[name="${name}"]`)!
+      expect(meta.compareDocumentPosition(init[0]!) & Node.DOCUMENT_POSITION_FOLLOWING, name).toBeTruthy()
+    }
+    expect(readFileSync(join(outDir, 'theme-init.js'), 'utf8')).toBe(readFileSync(resolve(__dirname, '../public/theme-init.js'), 'utf8'))
+    // installierte App: Startfarbe = heller Seitenhintergrund
+    const manifest = JSON.parse(readFileSync(join(outDir, 'manifest.webmanifest'), 'utf8')) as Record<string, unknown>
+    const hell = doc.querySelector('meta[name="theme-color"]')!.getAttribute('data-hell')
+    expect(hell).toBe('#F4F5F7')
+    expect(manifest.theme_color).toBe(hell)
+    expect(manifest.background_color).toBe(hell)
+    // Precache-Manifest des Service Workers (nicht nur irgendeine Erwähnung)
+    expect(readFileSync(join(outDir, 'sw.js'), 'utf8')).toMatch(/\{\s*"?url"?:\s*"theme-init\.js",\s*"?revision"?:\s*"[0-9a-f]+"\s*\}/)
+  }
+
   function expectSafeServiceWorkerAndManifest(outDir: string) {
     const sw = readFileSync(join(outDir, 'sw.js'), 'utf8')
     const workboxFiles = (sw.match(/workbox-[\w-]+/g) ?? []).map((n) => `${n}.js`)
@@ -174,12 +200,14 @@ describe('CSP und Build-Ausgabe', () => {
     const { outDir, html, doc } = await buildApp(undefined)
     expectSecureDocument(html, doc, '/')
     expectSafeServiceWorkerAndManifest(outDir)
+    expectThemeInit(outDir, doc, '/')
   })
 
   it('BASE_PATH=/fitness-pwa/: gleiche Richtlinie, alle URLs unter /fitness-pwa/', { timeout: 120_000 }, async () => {
     const { outDir, html, doc } = await buildApp('/fitness-pwa/')
     expectSecureDocument(html, doc, '/fitness-pwa/')
     expectSafeServiceWorkerAndManifest(outDir)
+    expectThemeInit(outDir, doc, '/fitness-pwa/')
   })
 
   it('Mutant: Die Prüfung der Build-Ausgabe würde ein Inline-Skript und ein fremdes Skript erkennen', () => {
