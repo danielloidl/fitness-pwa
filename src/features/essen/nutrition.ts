@@ -60,14 +60,19 @@ export function daySummary(items: FoodEntryWithFood[]): { total: Nutrition; unkn
   return { total: roundNutrition(sum), unknownCount }
 }
 
-/** Menge des zuletzt erfassten Eintrags zu einem Lebensmittel, sonst undefined. */
-export function lastAmountFor(foodId: number, entries: Pick<FoodEntry, 'foodId' | 'createdAt' | 'id' | 'amountG'>[]): number | undefined {
-  let best: Pick<FoodEntry, 'createdAt' | 'id' | 'amountG'> | undefined
+/** Der zuletzt erfasste Eintrag zu einem Lebensmittel, sonst undefined. */
+export function lastEntryFor<T extends Pick<FoodEntry, 'foodId' | 'createdAt' | 'id'>>(foodId: number, entries: T[]): T | undefined {
+  let best: T | undefined
   for (const e of entries) {
     if (e.foodId !== foodId) continue
     if (!best || e.createdAt > best.createdAt || (e.createdAt === best.createdAt && e.id > best.id)) best = e
   }
-  return best?.amountG
+  return best
+}
+
+/** Menge des zuletzt erfassten Eintrags zu einem Lebensmittel, sonst undefined. */
+export function lastAmountFor(foodId: number, entries: Pick<FoodEntry, 'foodId' | 'createdAt' | 'id' | 'amountG'>[]): number | undefined {
+  return lastEntryFor(foodId, entries)?.amountG
 }
 
 /** Groß-/Kleinschreibung egal, führende/nachfolgende Leerzeichen egal; leere Suche = alle. */

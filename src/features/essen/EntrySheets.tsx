@@ -1,12 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { addFoodEntry, deleteFoodEntry, updateFoodEntry } from '../../db'
-import { Button, ConfirmDialog, ListGroup, ListRow, Notice, NumberField, SearchIcon, Sheet, TextField, formatUnit, formatValue } from '../../ui'
+import { addFoodEntry, deleteFoodEntry, portionMatchesAmount, updateFoodEntry } from '../../db'
+import { Button, ConfirmDialog, ListGroup, ListRow, Notice, SearchIcon, Sheet, TextField, formatUnit, formatValue } from '../../ui'
 import type { Food, FoodEntry, FoodEntryWithFood } from '../../types'
-import { errorMessage, toInput, validateAmount } from './forms'
+import { errorMessage, toInput } from './forms'
 import { FoodSheet } from './FoodSheet'
 import { DEFAULT_LIMIT, FoodTakeoverError, ensureFoodFromCatalog, removeFoodIfUnused, searchFoods, searchTokens, useCatalog } from './catalog'
 import type { CatalogItem } from './catalog'
-import { entryNutrition, formatDateShortDe, lastAmountFor } from './nutrition'
+import { formatDateShortDe } from './nutrition'
+import { QuantityFields } from './QuantityFields'
+import { GRAM_KEY, amountAfterSwitch, defaultAmount, entryAmountText, portionSummary, preselectedUnit, quantityFor, unitsFor } from './units'
+import type { Unit } from './units'
 
 /** Zeitstempel in ms (als Funktion außerhalb der Komponenten, damit er nie beim Rendern ausgewertet wird). */
 function nowMs(): number {
@@ -18,15 +21,9 @@ export function per100Text(food: Pick<Food, 'kcal' | 'protein' | 'carbs' | 'fat'
   return `pro 100 g: ${formatUnit(food.kcal, 'kcal')} · E ${formatValue(food.protein)} · KH ${formatValue(food.carbs)} · F ${formatValue(food.fat)}`
 }
 
-function Preview({ food, amountText }: { food: Pick<Food, 'kcal' | 'protein' | 'carbs' | 'fat'>; amountText: string }) {
-  const r = validateAmount(amountText)
-  if ('error' in r) return null
-  const n = entryNutrition(food, r.value)
-  return (
-    <p className="mb-3 px-1 text-footnote text-label-2" data-testid="entry-preview">
-      {formatUnit(n.kcal, 'kcal')} · Eiweiß {formatUnit(n.protein, 'g')} · Kohlenhydrate {formatUnit(n.carbs, 'g')} · Fett {formatUnit(n.fat, 'g')}
-    </p>
-  )
+/** Zweite Zeile in der Such- und Zuletzt-Liste: mit Portion „1 Stück (ca. 52 g) · 81 kcal“, sonst die Werte pro 100 g. */
+function hitText(food: Parameters<typeof portionSummary>[0], foodId?: number, entries?: FoodEntry[]): string {
+  return portionSummary(food, foodId, entries) ?? per100Text(food)
 }
 
 // ---------------------------------------------------------------------------
@@ -58,6 +55,7 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
   const [query, setQuery] = useState('')
   const [selection, setSelection] = useState<Selection | null>(null)
   const [amount, setAmount] = useState('')
+  const [unitKey, setUnitKey] = useState(GRAM_KEY)
   const [error, setError] = useState<string | undefined>()
   const [problem, setProblem] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -79,24 +77,29 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
 
   const allFoods = [...foods, ...created.filter((c) => !foods.some((f) => f.id === c.id))]
   const selectedFood = selection?.kind === 'own' ? allFoods.find((f) => f.id === selection.id) : undefined
-  const selected: Pick<Food, 'name' | 'kcal' | 'protein' | 'carbs' | 'fat'> | undefined =
+  const selected: Pick<Food, 'name' | 'kcal' | 'protein' | 'carbs' | 'fat' | 'portions'> | undefined =
     selection?.kind === 'catalog' ? selection.item : selectedFood
+  const selectedId = selection?.kind === 'own' ? selection.id : undefined
+  const units = selected ? unitsFor(selected) : []
+  const unit = units.find((u) => u.key === unitKey) ?? units[0]
 
+  const startWith = (u: Unit, foodId: number | undefined) => {
+    setUnitKey(u.key)
+    setAmount(defaultAmount(u, foodId, allEntries))
+    setError(undefined)
+  }
   const chooseOwn = (food: Food) => {
     setSelection({ kind: 'own', id: food.id })
-    const last = lastAmountFor(food.id, allEntries)
-    setAmount(last !== undefined ? toInput(last) : '')
-    setError(undefined)
+    startWith(preselectedUnit(unitsFor(food), food.id, allEntries), food.id)
   }
   const chooseCatalog = (item: CatalogItem) => {
     setSelection({ kind: 'catalog', item })
-    setAmount('')
-    setError(undefined)
+    startWith(unitsFor(item)[0]!, undefined)
   }
 
   const save = async () => {
-    if (!selection || !selected || saving.current) return
-    const r = validateAmount(amount)
+    if (!selection || !unit || saving.current) return
+    const r = quantityFor(unit, amount)
     if ('error' in r) {
       setError(r.error)
       return
@@ -116,7 +119,7 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
       } else {
         foodId = selection.id
       }
-      await addFoodEntry({ date, foodId, amountG: r.value, createdAt: nowMs() })
+      await addFoodEntry({ date, foodId, ...r.value, createdAt: nowMs() })
       onSaved()
       onAdded?.(date)
       onClose()
@@ -154,7 +157,7 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
         {heading ? <h3 className="mx-4 mb-1.5 text-footnote text-label-2">{label}</h3> : null}
         <ListGroup aria-label={label}>
           {list.map((f) => (
-            <ListRow key={f.id} title={f.name} titleLines={2} subtitle={per100Text(f)} onClick={() => chooseOwn(f)} />
+            <ListRow key={f.id} title={f.name} titleLines={2} subtitle={hitText(f, f.id, allEntries)} onClick={() => chooseOwn(f)} />
           ))}
         </ListGroup>
       </div>
@@ -165,7 +168,7 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
         <h3 className="mx-4 mb-1.5 text-footnote text-label-2">{heading}</h3>
         <ListGroup aria-label={label}>
           {list.map((item, i) => (
-            <ListRow key={`${i}-${item.name}`} title={item.name} titleLines={2} subtitle={per100Text(item)} onClick={() => chooseCatalog(item)} />
+            <ListRow key={`${i}-${item.name}`} title={item.name} titleLines={2} subtitle={hitText(item)} onClick={() => chooseCatalog(item)} />
           ))}
         </ListGroup>
       </div>
@@ -182,7 +185,7 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
         </div>
       ) : null}
 
-      {selected ? (
+      {selected && unit ? (
         <form
           noValidate
           onSubmit={(e) => {
@@ -195,8 +198,21 @@ function AddEntryForm({ date, foods, allEntries, onClose, onSaved, onAdded }: Om
               <ListRow title={selected.name} subtitle={per100Text(selected)} value="Ändern" onClick={() => setSelection(null)} />
             </ListGroup>
           </div>
-          <NumberField label="Menge" unit="g" value={amount} onChange={setAmount} error={error} autoFocus placeholder="z. B. 150" />
-          <Preview food={selected} amountText={amount} />
+          <QuantityFields
+            units={units}
+            unit={unit}
+            amount={amount}
+            error={error}
+            food={selected}
+            autoFocus
+            onAmount={setAmount}
+            onUnit={(next) => {
+              if (next.key === unit.key) return
+              setUnitKey(next.key)
+              setAmount(amountAfterSwitch(unit, amount, next, defaultAmount(next, selectedId, allEntries)))
+              setError(undefined)
+            }}
+          />
           <Button type="submit" fullWidth size="large" disabled={busy}>
             Hinzufügen
           </Button>
@@ -292,14 +308,31 @@ export function EditEntrySheet({ item, onClose, onSaved }: EditEntrySheetProps) 
 
 function EditEntryForm({ item, onClose, onSaved }: { item: FoodEntryWithFood; onClose: () => void; onSaved: () => void }) {
   const { entry, food } = item
-  const [amount, setAmount] = useState(toInput(entry.amountG))
+  // Wiederherstellung aus der Portion; passt sie nicht (mehr) zur Menge, gilt die Menge in g
+  const stored = entry.portion && portionMatchesAmount(entry.amountG, entry.portion) ? entry.portion : undefined
+  const units = unitsFor(food ?? { name: '' }, stored)
+  const initialKey = stored ? stored.label.trim().toLowerCase() : GRAM_KEY
+  const initialAmount = toInput(stored ? stored.count : entry.amountG)
+  const [unitKey, setUnitKey] = useState(initialKey)
+  const [amount, setAmount] = useState(initialAmount)
+  const unit = units.find((u) => u.key === unitKey) ?? units[units.length - 1]!
+  const unchanged = unit.key === initialKey && amount === initialAmount
   const [error, setError] = useState<string | undefined>()
   const [problem, setProblem] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
 
+  const changeUnit = (next: Unit) => {
+    if (next.key === unit.key) return
+    setUnitKey(next.key)
+    setError(undefined)
+    const stored = toInput(entry.amountG)
+    // war nichts geändert, auf g exakt die gespeicherte Menge (sie kann auf ganze g gerundet sein)
+    setAmount(next.key === GRAM_KEY && unchanged ? stored : amountAfterSwitch(unit, amount, next, stored))
+  }
+
   const save = async () => {
-    const r = validateAmount(amount)
+    const r = quantityFor(unit, amount)
     if ('error' in r) {
       setError(r.error)
       return
@@ -307,7 +340,11 @@ function EditEntryForm({ item, onClose, onSaved }: { item: FoodEntryWithFood; on
     setError(undefined)
     setBusy(true)
     try {
-      const changed = await updateFoodEntry(entry.id, { amountG: r.value })
+      // Unverändert: gespeicherte Menge behalten (amountG ist maßgeblich). Bei g ausdrücklich `portion: null`.
+      const changes = unchanged
+        ? { amountG: entry.amountG, portion: stored ?? null }
+        : { amountG: r.value.amountG, portion: r.value.portion ?? null }
+      const changed = await updateFoodEntry(entry.id, changes)
       if (changed === 0) {
         setProblem('Dieser Eintrag existiert nicht mehr. Die Liste wurde aktualisiert.')
         onSaved()
@@ -353,8 +390,7 @@ function EditEntryForm({ item, onClose, onSaved }: { item: FoodEntryWithFood; on
           <ListRow title={food ? food.name : 'Unbekanntes Lebensmittel'} subtitle={food ? per100Text(food) : 'Dieses Lebensmittel gibt es nicht mehr.'} />
         </ListGroup>
       </div>
-      <NumberField label="Menge" unit="g" value={amount} onChange={setAmount} error={error} />
-      {food ? <Preview food={food} amountText={amount} /> : null}
+      <QuantityFields units={units} unit={unit} amount={amount} error={error} food={food} onAmount={setAmount} onUnit={changeUnit} />
       <Button type="submit" fullWidth size="large" disabled={busy}>
         Speichern
       </Button>
@@ -364,7 +400,7 @@ function EditEntryForm({ item, onClose, onSaved }: { item: FoodEntryWithFood; on
       <ConfirmDialog
         open={confirmDelete}
         title="Eintrag löschen?"
-        message={food ? `${food.name}, ${formatUnit(entry.amountG, 'g')}` : undefined}
+        message={food ? `${food.name}, ${entryAmountText(entry)}` : undefined}
         confirmLabel="Löschen"
         destructive
         onConfirm={() => void remove()}

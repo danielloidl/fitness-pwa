@@ -165,7 +165,7 @@ export function findProblem(table: RuleTable, rec: object, requireAll: boolean):
   return undefined
 }
 
-/** Feldübergreifende Regeln für einen vollständigen Datensatz (workouts: endedAt ≥ startedAt). */
+/** Feldübergreifende Regeln für einen vollständigen Datensatz (workouts: endedAt ≥ startedAt; foodEntries: portion passt zu amountG). */
 export function findConsistencyProblem(table: RuleTable, rec: object): Problem | undefined {
   if (table === 'workouts') {
     const started = own(rec, 'startedAt')
@@ -174,7 +174,135 @@ export function findConsistencyProblem(table: RuleTable, rec: object): Problem |
       return { field: 'endedAt', kind: 'other', value: ended, detail: `endedAt (${ended}) darf nicht vor startedAt (${started}) liegen.` }
     }
   }
+  if (table === 'foodEntries') {
+    const portion = own(rec, 'portion')
+    const amount = own(rec, 'amountG')
+    if (isPlainRecord(portion) && typeof amount === 'number') {
+      const p = portion as { grams: number; count: number }
+      if (!portionMatchesAmount(amount, p)) {
+        const rounded = Math.round(p.count * p.grams * 100) / 100
+        return {
+          field: 'portion',
+          kind: 'other',
+          value: portion,
+          detail: `passt nicht zur Menge: Anzahl × Gramm ergibt ${rounded} g, amountG ist ${amount} g.`,
+        }
+      }
+    }
+  }
   return undefined
+}
+
+// ---------------------------------------------------------------------------
+// Portionen (verschachtelte Felder foods.portions und foodEntries.portion)
+// ---------------------------------------------------------------------------
+
+/** Längster erlaubter Portionsname („Messlöffel gestrichen“ passt gut hinein; verhindert Fließtext in Auswahllisten). */
+export const MAX_PORTION_LABEL = 40
+/** Größtes Gewicht EINER Portion: 10 kg liegt weit über jeder sinnvollen Packung und fängt Tippfehler ab. */
+export const MAX_PORTION_GRAMS = 10_000
+/** Größte Anzahl in einem Eintrag (wie die größte Menge in g, die die Oberfläche annimmt). */
+export const MAX_PORTION_COUNT = 100_000
+/** So viele eigene Portionen je Lebensmittel; mehr lässt sich nicht sinnvoll auswählen. */
+export const MAX_FOOD_PORTIONS = 20
+/**
+ * Erlaubte Abweichung |amountG − count × grams| in g. 0,5 g ist der größte Fehler, der entsteht, wenn die Oberfläche
+ * amountG auf ganze Gramm rundet; für Nährwerte ist er bedeutungslos. Der Zuschlag fängt Gleitkommareste ab.
+ */
+export const PORTION_TOLERANCE_G = 0.5
+const FLOAT_SLACK = 1e-9
+
+/** Ergibt count × grams die Menge amountG (innerhalb der Toleranz)? */
+export function portionMatchesAmount(amountG: number, portion: { grams: number; count: number }): boolean {
+  // „≤“ ist bei NaN falsch, unbrauchbare Werte passen also nie
+  return Math.abs(amountG - portion.count * portion.grams) <= PORTION_TOLERANCE_G + FLOAT_SLACK
+}
+
+type Parsed = { value: unknown } | { problem: Problem }
+
+const nestedProblem = (field: string, value: unknown, detail: string): { problem: Problem } => ({
+  problem: { field, kind: 'other', value, detail },
+})
+
+/** Liest eine Portion genau einmal in eine neue Kopie; `numbers` nennt die Zahlenfelder mit ihrer Obergrenze. */
+function parsePortionObject(raw: unknown, path: string, numbers: readonly (readonly [string, number])[]): Parsed {
+  if (!isPlainRecord(raw)) return nestedProblem(path, raw, `erwartet ein Objekt, gefunden ${describeValue(raw)}.`)
+  const allowed = ['label', ...numbers.map(([n]) => n)]
+  // auch ein eigener Schlüssel "__proto__" (z. B. aus JSON) ist hier ein unbekannter Schlüssel
+  const unknownKey = Object.keys(raw).find((k) => !allowed.includes(k))
+  if (unknownKey !== undefined) return nestedProblem(`${path}.${shorten(unknownKey)}`, own(raw, unknownKey), 'ist kein bekanntes Feld.')
+  const rawLabel = own(raw, 'label')
+  const label = typeof rawLabel === 'string' ? rawLabel.trim() : ''
+  if (label === '' || label.length > MAX_PORTION_LABEL) {
+    return nestedProblem(`${path}.label`, rawLabel, `erwartet einen Text mit 1 bis ${MAX_PORTION_LABEL} Zeichen, gefunden ${describeValue(rawLabel)}.`)
+  }
+  const out: Record<string, unknown> = { label }
+  for (const [field, max] of numbers) {
+    const v = own(raw, field)
+    if (!(finite(v) && v > 0 && v <= max)) {
+      return nestedProblem(`${path}.${field}`, v, `erwartet eine Zahl größer 0 und höchstens ${max}, gefunden ${describeValue(v)}.`)
+    }
+    out[field] = v
+  }
+  return { value: out }
+}
+
+/** foods.portions: Liste ohne doppelte Namen (Groß/klein egal). Eine leere Liste ergibt `undefined` (Feld entfällt). */
+function parseFoodPortions(raw: unknown): Parsed {
+  if (!Array.isArray(raw)) return nestedProblem('portions', raw, `erwartet eine Liste, gefunden ${describeValue(raw)}.`)
+  if (raw.length > MAX_FOOD_PORTIONS) return nestedProblem('portions', raw.length, `höchstens ${MAX_FOOD_PORTIONS} Portionen.`)
+  const seen = new Set<string>()
+  const out: unknown[] = []
+  // Array.from liest auch Lücken (als undefined), die map/forEach überspringen würden
+  for (const [i, item] of Array.from(raw as unknown[]).entries()) {
+    const parsed = parsePortionObject(item, `portions[${i}]`, [['grams', MAX_PORTION_GRAMS]])
+    if ('problem' in parsed) return parsed
+    const { label } = parsed.value as { label: string }
+    const key = label.toLowerCase()
+    if (seen.has(key)) return nestedProblem(`portions[${i}].label`, label, `die Portion ${describeValue(label)} gibt es doppelt.`)
+    seen.add(key)
+    out.push(parsed.value)
+  }
+  return { value: out.length > 0 ? out : undefined }
+}
+
+const NESTED: Partial<Record<RuleTable, Record<string, (raw: unknown) => Parsed>>> = {
+  foods: { portions: parseFoodPortions },
+  foodEntries: {
+    portion: (raw) =>
+      parsePortionObject(raw, 'portion', [
+        ['grams', MAX_PORTION_GRAMS],
+        ['count', MAX_PORTION_COUNT],
+      ]),
+  },
+}
+
+/** Verschachtelte, immer optionale Felder einer Tabelle. */
+export function nestedFields(table: RuleTable): string[] {
+  return Object.keys(NESTED[table] ?? {})
+}
+
+/**
+ * Prüft die verschachtelten Felder in `copy` und ersetzt sie durch saubere Kopien. Bei Änderungen heißt `null`
+ * „Feld entfernen“. Ergibt sich „nichts“ (null, leere Liste), steht in `copy` der Schlüssel mit `undefined`:
+ * Dexie entfernt ihn beim update, für neue Datensätze streicht ihn der Aufrufer (dropUndefined).
+ */
+export function applyNested(table: RuleTable, copy: Record<string, unknown>, forChange: boolean): Problem | undefined {
+  for (const [field, parse] of Object.entries(NESTED[table] ?? {})) {
+    if (!hasOwn(copy, field)) continue
+    if (forChange && copy[field] === null) {
+      copy[field] = undefined
+      continue
+    }
+    const parsed = parse(copy[field])
+    if ('problem' in parsed) return parsed.problem
+    copy[field] = parsed.value
+  }
+  return undefined
+}
+
+export function dropUndefined(copy: Record<string, unknown>): void {
+  for (const k of Object.keys(copy)) if (copy[k] === undefined) delete copy[k]
 }
 
 /** Prüfung der Positionen einer Vorlage; liefert Pfad (z. B. "items[1].sets") und Beschreibung. */
@@ -206,9 +334,10 @@ function throwProblem(p: Problem): never {
   throw new ValidationError(p.field, p.detail)
 }
 
-/** Alle erlaubten Schlüssel einer Tabelle (ohne `id`): die Felder der Regeltabelle, bei Vorlagen zusätzlich `items`. Einzige Quelle für Import und Schreib-API. */
+/** Alle erlaubten Schlüssel einer Tabelle (ohne `id`): Regeltabelle, verschachtelte Felder, bei Vorlagen `items`. Einzige Quelle für Import und Schreib-API. */
 export function knownFields(table: RuleTable): string[] {
-  return table === 'templates' ? [...Object.keys(TABLE_RULES[table]), 'items'] : Object.keys(TABLE_RULES[table])
+  const fields = [...Object.keys(TABLE_RULES[table]), ...nestedFields(table)]
+  return table === 'templates' ? [...fields, 'items'] : fields
 }
 
 /**
@@ -248,16 +377,25 @@ export function prepareNew<T extends object>(table: RuleTable, data: T): Record<
   const p =
     findProblem(table, copy, true) ??
     (table === 'templates' ? findItemsProblem(copy['items']) : undefined) ??
+    applyNested(table, copy, false) ??
     findConsistencyProblem(table, copy)
   if (p) throwProblem(p)
+  dropUndefined(copy)
   if (table === 'templates') copy['items'] = copyItems(copy['items'] as { exerciseId: number; sets: number }[])
   return copy
 }
 
-/** Schreib-API, Änderung: nur bekannte Felder, nie undefined, geänderte Felder gegen die Regeln geprüft; liefert eine bereinigte Kopie. */
+/**
+ * Schreib-API, Änderung: nur bekannte Felder, nie undefined, geänderte Felder gegen die Regeln geprüft; liefert eine
+ * bereinigte Kopie. Verschachtelte Felder lassen sich mit `null` (portions auch mit []) entfernen: In der Kopie steht
+ * dann `undefined`, was Dexie beim update als „Schlüssel löschen“ ausführt.
+ */
 export function prepareChanges<T extends object>(table: RuleTable, changes: T): Record<string, unknown> {
   const copy = snapshotKnown(table, changes, true)
-  const p = findProblem(table, copy, false) ?? ('items' in copy ? findItemsProblem(copy['items']) : undefined)
+  const p =
+    findProblem(table, copy, false) ??
+    ('items' in copy ? findItemsProblem(copy['items']) : undefined) ??
+    applyNested(table, copy, true)
   if (p) throwProblem(p)
   if ('items' in copy) copy['items'] = copyItems(copy['items'] as { exerciseId: number; sets: number }[])
   return copy

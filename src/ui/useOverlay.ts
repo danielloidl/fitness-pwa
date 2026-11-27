@@ -60,6 +60,70 @@ function tabbables(container: HTMLElement): HTMLElement[] {
   })
 }
 
+/** Ab so viel verdecktem Platz (px) gilt die Bildschirmtastatur als offen; kleinere Abweichungen bleiben unbeachtet. */
+const KEYBOARD_MIN = 150
+
+/**
+ * Richtet ein unten angedocktes Overlay am sichtbaren Bereich aus, solange die Bildschirmtastatur offen ist (K26).
+ * iOS verkleinert dabei nur den Visual Viewport; `fixed inset-0` bleibt so hoch wie vorher und kann nach oben
+ * aus dem Bild geschoben sein (Quellen: belege-p1/k26-ursache.md). Dann folgt der Container `offsetTop`/`height`
+ * und das Panel wird höchstens so hoch wie der sichtbare Bereich. Ohne Tastatur oder ohne `visualViewport` gilt
+ * wieder allein das CSS. Gesetzt wird per CSSOM (`el.style`), das erlaubt die CSP (`style-src 'self'`).
+ */
+export function useVisibleViewport({
+  open,
+  containerRef,
+  panelRef,
+}: {
+  open: boolean
+  containerRef: RefObject<HTMLElement | null>
+  panelRef: RefObject<HTMLElement | null>
+}) {
+  useEffect(() => {
+    const container = containerRef.current
+    const panel = panelRef.current
+    const viewport = window.visualViewport
+    if (!open || !viewport || !container || !panel) return
+    let frame = 0
+    let timer = 0
+
+    const apply = () => {
+      // Bezug ist der Layout-Viewport; falls ein Browser innerHeight mit der Tastatur verkleinert, zählt das Maximum
+      const full = Math.max(document.documentElement.clientHeight, window.innerHeight)
+      // Beim Zoomen mit zwei Fingern ist der sichtbare Bereich auch kleiner: dann nichts verschieben
+      const keyboard = !(viewport.scale > 1.01) && full - viewport.height >= KEYBOARD_MIN
+      container.style.top = keyboard ? `${viewport.offsetTop}px` : ''
+      container.style.bottom = keyboard ? 'auto' : ''
+      container.style.height = keyboard ? `${viewport.height}px` : ''
+      panel.style.maxHeight = keyboard ? `${viewport.height - 8}px` : ''
+      container.toggleAttribute('data-keyboard', keyboard)
+    }
+    const cancel = () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+    // offsetTop kann beim Ereignis noch alt sein (WebKit-Bug 237851): zwei Frames später und kurz danach nachlesen.
+    // Das Setzen der Maße ändert den Visual Viewport nicht, löst also keine neuen Ereignisse aus.
+    const update = () => {
+      cancel()
+      apply()
+      frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(apply)
+      })
+      timer = window.setTimeout(apply, 300)
+    }
+
+    update()
+    viewport.addEventListener('resize', update)
+    viewport.addEventListener('scroll', update)
+    return () => {
+      viewport.removeEventListener('resize', update)
+      viewport.removeEventListener('scroll', update)
+      cancel()
+    }
+  }, [open, containerRef, panelRef])
+}
+
 export function useOverlay({
   open,
   containerRef,

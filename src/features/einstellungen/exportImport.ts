@@ -1,7 +1,13 @@
-import { TABLE_NAMES, toDateString, type TableData, type TableName } from '../../db'
+import { TABLE_NAMES, portionMatchesAmount, toDateString, type TableData, type TableName } from '../../db'
+import type { FoodEntry } from '../../types'
 import { formatValue } from '../../ui/format'
 
-/** Kennung und Version des Sicherungsformats. Unbekannte Versionen werden abgelehnt, nicht geraten. */
+/**
+ * Kennung und Version des Sicherungsformats. Unbekannte Versionen werden abgelehnt, nicht geraten.
+ * Die Portionsfelder (K30: foods.portions, foodEntries.portion) kamen ohne neue Version dazu: Sie sind optional, alte
+ * Sicherungen bleiben unverändert gültig. Eine ältere App liest neue Sicherungen weiterhin; sie verwirft dabei die
+ * unbekannten Felder, die Mengen (amountG) und damit alle Summen bleiben richtig.
+ */
 export const EXPORT_APP = 'fitness-pwa'
 export const EXPORT_VERSION = 1
 /** Größte erlaubte Sicherungsdatei beim Import (20 MB). */
@@ -68,8 +74,17 @@ export function recordCountText(n: number): string {
   return `${formatValue(n)} ${n === 1 ? 'Datensatz' : 'Datensätze'}`
 }
 
+/** Eine portion, die nicht (mehr) zu amountG passt, kommt nicht in die Sicherung (amountG ist maßgeblich). */
+function withoutStalePortion(entry: FoodEntry): FoodEntry {
+  if (!entry.portion || portionMatchesAmount(entry.amountG, entry.portion)) return entry
+  const copy = { ...entry }
+  delete copy.portion
+  return copy
+}
+
 export function buildExport(data: TableData, now: Date): ExportFile {
-  return { app: EXPORT_APP, version: EXPORT_VERSION, exportedAt: now.toISOString(), data }
+  const foodEntries = data.foodEntries.map(withoutStalePortion)
+  return { app: EXPORT_APP, version: EXPORT_VERSION, exportedAt: now.toISOString(), data: { ...data, foodEntries } }
 }
 
 export function exportFileName(now: Date): string {

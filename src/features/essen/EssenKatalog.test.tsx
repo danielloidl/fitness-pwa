@@ -49,6 +49,12 @@ async function openSheet(user: ReturnType<typeof userEvent.setup>) {
   return screen.findByRole('dialog', { name: 'Essen hinzufügen' })
 }
 
+/** Wählt die Einheit g (bei Lebensmitteln mit Portion ist sonst die Portion vorausgewählt). */
+async function chooseGrams(user: ReturnType<typeof userEvent.setup>, box: HTMLElement) {
+  await user.click(within(box).getByRole('radio', { name: 'g' }))
+  await user.clear(within(box).getByLabelText('Menge'))
+}
+
 /** Wartet, bis die Liste geladen ist (der Ladehinweis verschwindet). */
 async function ready(sheet: HTMLElement) {
   await waitFor(() => expect(within(sheet).queryByText('Lebensmittelliste wird geladen …')).not.toBeInTheDocument())
@@ -122,13 +128,13 @@ describe('Suche im Sheet', () => {
     expect(within(sheet).getByText(/Tippe einen Namen ein/)).toBeInTheDocument()
   })
 
-  it('„aepfel“ und „äpfel“ finden Äpfel und Apfel; die Zeile zeigt die Nährwerte des Datensatzes je 100 g', async () => {
+  it('„aepfel“ und „äpfel“ finden Äpfel und Apfel; die Zeile zeigt die Nährwerte je 100 g bzw. je Portion', async () => {
     const user = await renderDay()
     const sheet = await openSheet(user)
     await search(user, sheet, 'aepfel')
     const row = within(sheet).getByRole('button', { name: /Äpfel getrocknet/ })
     expect(row).toHaveTextContent('pro 100 g: 243 kcal · E 1,4 · KH 57,6 · F 1,6')
-    expect(within(sheet).getByRole('button', { name: /Apfel roh/ })).toHaveTextContent('58 kcal · E 0,3 · KH 12,4 · F 0,5')
+    expect(within(sheet).getByRole('button', { name: /Apfel roh/ })).toHaveTextContent('1 Stück (ca. 182 g) · 106 kcal') // 58 kcal × 1,82
     expect(within(sheet).queryByRole('button', { name: /Magerquark/ })).not.toBeInTheDocument()
   })
 
@@ -148,7 +154,7 @@ describe('Suche im Sheet', () => {
     const user = await renderDay()
     const sheet = await openSheet(user)
     await search(user, sheet, 'apfel')
-    const rows = within(sheet).getAllByRole('button', { name: /pro 100 g/ })
+    const rows = within(sheet).getAllByRole('list').flatMap((list) => within(list).getAllByRole('button'))
     const titles = rows.map((r) => r.textContent ?? '')
     const at = (name: string) => titles.findIndex((t) => t.includes(name))
     expect(titles.filter((t) => t.includes('Apfelmus'))).toHaveLength(1) // eigenes, kein zweites aus dem Katalog
@@ -185,13 +191,17 @@ describe('Suche im Sheet', () => {
 })
 
 describe('Katalogeintrag loggen', () => {
-  async function logFromCatalog(user: ReturnType<typeof userEvent.setup>, query: string, name: RegExp, amount: string) {
+  async function logFromCatalog(user: ReturnType<typeof userEvent.setup>, query: string, name: RegExp, amount: string, unit: 'hat Portionen' | 'nur g') {
     const kcalBefore = ringText()
     const sheet = await openSheet(user)
     await search(user, sheet, query)
     await user.click(within(sheet).getByRole('button', { name }))
     // beim zweiten Mal ist das Lebensmittel schon angelegt und die letzte Menge vorbelegt
-    await user.clear(within(sheet).getByLabelText('Menge'))
+    if (unit === 'hat Portionen') await chooseGrams(user, sheet)
+    else {
+      expect(within(sheet).queryByRole('radiogroup')).not.toBeInTheDocument()
+      await user.clear(within(sheet).getByLabelText('Menge'))
+    }
     await user.type(within(sheet).getByLabelText('Menge'), amount)
     await user.click(within(sheet).getByRole('button', { name: 'Hinzufügen' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
@@ -201,7 +211,7 @@ describe('Katalogeintrag loggen', () => {
 
   it('Treffer + Menge → Food mit den Katalogwerten und Eintrag mit richtiger Summe; Tagessumme stimmt', async () => {
     const user = await renderDay()
-    await logFromCatalog(user, 'apfelmus', /Apfelmus/, '200')
+    await logFromCatalog(user, 'apfelmus', /Apfelmus/, '200', 'nur g')
     const foods = await getAllFoods()
     expect(foods).toEqual([{ id: expect.any(Number), name: 'Apfelmus', kcal: 59, protein: 0.3, carbs: 13.5, fat: 0.2 }])
     const entries = await getAllFoodEntries()
@@ -215,14 +225,15 @@ describe('Katalogeintrag loggen', () => {
     const sheet = await openSheet(user)
     await search(user, sheet, 'apfel roh')
     await user.click(within(sheet).getByRole('button', { name: /Apfel roh/ }))
+    await chooseGrams(user, sheet)
     await user.type(within(sheet).getByLabelText('Menge'), '150')
     expect(within(sheet).getByTestId('entry-preview')).toHaveTextContent('87 kcal')
   })
 
   it('derselbe Treffer zweimal geloggt → ein Food, zwei Einträge', async () => {
     const user = await renderDay()
-    await logFromCatalog(user, 'quark', /Magerquark/, '100')
-    await logFromCatalog(user, 'quark', /Magerquark/, '50')
+    await logFromCatalog(user, 'quark', /Magerquark/, '100', 'hat Portionen')
+    await logFromCatalog(user, 'quark', /Magerquark/, '50', 'hat Portionen')
     expect(await getAllFoods()).toHaveLength(1)
     expect(await getAllFoodEntries()).toHaveLength(2)
     await waitFor(() => expect(ringText()).toBe('101 kcal gegessen, kein Ziel festgelegt')) // 150 g × 67 kcal / 100 g = 100,5
@@ -282,7 +293,7 @@ describe('Katalogeintrag loggen', () => {
 
   it('Export → Datenbank leeren → Import ergibt nach dem Loggen aus dem Katalog denselben Bestand (deep-equal)', async () => {
     const user = await renderDay()
-    await logFromCatalog(user, 'hafer', /Hafer Flocken/, '60')
+    await logFromCatalog(user, 'hafer', /Hafer Flocken/, '60', 'hat Portionen')
     const before = await getAllTableData()
     expect(before.foods).toHaveLength(1)
     expect(before.foodEntries).toHaveLength(1)

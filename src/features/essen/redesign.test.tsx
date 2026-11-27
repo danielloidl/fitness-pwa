@@ -400,6 +400,8 @@ describe('Suche-Sheet: „Zuletzt verwendet“ (K25)', () => {
     await waitFor(() => expect(within(sheet).queryByText('Lebensmittelliste wird geladen …')).not.toBeInTheDocument(), { timeout: 10_000 })
     await user.type(within(sheet).getByLabelText('Lebensmittel suchen'), 'banane')
     await user.click((await within(sheet).findAllByRole('button', { name: /^Banane roh/ }))[0]!)
+    await user.click(within(sheet).getByRole('radio', { name: 'g' }))
+    await user.clear(within(sheet).getByLabelText('Menge'))
     await user.type(within(sheet).getByLabelText('Menge'), '120')
     await user.click(within(sheet).getByRole('button', { name: 'Hinzufügen' }))
     await screen.findByRole('button', { name: /Banane roh.*120/ })

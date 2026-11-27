@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Abschluss-Screenshots (Welle 7): 32 Aufnahmen × hell/dunkel vom PRODUKTIVBUILD, mit Messwerten und Prüftabelle.
+// Abschluss-Screenshots (Welle 7, mit Portionen aus Welle 8): 35 Aufnahmen × hell/dunkel vom PRODUKTIVBUILD, mit Messwerten und Prüftabelle.
 //
 //   npm run build                       (vorher, unter der Gate-Sperre)
 //   node scripts/screenshots-w7.mjs     (startet selbst vite preview auf 4573 und EINEN Headless-Edge, beendet beide)
@@ -69,6 +69,7 @@ const SHOTS = [
     await searchTopfen(p)
     await p.waitFor(SEL('[aria-label=Lebensmittelliste] button'))
     await p.tapSelector('[aria-label=Lebensmittelliste] button')
+    await p.tap('g')
     await p.type('Menge', '150')
   }, SEL('[data-testid=entry-preview]')],
   ['09', 'essen-ziel', 'S1', 'essen', (p) => p.tap('Ziel ändern'), DIALOG('Tagesziel')],
@@ -116,6 +117,28 @@ const SHOTS = [
     await p.tap('Aktuelle Daten ersetzen …')
   }, SEL('[role=alertdialog]')],
   ['32', 'training-vorlage-sheet', 'S1', 'training', (p) => p.tap('Aus Vorlage starten'), DIALOG('Aus Vorlage starten')],
+  ['33', 'essen-menge-portion', 'S1', 'essen', async (p) => {
+    await searchTopfen(p)
+    await p.waitFor(SEL('[aria-label=Lebensmittelliste] button'))
+    await p.tapSelector('[aria-label=Lebensmittelliste] button')
+  }, ALL(SEL('[data-testid=entry-preview]'), SEL('[role=dialog] [role=radio][aria-checked=true]'), TEXT('für 1 '))],
+  ['34', 'essen-eintrag-portion', 'S1', 'essen', async (p) => {
+    await openAdd(p)
+    await p.tap('Haferflocken')
+    await p.tap('Portion (ca.')
+    await p.type('Menge', '2')
+    await p.tap('Hinzufügen')
+    await p.waitFor(TEXT('2 Portionen'))
+    await p.tap('2 Portionen')
+  }, ALL(DIALOG('Eintrag bearbeiten'), TEXT('für 2 Portionen'))],
+  ['35', 'essen-lebensmittel-portion', 'S1', 'essen', async (p) => {
+    await p.tap('Lebensmittel verwalten')
+    await p.tap('Haferflocken')
+    await p.tap('Portion hinzufügen')
+    await p.type('Name der Portion', 'Schüssel')
+    await p.type('Gewicht', '60')
+    await p.scrollTo('[role=dialog] [role=group]', 'center')
+  }, ALL(DIALOG('Lebensmittel bearbeiten'), SEL('[role=dialog] [role=group][aria-label="Portion 1"]'))],
 ].map(([nr, name, seed, route, go, ready, info]) => ({ nr, name, seed, route, go, ready, info }))
 
 // ---------------------------------------------------------------------------

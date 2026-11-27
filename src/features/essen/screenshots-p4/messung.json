@@ -1,0 +1,129 @@
+{
+ "hinzufuegen-portion-hell": {
+  "panelUnten": 844,
+  "inhaltHoehe": 500,
+  "scrollHoehe": 500,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "tastatur-hinzufuegen-hell": {
+  "panelUnten": 508,
+  "inhaltHoehe": 439,
+  "scrollHoehe": 466,
+  "speichernSofortSichtbar": false,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "hinzufuegen-gramm-hell": {
+  "panelUnten": 844,
+  "inhaltHoehe": 482,
+  "scrollHoehe": 482,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "bearbeiten-hell": {
+  "panelUnten": 844,
+  "inhaltHoehe": 526,
+  "scrollHoehe": 526,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "tastatur-bearbeiten-hell": {
+  "panelUnten": 508,
+  "inhaltHoehe": 439,
+  "scrollHoehe": 492,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "lebensmittel-portionen-hell": {
+  "panelUnten": 844,
+  "inhaltHoehe": 715,
+  "scrollHoehe": 940,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "tastatur-lebensmittel-hell": {
+  "panelUnten": 508,
+  "inhaltHoehe": 439,
+  "scrollHoehe": 906,
+  "speichernSofortSichtbar": false,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "hinzufuegen-portion-dunkel": {
+  "panelUnten": 844,
+  "inhaltHoehe": 500,
+  "scrollHoehe": 500,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "tastatur-hinzufuegen-dunkel": {
+  "panelUnten": 508,
+  "inhaltHoehe": 439,
+  "scrollHoehe": 466,
+  "speichernSofortSichtbar": false,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "hinzufuegen-gramm-dunkel": {
+  "panelUnten": 844,
+  "inhaltHoehe": 482,
+  "scrollHoehe": 482,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "bearbeiten-dunkel": {
+  "panelUnten": 844,
+  "inhaltHoehe": 526,
+  "scrollHoehe": 526,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "tastatur-bearbeiten-dunkel": {
+  "panelUnten": 508,
+  "inhaltHoehe": 439,
+  "scrollHoehe": 492,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "lebensmittel-portionen-dunkel": {
+  "panelUnten": 844,
+  "inhaltHoehe": 715,
+  "scrollHoehe": 940,
+  "speichernSofortSichtbar": true,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "tastatur-lebensmittel-dunkel": {
+  "panelUnten": 508,
+  "inhaltHoehe": 439,
+  "scrollHoehe": 906,
+  "speichernSofortSichtbar": false,
+  "speichernNachScrollenSichtbar": true,
+  "tippflaechenUnter44": [],
+  "scrollWidth": 390
+ },
+ "fehlerKonsole": []
+}

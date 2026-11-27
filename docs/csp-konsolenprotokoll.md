@@ -1,8 +1,8 @@
 # CSP-Konsolenprotokoll
 
-## Lauf vom 2026-11-26 auf dem Endstand der Welle 7
+## Lauf vom 2026-11-27 auf dem Endstand der Welle 8 (nach dem P4-Merge)
 
-- **Stand:** App-Code `705328b`, Prüfskript aus `656eda5` (Branch `orch/fitness-pwa-A3`; gegenüber `705328b` nur zwei verschärfte Dialogprüfungen).
+- **Stand:** `ed93999` (App-Code und Prüfskript wie im P4-Merge `ccde6ce`). Gegenüber dem Lauf der Welle 7 prüft das Skript zusätzlich die Portionen (`912057c`): vier Prüfungen in Schritt 5, eine in Schritt 6.
 - **Umgebung:** Edge headless über CDP, 390×844, Produktivbuild per `vite preview`, Git-Bash unter Windows.
 - **Befehle** (`OUT` zeigte in die Ablage der Sitzung, die Vorschau-Server wurden direkt über `node node_modules/vite/bin/vite.js preview` gestartet; root ohne, base mit vorgegebenem Port):
 
@@ -19,14 +19,14 @@ MSYS_NO_PATHCONV=1 CDP_PORT=9342 node scripts/csp-check.mjs http://localhost:457
 
 | Variante | CSP-Verstöße | Positivkontrollen | Prüfungen | Browser-Rest | Exit |
 |---|---|---|---|---|---|
-| Stamm | 0 | 5 von 5 erkannt | 40 von 40 erfüllt | keiner | 0 |
-| `/fitness-pwa/` | 0 | 5 von 5 erkannt | 40 von 40 erfüllt | keiner | 0 |
+| Stamm | 0 | 5 von 5 erkannt | 45 von 45 erfüllt | keiner | 0 |
+| `/fitness-pwa/` | 0 | 5 von 5 erkannt | 45 von 45 erfüllt | keiner | 0 |
 
 „Keiner“ wurde nach jedem Lauf auch von außen gezählt (Edge-Prozesse mit Profil `csp-profile-*`: 0).
 
 ### Gegenproben (absichtlich fehlerhafte Kopien außerhalb des Repos bzw. gestellte Lage)
 
-Mit dem Stand `656eda5` neu gemessen ist nur die erste Zeile. Die übrigen stammen vom Lauf davor (Skript `96336e1`); seither sind im Skript nur die zwei Dialogprüfungen geändert.
+Für diesen Lauf **nicht neu gemessen**. Die erste Zeile stammt vom Skriptstand `656eda5`, die übrigen von `96336e1`; seither sind im Skript zwei Dialogprüfungen geändert und die Portionsprüfungen ergänzt.
 
 | Gegenprobe | Erwartet und gemessen |
 |---|---|
@@ -56,8 +56,8 @@ Gesamt: 0 Verstöße
 | 2 Testdaten anlegen (IndexedDB, wie Import/Seed) | 0 | ✓ Seed |
 | 3 Training: Liste, Training starten, Übung/Satz-Sheet, Satz löschen (ConfirmDialog) | 0 | ✓ Verlauf sichtbar<br>✓ Sheet "Übung hinzufügen" offen<br>✓ Satz gespeichert<br>✓ ConfirmDialog offen |
 | 4 Training: Übungen, Übungsverlauf mit Diagramm, Vorlagen-Sheet | 0 | ✓ Diagramm (svg) gerendert<br>✓ Sheet Vorlage offen |
-| 5 Essen: Tag, Sheet, Lebensmittelsuche mit dynamischem Katalog-Chunk, Eintrag speichern | 0 | ✓ Tagesansicht<br>✓ Sheet offen<br>✓ Positivkontrolle "essen-sheet-offen": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Katalog-Treffer geladen<br>✓ Eintrag gespeichert (Sheet zu)<br>✓ Sheet Tagesziel offen |
-| 6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Löschdialog Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen<br>✓ Löschdialog Eintrag offen |
+| 5 Essen: Tag, Sheet, Lebensmittelsuche mit dynamischem Katalog-Chunk, Eintrag speichern | 0 | ✓ Tagesansicht<br>✓ Sheet offen<br>✓ Positivkontrolle "essen-sheet-offen": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Katalog-Treffer geladen<br>✓ Einheiten zur Auswahl (Portion und g)<br>✓ Vorschau für die Portionen<br>✓ Eintrag gespeichert (Sheet zu)<br>✓ Tagesliste nennt die Portion<br>✓ Bearbeiten stellt die Portion wieder her<br>✓ Sheet Tagesziel offen |
+| 6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Zeile für eigene Portion<br>✓ Löschdialog Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen<br>✓ Löschdialog Eintrag offen |
 | 7 Gewicht: Liste, Diagramm, Sheet Gewicht eintragen | 0 | ✓ Diagramm (svg) gerendert<br>✓ Positivkontrolle "gewicht-diagramm": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Sheet offen |
 | 8 Einstellungen: Quellen-Abschnitt, Export (Blob-Download) | 0 | ✓ Datenquellen-Abschnitt<br>✓ "Sicherung bereit"<br>✓ Download-Hinweis<br>✓ Blob mit Sicherung erzeugt und als Download ausgelöst |
 | 9 Einstellungen: Export (navigator.share-Stub) | 0 | ✓ navigator.share mit 1 Datei aufgerufen |
@@ -84,7 +84,7 @@ Positivkontrollen (absichtliche Verstöße im jeweiligen Zustand, zählen nicht 
 - service_worker:http://localhost:4573/sw.js
 
 ### Browser
-- CDP-Port 60861 (vom Browser gewählt)
+- CDP-Port 51162 (vom Browser gewählt)
 - beendet, kein Prozess des Profils übrig
 
 ## CSP-Lauf base (http://localhost:4574/fitness-pwa/)
@@ -97,8 +97,8 @@ Gesamt: 0 Verstöße
 | 2 Testdaten anlegen (IndexedDB, wie Import/Seed) | 0 | ✓ Seed |
 | 3 Training: Liste, Training starten, Übung/Satz-Sheet, Satz löschen (ConfirmDialog) | 0 | ✓ Verlauf sichtbar<br>✓ Sheet "Übung hinzufügen" offen<br>✓ Satz gespeichert<br>✓ ConfirmDialog offen |
 | 4 Training: Übungen, Übungsverlauf mit Diagramm, Vorlagen-Sheet | 0 | ✓ Diagramm (svg) gerendert<br>✓ Sheet Vorlage offen |
-| 5 Essen: Tag, Sheet, Lebensmittelsuche mit dynamischem Katalog-Chunk, Eintrag speichern | 0 | ✓ Tagesansicht<br>✓ Sheet offen<br>✓ Positivkontrolle "essen-sheet-offen": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Katalog-Treffer geladen<br>✓ Eintrag gespeichert (Sheet zu)<br>✓ Sheet Tagesziel offen |
-| 6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Löschdialog Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen<br>✓ Löschdialog Eintrag offen |
+| 5 Essen: Tag, Sheet, Lebensmittelsuche mit dynamischem Katalog-Chunk, Eintrag speichern | 0 | ✓ Tagesansicht<br>✓ Sheet offen<br>✓ Positivkontrolle "essen-sheet-offen": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Katalog-Treffer geladen<br>✓ Einheiten zur Auswahl (Portion und g)<br>✓ Vorschau für die Portionen<br>✓ Eintrag gespeichert (Sheet zu)<br>✓ Tagesliste nennt die Portion<br>✓ Bearbeiten stellt die Portion wieder her<br>✓ Sheet Tagesziel offen |
+| 6 Essen: Lebensmittel verwalten, Sheet Lebensmittel und Eintrag, je mit Löschdialog | 0 | ✓ Sheet Lebensmittel offen<br>✓ Zeile für eigene Portion<br>✓ Löschdialog Lebensmittel offen<br>✓ Sheet Eintrag bearbeiten offen<br>✓ Löschdialog Eintrag offen |
 | 7 Gewicht: Liste, Diagramm, Sheet Gewicht eintragen | 0 | ✓ Diagramm (svg) gerendert<br>✓ Positivkontrolle "gewicht-diagramm": Verstoß erkannt (Listener 2, Konsole 3)<br>✓ Sheet offen |
 | 8 Einstellungen: Quellen-Abschnitt, Export (Blob-Download) | 0 | ✓ Datenquellen-Abschnitt<br>✓ "Sicherung bereit"<br>✓ Download-Hinweis<br>✓ Blob mit Sicherung erzeugt und als Download ausgelöst |
 | 9 Einstellungen: Export (navigator.share-Stub) | 0 | ✓ navigator.share mit 1 Datei aufgerufen |

@@ -1,0 +1,1251 @@
+{
+ "zuletzt-unverschoben-hell-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-unverschoben-hell-vorher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 3,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-unverschoben-hell-nachher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 8,
+   "unten": 508,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 34,
+   "unten": 60,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 131,
+   "unten": 175,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 213,
+   "unten": 291,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 4,
+  "treffer": 10,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 0px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-unverschoben-hell-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-verschoben-hell-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-verschoben-hell-vorher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": false
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": false
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": false
+  },
+  "trefferGanzSichtbar": 8,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-verschoben-hell-nachher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 344,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 370,
+   "unten": 396,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 467,
+   "unten": 511,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 549,
+   "unten": 627,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 4,
+  "treffer": 10,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 336px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-verschoben-hell-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-unverschoben-hell-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-unverschoben-hell-vorher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": false
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": false
+  },
+  "trefferGanzSichtbar": 0,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-unverschoben-hell-nachher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 61,
+   "unten": 508,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 87,
+   "unten": 113,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 184,
+   "unten": 228,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 266,
+   "unten": 344,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 0px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-unverschoben-hell-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-verschoben-hell-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-verschoben-hell-vorher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-verschoben-hell-nachher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 397,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 423,
+   "unten": 449,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 520,
+   "unten": 564,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 602,
+   "unten": 680,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 336px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "ein-treffer-verschoben-hell-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "hell"
+ },
+ "zuletzt-unverschoben-dunkel-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-unverschoben-dunkel-vorher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 3,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-unverschoben-dunkel-nachher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 8,
+   "unten": 508,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 34,
+   "unten": 60,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 131,
+   "unten": 175,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 213,
+   "unten": 291,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 4,
+  "treffer": 10,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 0px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-unverschoben-dunkel-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-verschoben-dunkel-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-verschoben-dunkel-vorher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": false
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": false
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": false
+  },
+  "trefferGanzSichtbar": 8,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-verschoben-dunkel-nachher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 344,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 370,
+   "unten": 396,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 467,
+   "unten": 511,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 549,
+   "unten": 627,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 4,
+  "treffer": 10,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 336px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "zuletzt-verschoben-dunkel-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 68,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 94,
+   "unten": 120,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 191,
+   "unten": 235,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 273,
+   "unten": 351,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 9,
+  "treffer": 10,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-unverschoben-dunkel-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-unverschoben-dunkel-vorher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": false
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": false
+  },
+  "trefferGanzSichtbar": 0,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-unverschoben-dunkel-nachher": {
+  "sichtbarerBereich": [
+   0,
+   508
+  ],
+  "panel": {
+   "oben": 61,
+   "unten": 508,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 87,
+   "unten": 113,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 184,
+   "unten": 228,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 266,
+   "unten": 344,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 0px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-unverschoben-dunkel-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-verschoben-dunkel-ohne-tastatur": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-verschoben-dunkel-vorher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-verschoben-dunkel-nachher": {
+  "sichtbarerBereich": [
+   336,
+   844
+  ],
+  "panel": {
+   "oben": 397,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 423,
+   "unten": 449,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 520,
+   "unten": 564,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 602,
+   "unten": 680,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "500px",
+  "innenAbstandUnten": "16px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": false
+  },
+  "containerStyle": "top: 336px; bottom: auto; height: 508px;",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "ein-treffer-verschoben-dunkel-wieder-zu": {
+  "sichtbarerBereich": [
+   0,
+   844
+  ],
+  "panel": {
+   "oben": 363,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "titel": {
+   "oben": 389,
+   "unten": 415,
+   "sichtbar": true
+  },
+  "suchfeld": {
+   "oben": 486,
+   "unten": 530,
+   "sichtbar": true
+  },
+  "ersterTreffer": {
+   "oben": 568,
+   "unten": 646,
+   "sichtbar": true
+  },
+  "trefferGanzSichtbar": 2,
+  "treffer": 2,
+  "panelMaxHeight": "776.48px",
+  "innenAbstandUnten": "50px",
+  "backdrop": {
+   "oben": 0,
+   "unten": 844,
+   "sichtbar": true
+  },
+  "containerStyle": "",
+  "scrollWidth": 390,
+  "innerHeight": 844,
+  "theme": "dunkel"
+ },
+ "fehlerKonsole": []
+}

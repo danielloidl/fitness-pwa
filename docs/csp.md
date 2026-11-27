@@ -78,15 +78,15 @@ Vor jedem Release (Deploy nach GitHub Pages):
 
 ## Messprotokoll
 
-Vollständig in `docs/csp-konsolenprotokoll.md` (Stand 2026-11-26, App-Code `705328b`, Edge/Chromium headless, ein Browser). Ergebnis beider Läufe (Stamm und `/fitness-pwa/`): **0 Verstöße im Edge/Chromium-Headless-Lauf**, keine Konsolenfehler, 40 von 40 Prüfungen in 13 Schritten erfüllt, Exit-Code 0, kein Browser-Prozess übrig. Nicht belegt sind Safari/iPhone, der echte Browser-Download und das echte Teilen (siehe Grenzen).
+Vollständig in `docs/csp-konsolenprotokoll.md` (Stand 2026-11-27, Commit `ed93999`, Endstand nach dem P4-Merge, Edge/Chromium headless, ein Browser). Ergebnis beider Läufe (Stamm und `/fitness-pwa/`): **0 Verstöße im Edge/Chromium-Headless-Lauf**, keine Konsolenfehler, 45 von 45 Prüfungen in 13 Schritten erfüllt, Exit-Code 0, kein Browser-Prozess übrig. Nicht belegt sind Safari/iPhone, der echte Browser-Download und das echte Teilen (siehe Grenzen).
 
 | Funktion | Verstöße (Stamm / Unterpfad) |
 |---|---|
 | Start, Service-Worker-Registrierung und -Aktivierung, Kontrolle der Seite | 0 / 0 |
 | Training: Verlauf, starten, Übung wählen, Satz speichern, Satz-Sheet, ConfirmDialog | 0 / 0 |
 | Training: Übungsliste, Übungsdetail mit Diagramm, Vorlagen-Sheet | 0 / 0 |
-| Essen: Tagesansicht, Sheet, Lebensmittelsuche (dynamisches Laden des Katalog-Chunks), Eintrag speichern, Tagesziel-Sheet | 0 / 0 |
-| Essen: „Lebensmittel verwalten“, Lebensmittel- und Eintrag-Sheet, je mit Löschdialog | 0 / 0 |
+| Essen: Tagesansicht, Sheet, Lebensmittelsuche (dynamisches Laden des Katalog-Chunks), Einheit wählen (Portion oder g) mit Vorschau, Eintrag speichern, Portion in der Tagesliste und beim Bearbeiten, Tagesziel-Sheet | 0 / 0 |
+| Essen: „Lebensmittel verwalten“, Lebensmittel-Sheet (mit Zeile für eigene Portion) und Eintrag-Sheet, je mit Löschdialog | 0 / 0 |
 | Gewicht: Liste, Diagramm, Sheet | 0 / 0 |
 | Einstellungen: Datenquellen-Abschnitt, Export (Blob erzeugt; Download-Hinweis der App sichtbar) | 0 / 0 |
 | Einstellungen: Export mit `navigator.share`-Stub (nur Stub, kein echtes Teilen) | 0 / 0 |

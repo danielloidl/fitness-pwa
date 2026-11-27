@@ -1,6 +1,14 @@
-import { FoodInUseError, InvalidDateError, ReferenceNotFoundError, ValidationError } from '../../db'
+import {
+  FoodInUseError,
+  InvalidDateError,
+  MAX_FOOD_PORTIONS,
+  MAX_PORTION_GRAMS,
+  MAX_PORTION_LABEL,
+  ReferenceNotFoundError,
+  ValidationError,
+} from '../../db'
 import { parseDecimal } from '../../ui'
-import type { DailyGoal, Food } from '../../types'
+import type { DailyGoal, Food, Portion } from '../../types'
 
 /** Obergrenzen der Plausibilitätsprüfung. */
 export const MAX_AMOUNT_G = 100_000
@@ -23,8 +31,8 @@ export interface FoodFields {
 
 export type FoodErrors = Partial<Record<keyof FoodFields, string>>
 
-/** Prüft die Eingaben für ein Lebensmittel. kcal ist Pflicht; leere Makros zählen als 0. */
-export function validateFood(f: FoodFields): { errors: FoodErrors } | { value: Omit<Food, 'id'> } {
+/** Prüft die Eingaben für ein Lebensmittel (ohne Portionen). kcal ist Pflicht; leere Makros zählen als 0. */
+export function validateFood(f: FoodFields): { errors: FoodErrors } | { value: Omit<Food, 'id' | 'portions'> } {
   const errors: FoodErrors = {}
   const name = f.name.trim()
   if (name === '') errors.name = 'Bitte einen Namen eingeben.'
@@ -57,6 +65,41 @@ export function validateAmount(s: string): { error: string } | { value: number }
   if (n === null || n <= 0) return { error: 'Bitte eine Menge größer 0 eingeben.' }
   if (n > MAX_AMOUNT_G) return { error: 'Die Menge darf höchstens 100.000 g betragen.' }
   return { value: n }
+}
+
+export interface PortionFields {
+  label: string
+  grams: string
+}
+
+export type PortionErrors = Partial<Record<keyof PortionFields, string>>
+
+/**
+ * Eigene Portionen eines Lebensmittels (gleiche Grenzen wie die Datenschicht, dazu „g“ gesperrt). Ganz leere Zeilen
+ * zählen nicht. `errors` hat dieselbe Reihenfolge wie die Eingabe.
+ */
+export function validatePortions(rows: PortionFields[]): { errors: PortionErrors[]; message?: string } | { value: Portion[] } {
+  const seen = new Set<string>()
+  const value: Portion[] = []
+  const errors = rows.map((row): PortionErrors => {
+    const label = row.label.trim()
+    if (label === '' && row.grams.trim() === '') return {}
+    const out: PortionErrors = {}
+    const key = label.toLowerCase()
+    if (label === '') out.label = 'Bitte einen Namen eingeben.'
+    else if (label.length > MAX_PORTION_LABEL) out.label = `Der Name darf höchstens ${MAX_PORTION_LABEL} Zeichen haben.`
+    else if (key === 'g' || key === 'gramm') out.label = 'Gramm ist immer wählbar. Bitte einen anderen Namen eingeben.'
+    else if (seen.has(key)) out.label = 'Diese Portion gibt es schon.'
+    seen.add(key)
+    const grams = parseDecimal(row.grams)
+    if (grams === null || grams <= 0) out.grams = 'Bitte eine Zahl größer 0 eingeben.'
+    else if (grams > MAX_PORTION_GRAMS) out.grams = 'Eine Portion darf höchstens 10.000 g wiegen.'
+    if (!out.label && !out.grams) value.push({ label, grams: grams as number })
+    return out
+  })
+  if (errors.some((e) => e.label || e.grams)) return { errors }
+  if (value.length > MAX_FOOD_PORTIONS) return { errors, message: `Höchstens ${MAX_FOOD_PORTIONS} Portionen.` }
+  return { value }
 }
 
 export interface GoalFields {

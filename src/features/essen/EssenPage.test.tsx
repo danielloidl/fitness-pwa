@@ -71,6 +71,11 @@ const GESTERN = 'Mittwoch, 11. November'
 const MORGEN = 'Freitag, 13. November'
 
 const dialog = (name: string) => screen.getByRole('dialog', { name })
+/** Wählt die Einheit g (bei Lebensmitteln mit Portion ist sonst die Portion vorausgewählt) und leert das Mengenfeld. */
+async function chooseGrams(user: ReturnType<typeof userEvent.setup>, box: HTMLElement) {
+  await user.click(within(box).getByRole('radio', { name: 'g' }))
+  await user.clear(within(box).getByLabelText('Menge'))
+}
 const noDialog = () => waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 
 describe('K10 Lebensmittelliste', () => {
@@ -194,8 +199,9 @@ describe('K11 Essen loggen', () => {
     await user.click(screen.getByRole('button', { name: 'Essen hinzufügen' }))
     const sheet = dialog('Essen hinzufügen')
     await user.click(within(sheet).getByRole('button', { name: /Haferflocken/ }))
+    await chooseGrams(user, sheet)
     await user.type(within(sheet).getByLabelText('Menge'), '150')
-    expect(within(sheet).getByTestId('entry-preview')).toHaveTextContent('558 kcal · Eiweiß 20,3 g · Kohlenhydrate 88,1 g · Fett 10,5 g')
+    expect(within(sheet).getByTestId('entry-preview')).toHaveTextContent('558 kcalEiweiß 20,3 g · Kohlenhydrate 88,1 g · Fett 10,5 g')
     await user.click(within(sheet).getByRole('button', { name: 'Hinzufügen' }))
     await noDialog()
 
@@ -222,8 +228,8 @@ describe('K11 Essen loggen', () => {
     const user = await renderDay()
     await user.click(await screen.findByRole('button', { name: 'Essen hinzufügen' }))
     const sheet = dialog('Essen hinzufügen')
-    const order = within(sheet)
-      .getAllByRole('button', { name: /pro 100 g/ })
+    const order = ['Zuletzt verwendet', 'Meine Lebensmittel']
+      .flatMap((name) => within(within(sheet).getByRole('list', { name })).getAllByRole('button'))
       .map((b) => b.textContent?.match(/^(Apfel|Banane|Mehl|Zucker)/)?.[1])
     // K25 (M2): die App sortiert nach Häufigkeit mit Altersgewicht (orderFoodsByUsage) statt nur nach letzter Benutzung.
     // Zucker (2 Einträge) steht deshalb vor Banane (1 Eintrag, 100 ms neuer).
@@ -254,6 +260,7 @@ describe('K11 Essen loggen', () => {
     await user.click(await screen.findByRole('button', { name: 'Essen hinzufügen' }))
     const sheet = dialog('Essen hinzufügen')
     await user.click(within(sheet).getByRole('button', { name: /Haferflocken/ }))
+    await chooseGrams(user, sheet)
     await user.click(within(sheet).getByRole('button', { name: 'Hinzufügen' }))
     expect(within(sheet).getByText('Bitte eine Menge größer 0 eingeben.')).toBeInTheDocument()
     await user.type(within(sheet).getByLabelText('Menge'), '0')
@@ -277,6 +284,7 @@ describe('K11 Essen loggen', () => {
     // zurück im Sheet, Reis ist schon gewählt
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Neues Lebensmittel' })).not.toBeInTheDocument())
     const add = dialog('Essen hinzufügen')
+    await chooseGrams(user, add)
     await user.type(within(add).getByLabelText('Menge'), '200')
     await user.click(within(add).getByRole('button', { name: 'Hinzufügen' }))
     await noDialog()
@@ -371,6 +379,7 @@ describe('Nacharbeit E: Lebensmittel im Add-Sheet und Obergrenzen', () => {
     await user.click(await screen.findByRole('button', { name: 'Essen hinzufügen' }))
     await user.click(within(dialog('Essen hinzufügen')).getByText('Haferflocken'))
     const add = dialog('Essen hinzufügen')
+    await chooseGrams(user, add)
     const amount = within(add).getByLabelText('Menge')
     await user.type(amount, '100000,1')
     await user.click(within(add).getByRole('button', { name: 'Hinzufügen' }))
@@ -838,6 +847,7 @@ describe('Tageswechsel bei offenen Fenstern (W3)', () => {
     const user = await renderDay()
     await user.click(screen.getByRole('button', { name: 'Essen hinzufügen' }))
     await user.click(await screen.findByRole('button', { name: /Haferflocken/ }))
+    await chooseGrams(user, dialog('Essen hinzufügen'))
     await user.type(within(dialog('Essen hinzufügen')).getByLabelText('Menge'), '80')
 
     vi.setSystemTime(new Date(2026, 10, 13, 0, 5, 0))
@@ -990,6 +1000,7 @@ describe('Navigation vom Ziel-Tag aus und Ladefehler beim Tageswechsel (H7b-Nach
     const user = await renderDay()
     await user.click(screen.getByRole('button', { name: 'Essen hinzufügen' }))
     await user.click(await screen.findByRole('button', { name: /Haferflocken/ }))
+    await chooseGrams(user, dialog('Essen hinzufügen'))
     await user.type(within(dialog('Essen hinzufügen')).getByLabelText('Menge'), '80')
 
     const spy = vi.spyOn(db.foods, 'bulkGet').mockRejectedValue(new Error('kaputt'))

@@ -1,4 +1,4 @@
-import type { Food, NewRecord } from '../types'
+import type { Food, NewRecord, Portion } from '../types'
 import { db } from './db'
 import { FoodInUseError } from './errors'
 import { addWithIdLimit } from './ids'
@@ -9,8 +9,11 @@ export async function addFood(data: NewRecord<Food>): Promise<number> {
   return addWithIdLimit(db.foods, prepareNew('foods', data))
 }
 
-export async function updateFood(id: number, changes: Partial<NewRecord<Food>>): Promise<number> {
-  return db.foods.update(id, prepareChanges('foods', changes))
+/** Änderungen an einem Lebensmittel; `portions: null` (oder `[]`) entfernt die eigenen Portionen. */
+export type FoodChanges = Partial<Omit<NewRecord<Food>, 'portions'>> & { portions?: Portion[] | null }
+
+export async function updateFood(id: number, changes: FoodChanges): Promise<number> {
+  return db.foods.update(id, prepareChanges('foods', changes) as Partial<Food>)
 }
 
 export async function getFoodById(id: number): Promise<Food | undefined> {

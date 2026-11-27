@@ -15,6 +15,7 @@ import type { EssenData } from './useEssenData'
 import { AddEntrySheet, EditEntrySheet } from './EntrySheets'
 import { GoalSheet } from './GoalSheet'
 import { SummaryCard } from './SummaryCard'
+import { entryAmountText } from './units'
 import { dayLabel, daySummary, entryNutrition, formatDateDe, formatDayMonthDe } from './nutrition'
 
 interface TagViewProps {
@@ -103,7 +104,7 @@ export function TagView({ data, date, today, onDate, reload, note, onNote, onMan
                 key={entry.id}
                 leading={<Avatar name={food.name} />}
                 title={food.name}
-                subtitle={formatUnit(entry.amountG, 'g')}
+                subtitle={entryAmountText(entry)}
                 value={formatUnit(entryNutrition(food, entry.amountG).kcal, 'kcal')}
                 onClick={() => setEditing(item)}
               />
@@ -112,7 +113,7 @@ export function TagView({ data, date, today, onDate, reload, note, onNote, onMan
                 key={entry.id}
                 leading={<Avatar>?</Avatar>}
                 title="Unbekanntes Lebensmittel"
-                subtitle={`${formatUnit(entry.amountG, 'g')} · zählt nicht mit`}
+                subtitle={`${entryAmountText(entry)} · zählt nicht mit`}
                 value="–"
                 onClick={() => setEditing(item)}
               />

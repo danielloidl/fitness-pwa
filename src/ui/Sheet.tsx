@@ -1,11 +1,12 @@
 import { useId, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { useOverlay } from './useOverlay'
+import { useOverlay, useVisibleViewport } from './useOverlay'
 
 /**
  * Bottom Sheet (Modal) mit Griff, Backdrop, Slide-Up-Animation.
  * Schließt per Tippen außerhalb, Escape oder „Schließen“-Button.
+ * Bei offener Bildschirmtastatur sitzt das Sheet im sichtbaren Bereich darüber (useVisibleViewport).
  * Nutzung:
  *   <Sheet open={offen} onClose={() => setOffen(false)} title="Neue Übung">
  *     <TextField label="Name" … />
@@ -25,12 +26,14 @@ export function Sheet({ open, onClose, title, closeLabel = 'Schließen', childre
   const panelRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   useOverlay({ open, containerRef, initialFocusRef: panelRef, onEscape: onClose })
+  useVisibleViewport({ open, containerRef, panelRef })
 
   if (!open) return null
 
   return createPortal(
     <div ref={containerRef} className="fixed inset-0 z-50 flex items-end justify-center">
-      <div className="absolute inset-0 animate-fade-in bg-scrim" data-testid="sheet-backdrop" onClick={onClose} />
+      {/* fixed: bleibt vollflächig, auch wenn der Container bei offener Tastatur kleiner wird */}
+      <div className="fixed inset-0 animate-fade-in bg-scrim" data-testid="sheet-backdrop" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"
@@ -52,7 +55,7 @@ export function Sheet({ open, onClose, title, closeLabel = 'Schließen', childre
             {closeLabel}
           </button>
         </div>
-        <div className="overflow-y-auto overscroll-contain px-5 pb-[calc(1rem+var(--sab))] pt-2">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-5 pb-[calc(1rem+var(--sab))] pt-2 in-data-keyboard:pb-4">{children}</div>
       </div>
     </div>,
     document.body,

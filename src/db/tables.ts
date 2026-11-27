@@ -20,6 +20,10 @@ import {
   normalizeSetting,
   own,
   checkKind,
+  applyNested,
+  dropUndefined,
+  nestedFields,
+  portionMatchesAmount,
   type RuleTable,
 } from './rules'
 
@@ -90,7 +94,7 @@ function copyRow(table: RuleTable, index: number, row: unknown, seenIds: Set<num
   if (!isPlainRecord(row)) fail(table, index, 'Eintrag ist kein einfaches Objekt.')
   // Jedes Feld wird genau EINMAL gelesen; geprüft und geschrieben wird ausschließlich diese Kopie.
   const copy: Record<string, unknown> = {}
-  for (const field of ['id', ...Object.keys(TABLE_RULES[table])]) {
+  for (const field of ['id', ...Object.keys(TABLE_RULES[table]), ...nestedFields(table)]) {
     const v = own(row, field)
     if (v !== undefined) copy[field] = v
   }
@@ -102,6 +106,14 @@ function copyRow(table: RuleTable, index: number, row: unknown, seenIds: Set<num
 
   const problem = findProblem(table, copy, true)
   if (problem) failField(table, index, problem.field, problem.detail)
+  const nested = applyNested(table, copy, false)
+  if (nested) failField(table, index, nested.field, nested.detail)
+  dropUndefined(copy)
+  // amountG ist maßgeblich: Eine nicht (mehr) passende portion, z. B. nach einer Änderung durch einen älteren App-Stand,
+  // wird verworfen, statt deshalb die ganze Sicherung abzulehnen. Formfehler in portion bleiben Fehler (oben).
+  if (table === 'foodEntries' && 'portion' in copy) {
+    if (!portionMatchesAmount(copy['amountG'] as number, copy['portion'] as { grams: number; count: number })) delete copy['portion']
+  }
   const consistency = findConsistencyProblem(table, copy)
   if (consistency) failField(table, index, consistency.field, consistency.detail)
   return copy
@@ -111,9 +123,11 @@ function copyRow(table: RuleTable, index: number, row: unknown, seenIds: Set<num
  * Prüft den Inhalt eines Exports vollständig und liefert eine bereinigte KOPIE getypt zurück; wirft sonst
  * InvalidTableDataError mit deutscher Meldung (Tabelle, Index, Feld). Berührt die Datenbank nicht.
  *
- * Es gelten dieselben Regeln wie in der Schreib-API (rules.ts): ids sind ganze Zahlen 1…2^31−1 und je Tabelle
+ * Es gelten dieselben Regeln wie in der Schreib-API (rules.ts): ids sind ganze Zahlen 1…2^30 (MAX_ID) und je Tabelle
  * eindeutig; Namen nicht leer; Zahlen endlich und im Wertebereich (z. B. weightKg ≥ 0, amountG > 0, kg > 0,
  * reps/order ganze Zahlen ≥ 0, items[].sets ≥ 1); endedAt ≥ startedAt; Datumsfelder echte Kalendertage (Jahr 1900–9999);
+ * foods.portions und foodEntries.portion sind optional (alte Sicherungen haben sie nicht) und werden, wenn vorhanden,
+ * wie in der Schreib-API geprüft; nur eine portion, die nicht zu amountG passt, wird weggelassen statt abgelehnt;
  * muscleGroup aus MUSCLE_GROUPS; bodyWeights.date eindeutig; settings: Schlüssel nicht leer/eindeutig, Wert JSON-tauglich,
  * dailyGoal mit vier Zahlen ≥ 0. Verweise: workoutSets→workouts/exercises, foodEntries→foods, templates.items→exercises.
  * `workouts.templateId` darf ins Leere zeigen (deleteTemplate lässt das ebenfalls zu).

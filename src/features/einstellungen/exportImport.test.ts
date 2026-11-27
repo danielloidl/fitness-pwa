@@ -138,3 +138,46 @@ describe('Round-Trip über mehrere Tabellen (Export → Text → parseImport →
     expect(parsed.settings.find((s) => s.key === LAST_EXPORT_KEY)?.value).toBe(1_700_000_000_000)
   })
 })
+
+/** Wörtlich im Format, das die App vor K30 geschrieben hat (Version 1, ohne portions/portion). Nicht anpassen. */
+const OLD_BACKUP =
+  '{"app":"fitness-pwa","version":1,"exportedAt":"2026-11-20T08:00:00.000Z","data":{"exercises":[],"workouts":[],"workoutSets":[],"templates":[],' +
+  '"foods":[{"id":1,"name":"Quark","kcal":67,"protein":12,"carbs":4,"fat":0.3}],' +
+  '"foodEntries":[{"id":1,"date":"2026-11-19","foodId":1,"amountG":80,"createdAt":1600}],"bodyWeights":[],"settings":[]}}'
+
+describe('K30: Portionen in der Sicherung', () => {
+  it('eine alte Sicherung ohne die Felder wird unverändert gelesen', () => {
+    const data = validateTableData(parseImport(OLD_BACKUP).data)
+    expect(data.foods).toEqual([{ id: 1, name: 'Quark', kcal: 67, protein: 12, carbs: 4, fat: 0.3 }])
+    expect(data.foodEntries).toEqual([{ id: 1, date: '2026-11-19', foodId: 1, amountG: 80, createdAt: 1600 }])
+  })
+
+  const withPortions: TableData = {
+    ...EMPTY,
+    foods: [{ id: 1, name: 'Brot', kcal: 250, protein: 8, carbs: 48, fat: 2, portions: [{ label: 'Scheibe', grams: 45.5 }] }],
+    foodEntries: [{ id: 1, date: '2026-11-19', foodId: 1, amountG: 91, createdAt: 1, portion: { label: 'Scheibe', grams: 45.5, count: 2 } }],
+  }
+
+  it('neue Sicherung: Export → Text → Import liefert die Portionen wertgleich, Version bleibt 1', () => {
+    const text = serializeExport(buildExport(withPortions, NOW))
+    expect(JSON.parse(text)).toMatchObject({ version: 1 })
+    expect(validateTableData(parseImport(text).data)).toEqual(withPortions)
+  })
+
+  it('eine Sicherung mit ungültiger Portion wird mit deutscher Meldung abgelehnt', () => {
+    const entry = { ...withPortions.foodEntries[0]!, portion: { label: 'Scheibe', grams: 0, count: 2 } }
+    const text = JSON.stringify({ ...buildExport(EMPTY, NOW), data: { ...withPortions, foodEntries: [entry] } })
+    expect(() => validateTableData(parseImport(text).data)).toThrow(/Tabelle "foodEntries", Index 0, Feld "portion\.grams"/)
+  })
+
+  it('Export lässt eine nicht mehr passende portion weg, passende bleiben; die Eingabedaten bleiben unverändert', () => {
+    const fits = withPortions.foodEntries[0]!
+    const stale = { ...fits, id: 2, amountG: 500 }
+    const input: TableData = { ...withPortions, foodEntries: [fits, stale] }
+    const out = buildExport(input, NOW).data.foodEntries
+    expect(out[0]).toEqual(fits)
+    expect(out[1]).toEqual({ id: 2, date: '2026-11-19', foodId: 1, amountG: 500, createdAt: 1 })
+    expect(Object.keys(out[1]!)).not.toContain('portion')
+    expect(input.foodEntries[1]).toEqual(stale)
+  })
+})

@@ -22,10 +22,16 @@
  *   bekannte Felder und KEINE id (sonst ValidationError, Feld = Schlüsselname); die update-Funktionen lehnen unbekannte Schlüssel, `id`,
  *   Keypath-Schlüssel mit Punkt und Werte `undefined` ab (ValidationError) und geben an Dexie nur eine bereinigte Kopie weiter.
  *   Beim Anlegen zählt `undefined` bei optionalen Feldern als "nicht gesetzt".
+ * - Portionen (K30): Food.portions (eigene Portionen) und FoodEntry.portion ({ label, grams, count }) sind optional und nicht
+ *   indiziert, deshalb ohne neue Schema-Version; bestehende Datensätze bleiben unverändert. amountG ist maßgeblich, portion dient
+ *   nur der Anzeige; es muss |amountG − count × grams| ≤ PORTION_TOLERANCE_G gelten. Passt sie nicht: add und update mit
+ *   portion lehnen ab; ändert update nur amountG, wird die alte portion entfernt; Export und Import lassen sie weg
+ *   (portionMatchesAmount). Entfernen von Hand beim Ändern über `null`
+ *   (portions auch `[]`); eine leere Liste wird nie gespeichert. Labels werden getrimmt gespeichert.
  * - id-Grenze: ids sind ganze Zahlen 1…2^30 (MAX_ID, eine Konstante für Import und Schreib-API). Wäre die automatisch vergebene id größer,
  *   scheitert das Anlegen mit ValidationError (Feld "id") und wird zurückgerollt; so bleibt jeder Bestand exportier- und importierbar.
  * - Wertebereiche (rules.ts, EINE Regeltabelle für Schreib-API und Import): Namen nicht leer, weightKg/Nährwerte ≥ 0, reps/order ganze Zahlen ≥ 0,
- *   items[].sets ganze Zahl ≥ 1, amountG und Körpergewicht > 0, Zeitstempel ≥ 0, endedAt ≥ startedAt, ids 1…2^31−1. Verstöße in add/update/upsert/setSetting
+ *   items[].sets ganze Zahl ≥ 1, amountG und Körpergewicht > 0, Zeitstempel ≥ 0, endedAt ≥ startedAt, ids 1…2^30 (MAX_ID). Verstöße in add/update/upsert/setSetting
  *   werfen ValidationError (Feld in der Meldung), bei Datumsfeldern InvalidDateError; im Import InvalidTableDataError. Alles, was die App
  *   speichert, lässt sich daher wieder importieren. Einstellungen: dailyGoal mit vier Zahlen ≥ 0 (getDailyGoal gibt bei kaputtem Wert undefined),
  *   andere Schlüssel nur JSON-taugliche Werte.
@@ -75,14 +81,23 @@ export {
   getAllTemplates,
   getTemplateById,
 } from './templates'
-export { addFood, updateFood, deleteFood, getAllFoods, getFoodById, countFoodUsage } from './foods'
+export { addFood, updateFood, deleteFood, getAllFoods, getFoodById, countFoodUsage, type FoodChanges } from './foods'
 export {
   addFoodEntry,
   updateFoodEntry,
   deleteFoodEntry,
   getFoodEntriesByDate,
   getAllFoodEntries,
+  type FoodEntryChanges,
 } from './foodEntries'
+export {
+  MAX_FOOD_PORTIONS,
+  MAX_PORTION_COUNT,
+  MAX_PORTION_GRAMS,
+  MAX_PORTION_LABEL,
+  PORTION_TOLERANCE_G,
+  portionMatchesAmount,
+} from './rules'
 export {
   upsertBodyWeightByDate,
   deleteBodyWeight,

@@ -63,6 +63,16 @@ export interface WorkoutTemplate {
   createdAt: number
 }
 
+/** Eine Portionsgröße, z. B. { label: 'Scheibe', grams: 50 }. */
+export type Portion = { label: string; grams: number }
+
+/**
+ * Wie die Menge eines Eintrags eingegeben wurde: `count` × Portion (z. B. 2 × „Stück“ zu 60 g). Nur für Anzeige und
+ * Wiederherstellung der Eingabe; gerechnet wird immer mit FoodEntry.amountG. Eine Kopie, kein Verweis auf Food.portions:
+ * Der Eintrag bleibt richtig, auch wenn die Portion später geändert oder gelöscht wird.
+ */
+export type EntryPortion = Portion & { count: number }
+
 /** Alle Nährwerte pro 100 g. */
 export interface Food {
   id: number
@@ -71,14 +81,19 @@ export interface Food {
   protein: number
   carbs: number
   fat: number
+  /** Eigene Portionen des Nutzers; fehlt, wenn es keine gibt (nie eine leere Liste). */
+  portions?: Portion[]
 }
 
 export interface FoodEntry {
   id: number
   date: DateString
   foodId: number
+  /** Maßgebliche Menge in g. Alle Summen rechnen damit. */
   amountG: number
   createdAt: number
+  /** Fehlt bei Einträgen, die in g eingegeben wurden. Wenn vorhanden: amountG ≈ count × grams. */
+  portion?: EntryPortion
 }
 
 export interface BodyWeight {
