@@ -47,7 +47,7 @@ export default function TrainingPage() {
   return (
     <Page title="Training">
       {view.kind === 'workout' ? (
-        <WorkoutDetail workoutId={view.id} onBack={backToTabs} onGoToExercises={() => goTo('uebungen')} />
+        <WorkoutDetail workoutId={view.id} onBack={backToTabs} />
       ) : view.kind === 'exercise' ? (
         <ExerciseDetail exerciseId={view.id} onBack={backToTabs} />
       ) : (

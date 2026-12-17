@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import {
   deleteSet,
   deleteWorkout,
@@ -30,6 +31,7 @@ import {
 } from '../../ui'
 import { addSetToWorkout, changeWorkoutDate, finishWorkout } from './actions'
 import { FUTURE_DATE_MESSAGE, formatDayLong, isFutureDate } from './dates'
+import { ExerciseSheet } from './ExerciseSheet'
 import { LoadError } from './LoadError'
 import { errorMessage } from './messages'
 import { plannedSetsText } from './overview'
@@ -51,11 +53,9 @@ interface SetTarget {
 export function WorkoutDetail({
   workoutId,
   onBack,
-  onGoToExercises,
 }: {
   workoutId: number
   onBack: () => void
-  onGoToExercises: () => void
 }) {
   const { data, error: loadError, reload } = useLoad(async () => {
     const workout = await getWorkoutById(workoutId)
@@ -84,6 +84,7 @@ export function WorkoutDetail({
 
   const [setSheet, setSetSheet] = useState<(SetSheetState & { target: SetTarget }) | undefined>()
   const [picker, setPicker] = useState(false)
+  const [newExercise, setNewExercise] = useState(false)
   const [dateSheet, setDateSheet] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [notice, setNotice] = useState<{ tone: 'success' | 'error'; text: string }>()
@@ -95,9 +96,9 @@ export function WorkoutDetail({
   if (loadError) {
     return (
       <div>
-        <div className="px-4">
+        <BackBar>
           <BackButton onBack={onBack} />
-        </div>
+        </BackBar>
         <LoadError onRetry={reload} />
       </div>
     )
@@ -105,8 +106,10 @@ export function WorkoutDetail({
   if (data === undefined) return null
   if (data === null) {
     return (
-      <div className="px-4">
-        <BackButton onBack={onBack} />
+      <div>
+        <BackBar>
+          <BackButton onBack={onBack} />
+        </BackBar>
         <EmptyState tone="error" title="Training nicht gefunden" text="Dieses Training existiert nicht mehr." actionLabel="Zurück" onAction={onBack} />
       </div>
     )
@@ -117,7 +120,7 @@ export function WorkoutDetail({
   const nameOf = (id: number) => exerciseById.get(id)?.name ?? 'Gelöschte Übung'
   const running = workout.endedAt === undefined
 
-  async function openSet(target: SetTarget) {
+  async function openSet(target: SetTarget, nameOverride?: string) {
     let last: WorkoutSet[]
     try {
       last = await getLastSetsForExercise(target.exerciseId, workoutId)
@@ -131,7 +134,7 @@ export function WorkoutDetail({
     const suggestion = target.existing ?? suggestSet(own, last)
     setSetSheet({
       target,
-      exerciseName: nameOf(target.exerciseId),
+      exerciseName: nameOverride ?? nameOf(target.exerciseId),
       initialWeight: suggestion ? String(suggestion.weightKg).replace('.', ',') : '',
       initialReps: suggestion ? String(suggestion.reps) : '',
       lastSets: last,
@@ -186,8 +189,8 @@ export function WorkoutDetail({
 
   return (
     <div>
-      <div className="px-4">
-        <div className="mb-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <BackBar>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <div className="justify-self-start">
             <BackButton onBack={onBack} />
           </div>
@@ -198,6 +201,8 @@ export function WorkoutDetail({
             </Button>
           ) : null}
         </div>
+      </BackBar>
+      <div className="px-4">
         <h2 className="text-title-1">{formatDayLong(workout.date)}</h2>
         {data.template ? <p className="text-callout text-label-2">Vorlage: {data.template.name}</p> : null}
       </div>
@@ -208,13 +213,18 @@ export function WorkoutDetail({
         </div>
       ) : null}
 
+      <div className="mx-4 mt-3">
+        <Button fullWidth size="large" onClick={() => setPicker(true)}>
+          <PlusIcon width={20} height={20} />
+          Übung hinzufügen
+        </Button>
+      </div>
+
       {blocks.length === 0 ? (
         <EmptyState
           icon={<DumbbellIcon width={56} height={56} />}
           title="Noch keine Übungen"
           text="Füge deine erste Übung hinzu und erfasse die Sätze."
-          actionLabel="Übung hinzufügen"
-          onAction={() => setPicker(true)}
         />
       ) : (
         <>
@@ -248,12 +258,6 @@ export function WorkoutDetail({
               </section>
             )
           })}
-          <div className="mx-4 mt-3">
-            <Button fullWidth size="large" onClick={() => setPicker(true)}>
-              <PlusIcon width={20} height={20} />
-              Übung hinzufügen
-            </Button>
-          </div>
         </>
       )}
 
@@ -277,9 +281,17 @@ export function WorkoutDetail({
           setPicker(false)
           void openSet({ exerciseId: id })
         }}
-        onGoToExercises={() => {
+        onCreate={() => {
           setPicker(false)
-          onGoToExercises()
+          setNewExercise(true)
+        }}
+      />
+      <ExerciseSheet
+        open={newExercise}
+        onClose={() => setNewExercise(false)}
+        onSaved={({ id, name }) => {
+          reload()
+          void openSet({ exerciseId: id }, name)
         }}
       />
       <DateSheet
@@ -304,6 +316,13 @@ export function WorkoutDetail({
   )
 }
 
+/** Zurück-Leiste: bleibt beim Scrollen direkt unter der Statusleiste bzw. der kompakten Titelleiste stehen. */
+export function BackBar({ children }: { children: ReactNode }) {
+  return (
+    <div className="sticky top-[calc(var(--sat)+2.75rem)] z-20 bg-bg px-4 pb-1">{children}</div>
+  )
+}
+
 export function BackButton({ onBack, label = 'Zurück' }: { onBack: () => void; label?: string }) {
   return (
     <button type="button" onClick={onBack} className="pressable -ml-2 mb-1 flex min-h-11 min-w-11 items-center gap-1 px-2 text-body text-accent">
@@ -320,32 +339,24 @@ function ExercisePicker({
   exercises,
   onClose,
   onPick,
-  onGoToExercises,
+  onCreate,
 }: {
   open: boolean
   exercises: Exercise[]
   onClose: () => void
   onPick: (exerciseId: number) => void
-  onGoToExercises: () => void
+  onCreate: () => void
 }) {
   return (
     <Sheet open={open} onClose={onClose} title="Übung wählen">
-      {exercises.length === 0 ? (
-        <EmptyState
-          title="Noch keine Übungen"
-          text="Lege zuerst im Bereich „Übungen“ eine Übung an."
-          actionLabel="Zu den Übungen"
-          onAction={onGoToExercises}
-        />
-      ) : (
-        <div className="-mx-4">
-          <ListGroup>
-            {exercises.map((e) => (
-              <ListRow key={e.id} title={e.name} subtitle={e.muscleGroup} onClick={() => onPick(e.id)} />
-            ))}
-          </ListGroup>
-        </div>
-      )}
+      <div className="-mx-4">
+        <ListGroup>
+          <ListRow title="Neue Übung anlegen" onClick={onCreate} />
+          {exercises.map((e) => (
+            <ListRow key={e.id} title={e.name} subtitle={e.muscleGroup} onClick={() => onPick(e.id)} />
+          ))}
+        </ListGroup>
+      </div>
     </Sheet>
   )
 }

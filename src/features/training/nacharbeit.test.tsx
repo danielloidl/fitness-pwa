@@ -152,7 +152,7 @@ describe('Ladefehler', () => {
     ['Training', () => <TrainingTab onOpenWorkout={() => {}} onGoToTemplates={() => {}} />, 'Training starten'],
     ['Übungen', () => <ExercisesTab onOpenExercise={() => {}} />, 'Bankdrücken'],
     ['Vorlagen', () => <TemplatesTab onStarted={() => {}} />, 'Push'],
-    ['Trainingsdetail', ({ workoutId }) => <WorkoutDetail workoutId={workoutId} onBack={() => {}} onGoToExercises={() => {}} />, 'Do., 08.01.2026'],
+    ['Trainingsdetail', ({ workoutId }) => <WorkoutDetail workoutId={workoutId} onBack={() => {}} />, 'Do., 08.01.2026'],
     ['Übungsdetail', ({ exerciseId }) => <ExerciseDetail exerciseId={exerciseId} onBack={() => {}} />, 'Bankdrücken'],
   ])('%s: zeigt eine deutsche Meldung mit „Erneut laden“, das wieder lädt', async (_name, view, expected) => {
     const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {})

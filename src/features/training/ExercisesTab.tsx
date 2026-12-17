@@ -30,7 +30,7 @@ export function ExercisesTab({ onOpenExercise }: { onOpenExercise: (exerciseId: 
           <ListRow title="Übung anlegen" leading={<PlusIcon width={20} height={20} />} chevron={false} onClick={() => setSheet(true)} />
         </ListGroup>
       )}
-      <ExerciseSheet open={sheet} onClose={() => setSheet(false)} onSaved={reload} />
+      <ExerciseSheet open={sheet} onClose={() => setSheet(false)} onSaved={() => reload()} />
     </div>
   )
 }

@@ -18,7 +18,7 @@ export function ExerciseSheet({
   open: boolean
   exercise?: Exercise
   onClose: () => void
-  onSaved: () => void
+  onSaved: (saved: { id: number; name: string }) => void
 }) {
   return (
     <Sheet open={open} onClose={onClose} title={exercise ? 'Übung bearbeiten' : 'Neue Übung'}>
@@ -27,7 +27,7 @@ export function ExerciseSheet({
   )
 }
 
-function ExerciseForm({ exercise, onClose, onSaved }: { exercise?: Exercise; onClose: () => void; onSaved: () => void }) {
+function ExerciseForm({ exercise, onClose, onSaved }: { exercise?: Exercise; onClose: () => void; onSaved: (saved: { id: number; name: string }) => void }) {
   const [name, setName] = useState(exercise?.name ?? '')
   const [group, setGroup] = useState<MuscleGroup>(exercise?.muscleGroup ?? 'Brust')
   const [nameError, setNameError] = useState<string>()
@@ -43,9 +43,12 @@ function ExerciseForm({ exercise, onClose, onSaved }: { exercise?: Exercise; onC
     setNameError(undefined)
     return run(async () => {
       try {
-        if (exercise) await updateExercise(exercise.id, { name: trimmed, muscleGroup: group })
-        else await addExercise({ name: trimmed, muscleGroup: group, createdAt: Date.now() })
-        onSaved()
+        let id: number
+        if (exercise) {
+          await updateExercise(exercise.id, { name: trimmed, muscleGroup: group })
+          id = exercise.id
+        } else id = await addExercise({ name: trimmed, muscleGroup: group, createdAt: Date.now() })
+        onSaved({ id, name: trimmed })
         onClose()
       } catch (e) {
         setError(errorMessage(e))
