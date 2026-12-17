@@ -36,17 +36,26 @@ export function readTheme(): Theme {
   return isTheme(attr) ? attr : (stored() ?? 'hell')
 }
 
+/** Ersetzt ein Meta-Tag durch eine frische Kopie: iOS (Standalone-PWA) liest geänderte Werte sonst erst nach einem Neustart. */
+function setMeta(name: string, content: string | null | undefined): void {
+  if (!content) return
+  const old = document.querySelector(`meta[name="${name}"]`)
+  if (!old) return
+  const fresh = old.cloneNode() as HTMLMetaElement
+  fresh.setAttribute('content', content)
+  old.replaceWith(fresh)
+}
+
 /** Setzt Attribut, color-scheme und theme-color (Farben aus den data-Attributen des Meta-Tags in index.html). */
 export function applyTheme(theme: Theme): void {
-  document.documentElement.dataset.theme = theme
-  document
-    .querySelector('meta[name="color-scheme"]')
-    ?.setAttribute('content', theme === 'dunkel' ? 'dark' : theme === 'system' ? 'light dark' : 'light')
-  const meta = document.querySelector('meta[name="theme-color"]')
+  const root = document.documentElement
+  root.dataset.theme = theme
   const dark =
     theme === 'dunkel' || (theme === 'system' && typeof window.matchMedia === 'function' && window.matchMedia(DARK_QUERY).matches)
-  const color = meta?.getAttribute(dark ? 'data-dunkel' : 'data-hell')
-  if (color) meta!.setAttribute('content', color)
+  root.style.colorScheme = dark ? 'dark' : 'light'
+  setMeta('color-scheme', theme === 'dunkel' ? 'dark' : theme === 'system' ? 'light dark' : 'light')
+  const meta = document.querySelector('meta[name="theme-color"]')
+  setMeta('theme-color', meta?.getAttribute(dark ? 'data-dunkel' : 'data-hell'))
 }
 
 const listeners = new Set<() => void>()

@@ -10,7 +10,7 @@ import { repCountText } from './overview'
 import { bestSet } from './records'
 import { kgText, setLine } from './setText'
 import { useLoad } from './useLoad'
-import { BackButton } from './WorkoutDetail'
+import { BackBar, BackButton } from './WorkoutDetail'
 
 /** Übungsdetail: Verlaufsdiagramm (höchstes Gewicht pro Tag), Bestleistung, Bearbeiten/Löschen. */
 export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onBack: () => void }) {
@@ -27,9 +27,9 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
   if (loadError) {
     return (
       <div>
-        <div className="px-4">
+        <BackBar>
           <BackButton onBack={onBack} label="Übungen" />
-        </div>
+        </BackBar>
         <LoadError onRetry={reload} />
       </div>
     )
@@ -37,8 +37,10 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
   if (data === undefined) return null
   if (data === null) {
     return (
-      <div className="px-4">
-        <BackButton onBack={onBack} label="Übungen" />
+      <div>
+        <BackBar>
+          <BackButton onBack={onBack} label="Übungen" />
+        </BackBar>
         <EmptyState tone="error" title="Übung nicht gefunden" text="Diese Übung existiert nicht mehr." actionLabel="Zurück" onAction={onBack} />
       </div>
     )
@@ -61,8 +63,10 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
 
   return (
     <div>
-      <div className="px-4">
+      <BackBar>
         <BackButton onBack={onBack} label="Übungen" />
+      </BackBar>
+      <div className="px-4">
         <h2 className="text-title-1">{exercise.name}</h2>
         <p className="text-callout text-label-2">{exercise.muscleGroup}</p>
       </div>
@@ -111,7 +115,7 @@ export function ExerciseDetail({ exerciseId, onBack }: { exerciseId: number; onB
         <ListRow title="Löschen" destructive onClick={() => setConfirmDelete(true)} />
       </ListGroup>
 
-      <ExerciseSheet open={edit} exercise={exercise} onClose={() => setEdit(false)} onSaved={reload} />
+      <ExerciseSheet open={edit} exercise={exercise} onClose={() => setEdit(false)} onSaved={() => reload()} />
       <ConfirmDialog
         open={confirmDelete}
         title="Übung löschen?"
