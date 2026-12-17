@@ -8,9 +8,9 @@ export interface ExerciseBlock {
 }
 
 /**
- * Leitet die Übungsblöcke eines Trainings her: erst die Übungen der Vorlage (in Vorlagenreihenfolge, gleiche Übung
- * mehrfach → Ziele addiert), auch ohne geloggte Sätze; danach frei hinzugefügte Übungen in der Reihenfolge ihres
- * ersten Satzes. `sets` ist nach `order` sortiert (getSetsByWorkout). Nichts davon wird extra gespeichert.
+ * Leitet die Übungsblöcke eines Trainings her: erst die Übungen der Vorlage (gleiche Übung mehrfach → Ziele
+ * addiert), auch ohne geloggte Sätze. Übungen mit Sätzen stehen oben, die zuletzt bearbeitete zuerst; Übungen ohne
+ * Sätze folgen in Vorlagenreihenfolge. `sets` ist nach `order` sortiert (getSetsByWorkout). Nichts davon wird extra gespeichert.
  */
 export function deriveBlocks(sets: WorkoutSet[], template?: WorkoutTemplate): ExerciseBlock[] {
   const blocks = new Map<number, ExerciseBlock>()
@@ -24,7 +24,10 @@ export function deriveBlocks(sets: WorkoutSet[], template?: WorkoutTemplate): Ex
     block.sets.push(set)
     blocks.set(set.exerciseId, block)
   }
-  return [...blocks.values()]
+  // Zuletzt bearbeitete Übung (höchster Satz) oben; Übungen ohne Sätze (nur Vorlage) folgen in Vorlagenreihenfolge
+  const lastOrder = (b: ExerciseBlock) => b.sets.reduce((max, s) => Math.max(max, s.order), -1)
+  const all = [...blocks.values()]
+  return [...all.filter((b) => b.sets.length > 0).sort((a, b) => lastOrder(b) - lastOrder(a)), ...all.filter((b) => b.sets.length === 0)]
 }
 
 /**

@@ -152,14 +152,14 @@ describe('deriveBlocks', () => {
       { exerciseId: 2, targetSets: 2, sets: [] },
     ])
   })
-  it('ordnet Sätze zu und hängt frei hinzugefügte Übungen in Reihenfolge ihres ersten Satzes an', () => {
+  it('ordnet Sätze zu; zuletzt bearbeitete Übung oben, Übungen ohne Sätze zuletzt', () => {
     const sets = [ws(1, 9, 0), ws(2, 1, 1), ws(3, 9, 2), ws(4, 7, 3)]
     const blocks = deriveBlocks(sets, template)
     expect(blocks.map((b) => [b.exerciseId, b.targetSets, b.sets.map((s) => s.id)])).toEqual([
+      [7, undefined, [4]],
+      [9, undefined, [1, 3]],
       [1, 3, [2]],
       [2, 2, []],
-      [9, undefined, [1, 3]],
-      [7, undefined, [4]],
     ])
   })
   it('ohne Vorlage nur Übungen mit Sätzen; gleiche Übung mehrfach in der Vorlage addiert die Ziele', () => {

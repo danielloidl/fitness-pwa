@@ -85,6 +85,8 @@ export function WorkoutDetail({
   const [setSheet, setSetSheet] = useState<(SetSheetState & { target: SetTarget }) | undefined>()
   const [picker, setPicker] = useState(false)
   const [newExercise, setNewExercise] = useState(false)
+  // zuletzt angetippte Übung: steht oben, auch wenn nur ein Satz geändert wurde
+  const [touched, setTouched] = useState<number>()
   const [dateSheet, setDateSheet] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [notice, setNotice] = useState<{ tone: 'success' | 'error'; text: string }>()
@@ -115,12 +117,14 @@ export function WorkoutDetail({
     )
   }
 
-  const { workout, sets, exercises, blocks, lastSets, records } = data
+  const { workout, sets, exercises, lastSets, records } = data
+  const blocks = touched === undefined ? data.blocks : [...data.blocks].sort((a, b) => Number(b.exerciseId === touched) - Number(a.exerciseId === touched))
   const exerciseById = new Map<number, Exercise>(exercises.map((e) => [e.id, e]))
   const nameOf = (id: number) => exerciseById.get(id)?.name ?? 'Gelöschte Übung'
   const running = workout.endedAt === undefined
 
   async function openSet(target: SetTarget, nameOverride?: string) {
+    setTouched(target.exerciseId)
     let last: WorkoutSet[]
     try {
       last = await getLastSetsForExercise(target.exerciseId, workoutId)
